@@ -1,0 +1,28 @@
+{
+  "active_failed": 0,
+  "completed_cells": 36,
+  "confirmation_started": false,
+  "e200_started": false,
+  "e40_started": false,
+  "final_attempt_id": "final_1785627418618091900_12548",
+  "frozen_errors": [],
+  "identities": {
+    "deployment_sha256": "23094cdbc8c70d83f438ed6aeeebb313faf67079efd1649da438c430dc5813e9",
+    "evaluator_sha256": "2cfa89c2cd5aba3ebb5303709cdd8139bcfc94e8987eb8e5bc3f43ac5bbe4124",
+    "execution_protocol_sha256": "18d2cfcae1cbb47658e11b3984b94ab0762ddb520e402fe345b111d07a01353b",
+    "method_matrix_sha256": "d23ba4c1ce7e4e78a491e2eb541a24aab84c1851b8cbf905591ad8b0fc0da462",
+    "protocol_sha256": "1587a1216cb45144e345dc53c498b086cdf4a6396a0fc6e959e51c6529b0ebb0",
+    "runner_sha256": "9aefbd2a8ad4e19c9baf47048d59d8bd0b96f8ddc36129242df5a5d8e7122fca",
+    "source_sha256": "0d7aa1e74cb624b1c20f33ea22be118263553ba84b1c6ad36da9785b4dfb9956",
+    "tool_inventory_sha256": "a570d7b7c66830e1fc0d0aa4002588c13241586773aa3cb9ebb16d7a5db63ebc",
+    "tool_lock_sha256": "4468085fc6a91a9280eda3be5eae645ae47a1107a13239c7b759521d4cbf11ea",
+    "training_harness_sha256": "c03728446c24adb97180677d0f11d48acc8638d5e6d1847391fe2fd701035d3f",
+    "verifier_sha256": "52675972aa187d413c19334ec2164309121df61d95e16b613013fffe00535694"
+  },
+  "residual_processes": [],
+  "schema_version": 1,
+  "selected_candidate": null,
+  "status": "ok",
+  "terminal_status": "E100_NO_CANDIDATE",
+  "terminal_status_sha256": "5eca96c1bf0033abfe41adabc32b225d0afaf992fc9a4fe46606630dc623f42e"
+}

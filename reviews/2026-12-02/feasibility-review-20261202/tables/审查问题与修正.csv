@@ -1,0 +1,18 @@
+﻿issue_id,priority,issue,evidence,revision,status
+R01,高,B读取下一profile的真实值会增加未来信息,F02/F03/F04,拆分oracle诊断和causal控制器，保留原时序,方案已修订；动态接口未实现
+R02,高,误把cost_time_context关闭理解为没有时间信息,F02/F11 + run effective_options,H复用原phase/remaining尾部，不宣称补齐缺失信息,直接证据支持，已纠正
+R03,高,D0把旧Qπ输入μ当作新Qμ,F05,分清首动作与后续策略；旧critic按名义策略校准,已修订；条件校准未执行
+R04,高,n=3改n=1可能同时改变有效Cost更新量,F05/F06/F10 + optimizer_counts,目标类型同步修改；统一data_control_horizon并记mask/次数,机制直接支持；290差值的逐次原因未确认
+R05,中,一步和全天方案并非现配方可直接改参,F06/F09/F10,补配置、验证、manifest字段；非法组合失败,工程路径可行但未实现
+R06,高,Cost和reward共用gamma；归一化不保持优化动态,F05/F08,独立cost_gamma；核验预算/λ/MSE/Adam/裁剪尺度,H延期，动态合同待测
+R07,中,把SAC随机训练/确定性评价本身称为缺陷过强,官方SAC与benchmark文档,A定位待验证任务变体，现象不等于根因,已纠正
+R08,高,候选试算可能污染profile、previous-Q、RNG和指标,F03/F04,先完整snapshot/restore、no-op、顺序无关检查,工程门槛新增，未验证
+R09,高,候选Q直接执行可能绕过原动作映射,F04,逆映射返回u；退化区间/预测误差单独验证,已写入合同
+R10,高,"1,920轨迹步被误用作条件MC校准成本",数值求和及96步协议,"区分沿途实现回报与独立suffix；93,120全探针或4,800稀疏探针",已复算并修订
+R11,中,"B的2,880候选不含Jacobian和闭环成本","epsilon manifest action_dimensions=[8,3,3,5]","有限差分另18,240/36,480，先有限候选",已复算；耗时未知
+R12,高,最终MC低于预算不能证明λ/安全梯度无效,F08 + scalar example,优先实际曲线；标量示例只反驳必然推论,原训练活跃性仍无法判定
+R13,中,三个共享头的std不等于完整联合Cost不确定性,参数表及ensemble设计逻辑,完整链/披露共享相关性；同容量β0对照,设计已收紧；效果无直接证据
+R14,高,单步slack/代价通过不保证原CVaR和全天预算,原z/CVaR定义及动作状态耦合,明确局部风险向量，最终独立闭环对照,方案已修订，动态效果未知
+R15,中,均值2%达标和3新种子不足以支持稳定有效,historical_budget_feasibility/sign_test_resolution,列逐种子联合通过；改称扩展复查,已复算并修订
+R16,高,GitHub备份存在被等同于当前云端已就绪,Release460104809 restore_index runtime_restore_tested=false,G0确认运行恢复；不从历史耗时承诺新矩阵小时数,可运行性未验证
+R17,中,A2对A0差异不只动作策略；两者Cost结构不同,前版baseline身份 + F11,机制主比较A2对A1；A2对A0仅工程增益,解释边界已修订

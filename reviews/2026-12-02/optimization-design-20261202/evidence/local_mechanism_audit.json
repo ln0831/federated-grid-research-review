@@ -1,0 +1,2662 @@
+{
+  "sources": [
+    {
+      "label": "M021",
+      "local_path": "E:\\Codex\\projects\\case69-round4-kaggle-20261126\\september_original_retune\\package\\15_twinq_safety_20261126\\runtime\\train_gnn.py",
+      "sha256": "332785edbe6f6c6e5b9209ad58366641f3a6695a500d486713dc53d2e9409516",
+      "git_blob_sha1": "7b6a713bd5d19b712c0045ba1ccd8c0b7e08c42d",
+      "github_url": "https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/abbc5f5491c9e956854d54cb18ff6924bc98e02f/september_original_retune/package/15_twinq_safety_20261126/runtime/train_gnn.py",
+      "lines": [
+        {
+          "line": 499,
+          "text": "def episode_start_dual_prediction("
+        },
+        {
+          "line": 500,
+          "text": "    *,"
+        },
+        {
+          "line": 501,
+          "text": "    buffer,"
+        },
+        {
+          "line": 502,
+          "text": "    batch_size,"
+        },
+        {
+          "line": 503,
+          "text": "    opts,"
+        },
+        {
+          "line": 504,
+          "text": "    actors,"
+        },
+        {
+          "line": 505,
+          "text": "    bus_encoders,"
+        },
+        {
+          "line": 506,
+          "text": "    cost_critics,"
+        },
+        {
+          "line": 507,
+          "text": "    cost_mixer,"
+        },
+        {
+          "line": 508,
+          "text": "):"
+        },
+        {
+          "line": 509,
+          "text": "    \"\"\"Evaluate Qc(s0, pi(s0)) on complete replay episodes only.\"\"\""
+        },
+        {
+          "line": 510,
+          "text": ""
+        },
+        {
+          "line": 511,
+          "text": "    batch = buffer.sample_complete_episode_starts("
+        },
+        {
+          "line": 512,
+          "text": "        batch_size,"
+        },
+        {
+          "line": 513,
+          "text": "        return_indices=True,"
+        },
+        {
+          "line": 514,
+          "text": "    )"
+        },
+        {
+          "line": 515,
+          "text": "    start_obs = [value.to(opts.device) for value in batch[0]]"
+        },
+        {
+          "line": 516,
+          "text": "    start_indices = batch[-1].cpu().numpy()"
+        },
+        {
+          "line": 517,
+          "text": "    if not np.all(buffer.cost_timesteps[start_indices] == 0):"
+        },
+        {
+          "line": 518,
+          "text": "        raise RuntimeError(\"episode-start dual batch contains a nonzero timestep\")"
+        },
+        {
+          "line": 519,
+          "text": "    start_node_features = ("
+        },
+        {
+          "line": 520,
+          "text": "        agent_node_features_from_obs_list(start_obs, bus_counts=getattr(opts, 'retune_bus_counts', None), boundary_schema=getattr(opts, 'r3_boundary_schema', None))"
+        },
+        {
+          "line": 521,
+          "text": "        if getattr(opts, 'mixer_node_feat', False)"
+        },
+        {
+          "line": 522,
+          "text": "        else None"
+        },
+        {
+          "line": 523,
+          "text": "    )"
+        },
+        {
+          "line": 524,
+          "text": "    start_states = refresh_actor_observations("
+        },
+        {
+          "line": 525,
+          "text": "        start_obs, bus_encoders if opts.use_bus_gnn else None, compute_bus_embeddings"
+        },
+        {
+          "line": 526,
+          "text": "    )"
+        },
+        {
+          "line": 527,
+          "text": "    start_time_context = None"
+        },
+        {
+          "line": 528,
+          "text": "    if opts.cost_time_context_enabled:"
+        },
+        {
+          "line": 529,
+          "text": "        start_time_context = buffer.cost_time_context(start_indices)[0].to(opts.device)"
+        },
+        {
+          "line": 530,
+          "text": "        if torch.any(start_time_context != 0.0):"
+        },
+        {
+          "line": 531,
+          "text": "            raise RuntimeError(\"episode-start Cost time context must equal zero\")"
+        },
+        {
+          "line": 532,
+          "text": "    with fork_device_rng(opts.device):"
+        },
+        {
+          "line": 533,
+          "text": "        with torch.no_grad():"
+        },
+        {
+          "line": 534,
+          "text": "            start_actions = ["
+        },
+        {
+          "line": 535,
+          "text": "                actor.sample(state)[0].detach()"
+        },
+        {
+          "line": 536,
+          "text": "                for actor, state in zip(actors, start_states)"
+        },
+        {
+          "line": 537,
+          "text": "            ]"
+        },
+        {
+          "line": 538,
+          "text": "            prediction = joint_cost_for_actor("
+        },
+        {
+          "line": 539,
+          "text": "                cost_critics=cost_critics,"
+        },
+        {
+          "line": 540,
+          "text": "                cost_mixer=cost_mixer,"
+        },
+        {
+          "line": 541,
+          "text": "                states=start_states,"
+        },
+        {
+          "line": 542,
+          "text": "                current_actions=start_actions,"
+        },
+        {
+          "line": 543,
+          "text": "                node_features=start_node_features,"
+        },
+        {
+          "line": 544,
+          "text": "                time_context=start_time_context,"
+        },
+        {
+          "line": 545,
+          "text": "            )"
+        },
+        {
+          "line": 546,
+          "text": "    episode_ids = buffer.cost_episode_ids[start_indices]"
+        },
+        {
+          "line": 547,
+          "text": "    return prediction, {"
+        },
+        {
+          "line": 548,
+          "text": "        'dual_sampling_semantics': DUAL_SAMPLING_COMPLETE_EPISODE_START,"
+        },
+        {
+          "line": 549,
+          "text": "        'sample_count': int(start_indices.size),"
+        },
+        {
+          "line": 550,
+          "text": "        'unique_episode_count': int(np.unique(episode_ids).size),"
+        },
+        {
+          "line": 551,
+          "text": "        'minimum_timestep': int(buffer.cost_timesteps[start_indices].min()),"
+        },
+        {
+          "line": 552,
+          "text": "        'maximum_timestep': int(buffer.cost_timesteps[start_indices].max()),"
+        },
+        {
+          "line": 553,
+          "text": "    }"
+        },
+        {
+          "line": 2840,
+          "text": "                    if opts.use_context:"
+        },
+        {
+          "line": 2841,
+          "text": "                        batch = buffer.sample("
+        },
+        {
+          "line": 2842,
+          "text": "                            opts.batch_size,"
+        },
+        {
+          "line": 2843,
+          "text": "                            return_indices=opts.safe_rl_cost_temporal_enabled,"
+        },
+        {
+          "line": 2844,
+          "text": "                        )"
+        },
+        {
+          "line": 2845,
+          "text": "                        if opts.safe_rl_enabled:"
+        },
+        {
+          "line": 2846,
+          "text": "                            if opts.safe_rl_cost_temporal_enabled:"
+        },
+        {
+          "line": 2847,
+          "text": "                                b_obs, b_act, b_rew, b_next_obs, b_done, b_ctx, b_next_ctx, b_safety_cost, b_indices = batch"
+        },
+        {
+          "line": 2848,
+          "text": "                            else:"
+        },
+        {
+          "line": 2849,
+          "text": "                                b_obs, b_act, b_rew, b_next_obs, b_done, b_ctx, b_next_ctx, b_safety_cost = batch"
+        },
+        {
+          "line": 2850,
+          "text": "                        else:"
+        },
+        {
+          "line": 2851,
+          "text": "                            b_obs, b_act, b_rew, b_next_obs, b_done, b_ctx, b_next_ctx = batch"
+        },
+        {
+          "line": 2852,
+          "text": "                        b_ctx = b_ctx.to(opts.device)"
+        },
+        {
+          "line": 2853,
+          "text": "                        b_next_ctx = b_next_ctx.to(opts.device)"
+        },
+        {
+          "line": 2854,
+          "text": "                    else:"
+        },
+        {
+          "line": 2855,
+          "text": "                        batch = buffer.sample("
+        },
+        {
+          "line": 2856,
+          "text": "                            opts.batch_size,"
+        },
+        {
+          "line": 2857,
+          "text": "                            return_indices=opts.safe_rl_cost_temporal_enabled,"
+        },
+        {
+          "line": 2858,
+          "text": "                        )"
+        },
+        {
+          "line": 2859,
+          "text": "                        if opts.safe_rl_enabled:"
+        },
+        {
+          "line": 2860,
+          "text": "                            if opts.safe_rl_cost_temporal_enabled:"
+        },
+        {
+          "line": 2861,
+          "text": "                                b_obs, b_act, b_rew, b_next_obs, b_done, b_safety_cost, b_indices = batch"
+        },
+        {
+          "line": 2862,
+          "text": "                            else:"
+        },
+        {
+          "line": 3034,
+          "text": "                    if opts.safe_rl_enabled and cost_horizon_available:"
+        },
+        {
+          "line": 3035,
+          "text": "                        cost_next_target_states = b_next_obs_target"
+        },
+        {
+          "line": 3036,
+          "text": "                        cost_next_actions = next_action_list"
+        },
+        {
+          "line": 3037,
+          "text": "                        cost_next_node_features = node_feat_next"
+        },
+        {
+          "line": 3038,
+          "text": "                        cost_empirical_return = None"
+        },
+        {
+          "line": 3039,
+          "text": "                        cost_bootstrap_done = None"
+        },
+        {
+          "line": 3040,
+          "text": "                        cost_bootstrap_discount = None"
+        },
+        {
+          "line": 3041,
+          "text": "                        if opts.cost_target_type == 'NSTEP_TD':"
+        },
+        {
+          "line": 3042,
+          "text": "                            cost_next_raw = ["
+        },
+        {
+          "line": 3043,
+          "text": "                                value.to(opts.device)"
+        },
+        {
+          "line": 3044,
+          "text": "                                for value in controlled_cost_horizon['next_obs']"
+        },
+        {
+          "line": 3045,
+          "text": "                            ]"
+        },
+        {
+          "line": 3046,
+          "text": "                            cost_next_node_features = ("
+        },
+        {
+          "line": 3047,
+          "text": "                                agent_node_features_from_obs_list(cost_next_raw, bus_counts=getattr(opts, 'retune_bus_counts', None), boundary_schema=getattr(opts, 'r3_boundary_schema', None))"
+        },
+        {
+          "line": 3048,
+          "text": "                                if getattr(opts, 'mixer_node_feat', False)"
+        },
+        {
+          "line": 3049,
+          "text": "                                else None"
+        },
+        {
+          "line": 3050,
+          "text": "                            )"
+        },
+        {
+          "line": 3051,
+          "text": "                            if opts.use_bus_gnn and bus_encoders is not None:"
+        },
+        {
+          "line": 3052,
+          "text": "                                with torch.no_grad():"
+        },
+        {
+          "line": 3053,
+          "text": "                                    cost_policy_embeddings = compute_bus_embeddings("
+        },
+        {
+          "line": 3054,
+          "text": "                                        bus_encoders, cost_next_raw, detach=True"
+        },
+        {
+          "line": 3055,
+          "text": "                                    )"
+        },
+        {
+          "line": 3056,
+          "text": "                                    cost_target_embeddings = compute_bus_embeddings("
+        },
+        {
+          "line": 3057,
+          "text": "                                        target_bus_encoders, cost_next_raw, detach=True"
+        },
+        {
+          "line": 3058,
+          "text": "                                    )"
+        },
+        {
+          "line": 3059,
+          "text": "                                cost_next_policy_states = ["
+        },
+        {
+          "line": 3060,
+          "text": "                                    torch.cat([raw, embedding], dim=1)"
+        },
+        {
+          "line": 3061,
+          "text": "                                    for raw, embedding in zip("
+        },
+        {
+          "line": 3062,
+          "text": "                                        cost_next_raw, cost_policy_embeddings"
+        },
+        {
+          "line": 3063,
+          "text": "                                    )"
+        },
+        {
+          "line": 3064,
+          "text": "                                ]"
+        },
+        {
+          "line": 3065,
+          "text": "                                cost_next_target_states = ["
+        },
+        {
+          "line": 3066,
+          "text": "                                    torch.cat([raw, embedding], dim=1)"
+        },
+        {
+          "line": 3067,
+          "text": "                                    for raw, embedding in zip("
+        },
+        {
+          "line": 3068,
+          "text": "                                        cost_next_raw, cost_target_embeddings"
+        },
+        {
+          "line": 3069,
+          "text": "                                    )"
+        },
+        {
+          "line": 3070,
+          "text": "                                ]"
+        },
+        {
+          "line": 3071,
+          "text": "                            else:"
+        },
+        {
+          "line": 3072,
+          "text": "                                cost_next_policy_states = cost_next_raw"
+        },
+        {
+          "line": 3073,
+          "text": "                                cost_next_target_states = cost_next_raw"
+        },
+        {
+          "line": 3074,
+          "text": "                            with fork_device_rng(opts.device):"
+        },
+        {
+          "line": 3075,
+          "text": "                                with torch.no_grad():"
+        },
+        {
+          "line": 3076,
+          "text": "                                    cost_next_actions = ["
+        },
+        {
+          "line": 3077,
+          "text": "                                        actor.sample(state)[0].detach()"
+        },
+        {
+          "line": 3078,
+          "text": "                                        for actor, state in zip("
+        },
+        {
+          "line": 3079,
+          "text": "                                            actors, cost_next_policy_states"
+        },
+        {
+          "line": 3080,
+          "text": "                                        )"
+        },
+        {
+          "line": 3081,
+          "text": "                                    ]"
+        },
+        {
+          "line": 3082,
+          "text": "                            cost_empirical_return = controlled_cost_horizon["
+        },
+        {
+          "line": 3083,
+          "text": "                                'empirical_cost_return'"
+        },
+        {
+          "line": 3084,
+          "text": "                            ].to(opts.device)"
+        },
+        {
+          "line": 3085,
+          "text": "                            cost_bootstrap_done = controlled_cost_horizon["
+        },
+        {
+          "line": 3086,
+          "text": "                                'bootstrap_done'"
+        },
+        {
+          "line": 3087,
+          "text": "                            ].to(opts.device)"
+        },
+        {
+          "line": 3088,
+          "text": "                            cost_bootstrap_discount = controlled_cost_horizon["
+        },
+        {
+          "line": 3089,
+          "text": "                                'bootstrap_discount'"
+        },
+        {
+          "line": 3090,
+          "text": "                            ].to(opts.device)"
+        },
+        {
+          "line": 3091,
+          "text": "                            cost_next_time_context = ("
+        },
+        {
+          "line": 3092,
+          "text": "                                controlled_cost_horizon['next_time_context'].to("
+        },
+        {
+          "line": 3093,
+          "text": "                                    opts.device"
+        },
+        {
+          "line": 3094,
+          "text": "                                )"
+        },
+        {
+          "line": 3095,
+          "text": "                                if opts.cost_time_context_enabled else None"
+        },
+        {
+          "line": 3096,
+          "text": "                            )"
+        },
+        {
+          "line": 3160,
+          "text": "                    sample_actor_gradients = bool(getattr(opts, 'retune_gradient_diagnostics', True)) and update_counts == 1"
+        },
+        {
+          "line": 3161,
+          "text": "                    with frozen_evaluating_modules(["
+        },
+        {
+          "line": 3162,
+          "text": "                        *critics, mixer, *critics2, mixer2, *cost_critics, cost_mixer,"
+        },
+        {
+          "line": 3163,
+          "text": "                    ]):"
+        },
+        {
+          "line": 3164,
+          "text": "                        for i in range(opts.num_agents):"
+        },
+        {
+          "line": 3165,
+          "text": "                            curr_a, curr_lp = actors[i].sample(b_obs_a[i])"
+        },
+        {
+          "line": 3166,
+          "text": "                            current_log_prob_sum += curr_lp.mean()"
+        },
+        {
+          "line": 3167,
+          "text": "                            r3_current_log_prob_means.append(curr_lp.mean())"
+        },
+        {
+          "line": 3168,
+          "text": "                        "
+        },
+        {
+          "line": 3169,
+          "text": "                            c_new, e_new = critics[i](b_obs_a[i], curr_a)"
+        },
+        {
+          "line": 3170,
+          "text": "                            c_inputs = list(c_reference)"
+        },
+        {
+          "line": 3171,
+          "text": "                            c_inputs[i] = c_new"
+        },
+        {
+          "line": 3172,
+          "text": "                        "
+        },
+        {
+          "line": 3173,
+          "text": "                            f_val = mixer(torch.cat(c_inputs, dim=1), ctx=b_ctx, node_feat=node_feat)"
+        },
+        {
+          "line": 3174,
+          "text": "                        "
+        },
+        {
+          "line": 3175,
+          "text": "                            if r4_twin_enabled:"
+        },
+        {
+          "line": 3176,
+          "text": "                                e_inputs = list(e_reference)"
+        },
+        {
+          "line": 3177,
+          "text": "                                e_inputs[i] = e_new"
+        },
+        {
+          "line": 3178,
+          "text": "                                actor_q1 = f_val + sum(e_inputs)"
+        },
+        {
+          "line": 3179,
+          "text": "                                c_new2, e_new2 = critics2[i](b_obs_a[i], curr_a)"
+        },
+        {
+          "line": 3180,
+          "text": "                                actor_q2 = actor_complete_reward_value("
+        },
+        {
+          "line": 3181,
+          "text": "                                    mixer2, c_reference2, e_reference2, i, c_new2, e_new2,"
+        },
+        {
+          "line": 3182,
+          "text": "                                    ctx=b_ctx, node_feat=node_feat,"
+        },
+        {
+          "line": 3183,
+          "text": "                                )"
+        },
+        {
+          "line": 3184,
+          "text": "                                # Other-region EI terms affect branch selection even"
+        },
+        {
+          "line": 3185,
+          "text": "                                # though their own action-gradient is zero for actor i."
+        },
+        {
+          "line": 3186,
+          "text": "                                loss_actor_reward = -clipped_complete_reward(actor_q1, actor_q2).mean()"
+        },
+        {
+          "line": 3187,
+          "text": "                                r4_update_diagnostics.update(twin_value_diagnostics("
+        },
+        {
+          "line": 3188,
+          "text": "                                    actor_q1, actor_q2, prefix=f'actor_{i}_',"
+        },
+        {
+          "line": 3189,
+          "text": "                                ))"
+        },
+        {
+          "line": 3190,
+          "text": "                            else:"
+        },
+        {
+          "line": 3191,
+          "text": "                                loss_actor_reward = -(f_val + e_new).mean()"
+        },
+        {
+          "line": 3192,
+          "text": "                            actor_alpha = alpha_for_region(alpha, i) if r3_per_region_entropy else alpha"
+        },
+        {
+          "line": 3193,
+          "text": "                            loss_actor_entropy = (actor_alpha * curr_lp).mean()"
+        },
+        {
+          "line": 3194,
+          "text": "                            loss_actor_base = loss_actor_reward + loss_actor_entropy"
+        },
+        {
+          "line": 3195,
+          "text": "                            if opts.r2_actor_safety_enabled:"
+        },
+        {
+          "line": 3196,
+          "text": "                                with fork_device_rng(opts.device):"
+        },
+        {
+          "line": 3197,
+          "text": "                                    current_cost_actions = []"
+        },
+        {
+          "line": 3198,
+          "text": "                                    for j in range(opts.num_agents):"
+        },
+        {
+          "line": 3199,
+          "text": "                                        if j == i:"
+        },
+        {
+          "line": 3200,
+          "text": "                                            current_cost_actions.append(curr_a)"
+        },
+        {
+          "line": 3201,
+          "text": "                                        else:"
+        },
+        {
+          "line": 3202,
+          "text": "                                            with torch.no_grad():"
+        },
+        {
+          "line": 3203,
+          "text": "                                                other_action, _ = actors[j].sample("
+        },
+        {
+          "line": 3204,
+          "text": "                                                    b_obs_a[j]"
+        },
+        {
+          "line": 3205,
+          "text": "                                                )"
+        },
+        {
+          "line": 3206,
+          "text": "                                            current_cost_actions.append("
+        },
+        {
+          "line": 3207,
+          "text": "                                                other_action.detach()"
+        },
+        {
+          "line": 3208,
+          "text": "                                            )"
+        },
+        {
+          "line": 3209,
+          "text": "                                    joint_cost_q_actor = joint_cost_for_actor("
+        },
+        {
+          "line": 3210,
+          "text": "                                        cost_critics=cost_critics,"
+        },
+        {
+          "line": 3211,
+          "text": "                                        cost_mixer=cost_mixer,"
+        },
+        {
+          "line": 3212,
+          "text": "                                        states=b_obs_a,"
+        },
+        {
+          "line": 3213,
+          "text": "                                        current_actions=current_cost_actions,"
+        },
+        {
+          "line": 3214,
+          "text": "                                        node_features=node_feat,"
+        },
+        {
+          "line": 3215,
+          "text": "                                        time_context=cost_time_context,"
+        },
+        {
+          "line": 3216,
+          "text": "                                    )"
+        },
+        {
+          "line": 3217,
+          "text": "                                if opts.r2_fixed_penalty:"
+        },
+        {
+          "line": 3218,
+          "text": "                                    constrained_objective = fixed_penalty_actor_objective("
+        },
+        {
+          "line": 3219,
+          "text": "                                        base_actor_loss=loss_actor_base,"
+        },
+        {
+          "line": 3220,
+          "text": "                                        joint_cost_q=joint_cost_q_actor,"
+        },
+        {
+          "line": 3221,
+          "text": "                                        eta=opts.safe_rl_r2['fixed_penalty_eta'],"
+        },
+        {
+          "line": 3222,
+          "text": "                                    )"
+        },
+        {
+          "line": 3223,
+          "text": "                                else:"
+        },
+        {
+          "line": 3224,
+          "text": "                                    constrained_objective = constrained_actor_objective("
+        },
+        {
+          "line": 3225,
+          "text": "                                        base_actor_loss=loss_actor_base,"
+        },
+        {
+          "line": 3226,
+          "text": "                                        joint_cost_q=joint_cost_q_actor,"
+        },
+        {
+          "line": 3227,
+          "text": "                                        constraint=lagrangian_constraint,"
+        },
+        {
+          "line": 3228,
+          "text": "                                    )"
+        },
+        {
+          "line": 3229,
+          "text": "                                loss_actor = constrained_objective["
+        },
+        {
+          "line": 3230,
+          "text": "                                    'actor_total_loss'"
+        },
+        {
+          "line": 3325,
+          "text": "                    if opts.lagrangian_constrained:"
+        },
+        {
+          "line": 3326,
+          "text": "                        dual_batch_metadata = {"
+        },
+        {
+          "line": 3327,
+          "text": "                            'dual_sampling_semantics': ("
+        },
+        {
+          "line": 3328,
+          "text": "                                opts.safe_rl_dual_sampling_semantics"
+        },
+        {
+          "line": 3329,
+          "text": "                            )"
+        },
+        {
+          "line": 3330,
+          "text": "                        }"
+        },
+        {
+          "line": 3331,
+          "text": "                        with deterministic_modules([*cost_critics, cost_mixer]):"
+        },
+        {
+          "line": 3332,
+          "text": "                            predicted_joint_cost_for_lambda = None"
+        },
+        {
+          "line": 3333,
+          "text": "                            if ("
+        },
+        {
+          "line": 3334,
+          "text": "                                opts.safe_rl_dual_sampling_semantics"
+        },
+        {
+          "line": 3335,
+          "text": "                                == DUAL_SAMPLING_COMPLETE_EPISODE_START"
+        },
+        {
+          "line": 3336,
+          "text": "                            ):"
+        },
+        {
+          "line": 3337,
+          "text": "                                try:"
+        },
+        {
+          "line": 3338,
+          "text": "                                    ("
+        },
+        {
+          "line": 3339,
+          "text": "                                        predicted_joint_cost_for_lambda,"
+        },
+        {
+          "line": 3340,
+          "text": "                                        dual_batch_metadata,"
+        },
+        {
+          "line": 3341,
+          "text": "                                    ) = episode_start_dual_prediction("
+        },
+        {
+          "line": 3342,
+          "text": "                                        buffer=buffer,"
+        },
+        {
+          "line": 3343,
+          "text": "                                        batch_size=opts.batch_size,"
+        },
+        {
+          "line": 3344,
+          "text": "                                        opts=opts,"
+        },
+        {
+          "line": 3345,
+          "text": "                                        actors=actors,"
+        },
+        {
+          "line": 3346,
+          "text": "                                        bus_encoders=bus_encoders,"
+        },
+        {
+          "line": 3347,
+          "text": "                                        cost_critics=cost_critics,"
+        },
+        {
+          "line": 3348,
+          "text": "                                        cost_mixer=cost_mixer,"
+        },
+        {
+          "line": 3349,
+          "text": "                                    )"
+        },
+        {
+          "line": 3350,
+          "text": "                                except CompleteEpisodeStartUnavailable:"
+        },
+        {
+          "line": 3351,
+          "text": "                                    total_dual_episode_start_skip_count += 1"
+        },
+        {
+          "line": 3352,
+          "text": "                                    epoch_dual_episode_start_skip_count += 1"
+        },
+        {
+          "line": 3353,
+          "text": "                            else:"
+        },
+        {
+          "line": 3354,
+          "text": "                                with fork_device_rng(opts.device):"
+        },
+        {
+          "line": 3355,
+          "text": "                                    with torch.no_grad():"
+        },
+        {
+          "line": 3356,
+          "text": "                                        dual_actions = ["
+        },
+        {
+          "line": 3357,
+          "text": "                                            actors[j].sample(b_obs_a[j])[0].detach()"
+        },
+        {
+          "line": 3358,
+          "text": "                                            for j in range(opts.num_agents)"
+        },
+        {
+          "line": 3359,
+          "text": "                                        ]"
+        },
+        {
+          "line": 3360,
+          "text": "                                        predicted_joint_cost_for_lambda = ("
+        },
+        {
+          "line": 3361,
+          "text": "                                            joint_cost_for_actor("
+        },
+        {
+          "line": 3362,
+          "text": "                                                cost_critics=cost_critics,"
+        },
+        {
+          "line": 3363,
+          "text": "                                                cost_mixer=cost_mixer,"
+        },
+        {
+          "line": 3364,
+          "text": "                                                states=b_obs_a,"
+        },
+        {
+          "line": 3365,
+          "text": "                                                current_actions=dual_actions,"
+        },
+        {
+          "line": 3366,
+          "text": "                                                node_features=node_feat,"
+        },
+        {
+          "line": 3367,
+          "text": "                                                time_context=cost_time_context,"
+        },
+        {
+          "line": 3368,
+          "text": "                                            )"
+        },
+        {
+          "line": 3369,
+          "text": "                                        )"
+        },
+        {
+          "line": 3370,
+          "text": "                        if predicted_joint_cost_for_lambda is not None:"
+        },
+        {
+          "line": 3371,
+          "text": "                            dual_result = lagrangian_constraint.dual_step("
+        },
+        {
+          "line": 3372,
+          "text": "                                predicted_joint_cost_for_lambda,"
+        },
+        {
+          "line": 3373,
+          "text": "                                lambda_optim,"
+        },
+        {
+          "line": 3374,
+          "text": "                            )"
+        },
+        {
+          "line": 3375,
+          "text": "                            total_dual_update_count += 1"
+        },
+        {
+          "line": 3376,
+          "text": "                            latest_dual_result = {"
+        }
+      ]
+    },
+    {
+      "label": "M016",
+      "local_path": "E:\\Codex\\projects\\case69-round3-module-screening-20261115\\repo\\september_original_retune\\package\\01_training_code\\02_case69实验原版\\project\\source\\env_69.py",
+      "sha256": "81138ce1e544391d080c5c1c2c24f8a2a208c80bc96d4162abb083bdaa44e4be",
+      "git_blob_sha1": "107d4093eb070787a091f00a4e626d149dca4639",
+      "github_url": "https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/fc780e7b48ade44db091107a023b7e12586cf99b/september_original_retune/package/01_training_code/02_case69%E5%AE%9E%E9%AA%8C%E5%8E%9F%E7%89%88/project/source/env_69.py",
+      "lines": [
+        {
+          "line": 250,
+          "text": "            if profile_load_multiplier is None"
+        },
+        {
+          "line": 251,
+          "text": "            and self.action_protocol == REACTIVE_ACTION_PROTOCOL"
+        },
+        {
+          "line": 252,
+          "text": "            else 1.0 if profile_load_multiplier is None else profile_load_multiplier"
+        },
+        {
+          "line": 253,
+          "text": "        )"
+        },
+        {
+          "line": 254,
+          "text": "        self.pv_p_rated_ratio = float(pv_p_rated_ratio)"
+        },
+        {
+          "line": 255,
+          "text": "        protocol_constraints = ("
+        },
+        {
+          "line": 256,
+          "text": "            device_constraints_for_case(69, protocol_id=self.protocol_id)"
+        },
+        {
+          "line": 257,
+          "text": "            if self.action_protocol == REACTIVE_ACTION_PROTOCOL"
+        },
+        {
+          "line": 258,
+          "text": "            else {}"
+        },
+        {
+          "line": 259,
+          "text": "        )"
+        },
+        {
+          "line": 260,
+          "text": "        self.pv_q_ramp_ratio = float("
+        },
+        {
+          "line": 261,
+          "text": "            protocol_constraints.get(\"pv_q_ramp_ratio\", 0.20)"
+        },
+        {
+          "line": 262,
+          "text": "            if pv_q_ramp_ratio is None"
+        },
+        {
+          "line": 263,
+          "text": "            else pv_q_ramp_ratio"
+        },
+        {
+          "line": 264,
+          "text": "        )"
+        },
+        {
+          "line": 265,
+          "text": "        self.svc_q_limit_mvar = float("
+        },
+        {
+          "line": 266,
+          "text": "            protocol_constraints.get(\"compensator_q_limit_mvar\", 1.0)"
+        },
+        {
+          "line": 267,
+          "text": "            if svc_q_limit_mvar is None"
+        },
+        {
+          "line": 268,
+          "text": "            else svc_q_limit_mvar"
+        },
+        {
+          "line": 269,
+          "text": "        )"
+        },
+        {
+          "line": 270,
+          "text": "        self.svc_q_ramp_ratio = float("
+        },
+        {
+          "line": 271,
+          "text": "            protocol_constraints.get(\"compensator_q_ramp_ratio\", 0.25)"
+        },
+        {
+          "line": 272,
+          "text": "            if svc_q_ramp_ratio is None"
+        },
+        {
+          "line": 273,
+          "text": "            else svc_q_ramp_ratio"
+        },
+        {
+          "line": 274,
+          "text": "        )"
+        },
+        {
+          "line": 275,
+          "text": "        self.v_min = 0.95 if self.action_protocol == REACTIVE_ACTION_PROTOCOL else 0.90"
+        },
+        {
+          "line": 276,
+          "text": "        self.v_max = 1.05 if self.action_protocol == REACTIVE_ACTION_PROTOCOL else 1.10"
+        },
+        {
+          "line": 277,
+          "text": "        self.severe_v_min = 0.90"
+        }
+      ]
+    },
+    {
+      "label": "fmasac_utils.py",
+      "local_path": "E:\\Codex\\projects\\case69-round3-module-screening-20261115\\repo\\september_original_retune\\package\\01_training_code\\02_case69实验原版\\project\\source\\fmasac_utils.py",
+      "sha256": "1ae5486c18f9bc6a78a6cc17753c6da7105501af19818e8dc66d24d5c7a846d6",
+      "git_blob_sha1": "f463c47883f1bfff938cd63a3ad24df8110997be",
+      "github_url": "https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/fc780e7b48ade44db091107a023b7e12586cf99b/september_original_retune/package/01_training_code/02_case69%E5%AE%9E%E9%AA%8C%E5%8E%9F%E7%89%88/project/source/fmasac_utils.py",
+      "lines": [
+        {
+          "line": 265,
+          "text": "        if self.store_safety_cost:"
+        },
+        {
+          "line": 266,
+          "text": "            result = (*result, torch.FloatTensor(self.safety_costs[ind]))"
+        },
+        {
+          "line": 267,
+          "text": "        if return_indices:"
+        },
+        {
+          "line": 268,
+          "text": "            return (*result, torch.as_tensor(ind, dtype=torch.long))"
+        },
+        {
+          "line": 269,
+          "text": "        return result"
+        },
+        {
+          "line": 270,
+          "text": ""
+        },
+        {
+          "line": 271,
+          "text": "    def sample(self, batch_size, *, return_indices: bool = False):"
+        },
+        {
+          "line": 272,
+          "text": "        if self.size <= 0:"
+        },
+        {
+          "line": 273,
+          "text": "            raise ValueError(\"cannot sample an empty replay buffer\")"
+        },
+        {
+          "line": 274,
+          "text": "        if self.rng is None:"
+        },
+        {
+          "line": 275,
+          "text": "            ind = np.random.randint(0, self.size, size=int(batch_size))"
+        },
+        {
+          "line": 276,
+          "text": "        else:"
+        },
+        {
+          "line": 277,
+          "text": "            ind = self.rng.integers(0, self.size, size=int(batch_size))"
+        },
+        {
+          "line": 278,
+          "text": "        return self._batch_from_indices(ind, return_indices=return_indices)"
+        },
+        {
+          "line": 279,
+          "text": ""
+        },
+        {
+          "line": 280,
+          "text": "    def complete_episode_start_indices(self):"
+        },
+        {
+          "line": 281,
+          "text": "        \"\"\"Return starts whose complete ordered episode remains in the ring buffer.\"\"\""
+        },
+        {
+          "line": 282,
+          "text": ""
+        },
+        {
+          "line": 283,
+          "text": "        if not self.store_cost_temporal:"
+        },
+        {
+          "line": 284,
+          "text": "            raise RuntimeError(\"Cost temporal replay is disabled\")"
+        },
+        {
+          "line": 285,
+          "text": "        if self.size <= 0:"
+        },
+        {
+          "line": 321,
+          "text": "    def sample_complete_episode_starts("
+        },
+        {
+          "line": 322,
+          "text": "        self,"
+        },
+        {
+          "line": 323,
+          "text": "        batch_size,"
+        },
+        {
+          "line": 324,
+          "text": "        *,"
+        },
+        {
+          "line": 325,
+          "text": "        return_indices: bool = True,"
+        },
+        {
+          "line": 326,
+          "text": "    ):"
+        },
+        {
+          "line": 327,
+          "text": "        \"\"\"Sample only t=0 states from complete episodes, with replacement.\"\"\""
+        },
+        {
+          "line": 328,
+          "text": ""
+        },
+        {
+          "line": 329,
+          "text": "        count = int(batch_size)"
+        },
+        {
+          "line": 330,
+          "text": "        if count <= 0:"
+        },
+        {
+          "line": 331,
+          "text": "            raise ValueError(\"episode-start batch size must be positive\")"
+        },
+        {
+          "line": 332,
+          "text": "        starts = self.complete_episode_start_indices()"
+        },
+        {
+          "line": 333,
+          "text": "        if starts.size == 0:"
+        },
+        {
+          "line": 334,
+          "text": "            raise CompleteEpisodeStartUnavailable("
+        },
+        {
+          "line": 335,
+          "text": "                \"no complete episode start is available for dual sampling\""
+        },
+        {
+          "line": 336,
+          "text": "            )"
+        },
+        {
+          "line": 337,
+          "text": "        if self.episode_start_rng is None:"
+        },
+        {
+          "line": 338,
+          "text": "            selected = np.random.choice(starts, size=count, replace=True)"
+        },
+        {
+          "line": 339,
+          "text": "        else:"
+        },
+        {
+          "line": 340,
+          "text": "            selected = self.episode_start_rng.choice(starts, size=count, replace=True)"
+        },
+        {
+          "line": 341,
+          "text": "        return self._batch_from_indices("
+        },
+        {
+          "line": 342,
+          "text": "            selected,"
+        },
+        {
+          "line": 343,
+          "text": "            return_indices=return_indices,"
+        },
+        {
+          "line": 344,
+          "text": "        )"
+        },
+        {
+          "line": 345,
+          "text": ""
+        },
+        {
+          "line": 346,
+          "text": "    def cost_time_context(self, indices):"
+        },
+        {
+          "line": 347,
+          "text": "        \"\"\"Return current/one-step-next tau for Safe RL Cost samples.\"\"\""
+        },
+        {
+          "line": 348,
+          "text": ""
+        }
+      ],
+      "github_metadata": {
+        "path": "september_original_retune/package/01_training_code/02_case69实验原版/project/source/fmasac_utils.py",
+        "sha": "f463c47883f1bfff938cd63a3ad24df8110997be",
+        "size": 36335
+      },
+      "github_bytes_match": true,
+      "r4_inherited_source_path": "E:\\Codex\\projects\\case69-round4-kaggle-20261126\\september_original_retune\\package\\01_training_code\\02_case69瀹為獙鍘熺増\\project\\source\\fmasac_utils.py",
+      "r4_inherited_source_sha256": "1ae5486c18f9bc6a78a6cc17753c6da7105501af19818e8dc66d24d5c7a846d6",
+      "r4_inherited_bytes_identical": true
+    },
+    {
+      "label": "q1_vvc_protocol.py",
+      "local_path": "E:\\Codex\\projects\\case69-round3-module-screening-20261115\\repo\\september_original_retune\\package\\01_training_code\\02_case69实验原版\\project\\source\\q1_vvc_protocol.py",
+      "sha256": "df25ac19beac3c6582fb18d50d1076dc3e8a9665c536beb6707c3e2171935bd0",
+      "git_blob_sha1": "86ba72c0edbff0e824f9d1a2c0b6d065ed0514b5",
+      "github_url": "https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/fc780e7b48ade44db091107a023b7e12586cf99b/september_original_retune/package/01_training_code/02_case69%E5%AE%9E%E9%AA%8C%E5%8E%9F%E7%89%88/project/source/q1_vvc_protocol.py",
+      "lines": [
+        {
+          "line": 467,
+          "text": "def map_reactive_action("
+        },
+        {
+          "line": 468,
+          "text": "    command: float, *, previous_q: float, q_cap: float, ramp: float,"
+        },
+        {
+          "line": 469,
+          "text": "    parameterization: str = ABSOLUTE_Q_PARAMETERIZATION,"
+        },
+        {
+          "line": 470,
+          "text": ") -> tuple[float, bool, bool]:"
+        },
+        {
+          "line": 471,
+          "text": "    \"\"\"Map one normalized replay command to physically feasible reactive power."
+        },
+        {
+          "line": 472,
+          "text": ""
+        },
+        {
+          "line": 473,
+          "text": "    Replay and policy densities remain in command ``u`` space in both modes."
+        },
+        {
+          "line": 474,
+          "text": "    The optional affine map removes many-to-one ramp clipping without changing"
+        },
+        {
+          "line": 475,
+          "text": "    any device limit.  Capability projection before an action remains the"
+        },
+        {
+          "line": 476,
+          "text": "    responsibility of apply_profile, as in the September environment."
+        },
+        {
+          "line": 477,
+          "text": "    \"\"\""
+        },
+        {
+          "line": 478,
+          "text": "    if parameterization not in REACTIVE_ACTION_PARAMETERIZATIONS:"
+        },
+        {
+          "line": 479,
+          "text": "        raise ValueError(f\"unsupported action parameterization: {parameterization}\")"
+        },
+        {
+          "line": 480,
+          "text": "    if not np.isfinite([command, previous_q, q_cap, ramp]).all():"
+        },
+        {
+          "line": 481,
+          "text": "        raise ValueError(\"reactive action and device state must be finite\")"
+        },
+        {
+          "line": 482,
+          "text": "    if q_cap < 0.0 or ramp < 0.0:"
+        },
+        {
+          "line": 483,
+          "text": "        raise ValueError(\"reactive capability and ramp must be nonnegative\")"
+        },
+        {
+          "line": 484,
+          "text": "    u = float(np.clip(command, -1.0, 1.0))"
+        },
+        {
+          "line": 485,
+          "text": "    if parameterization == FEASIBLE_INTERVAL_PARAMETERIZATION:"
+        },
+        {
+          "line": 486,
+          "text": "        low = max(-q_cap, previous_q - ramp)"
+        },
+        {
+          "line": 487,
+          "text": "        high = min(q_cap, previous_q + ramp)"
+        },
+        {
+          "line": 488,
+          "text": "        if low > high:"
+        },
+        {
+          "line": 489,
+          "text": "            raise ValueError(\"empty feasible interval; project current Q to capability first\")"
+        },
+        {
+          "line": 490,
+          "text": "        target = low + 0.5 * (u + 1.0) * (high - low)"
+        },
+        {
+          "line": 491,
+          "text": "    else:"
+        },
+        {
+          "line": 492,
+          "text": "        target = u * q_cap"
+        },
+        {
+          "line": 493,
+          "text": "    ramped = float(np.clip(target, previous_q - ramp, previous_q + ramp))"
+        },
+        {
+          "line": 494,
+          "text": "    applied = float(np.clip(ramped, -q_cap, q_cap))"
+        },
+        {
+          "line": 495,
+          "text": "    return applied, abs(ramped - target) > 1e-9, abs(applied - ramped) > 1e-9"
+        },
+        {
+          "line": 496,
+          "text": ""
+        },
+        {
+          "line": 497,
+          "text": ""
+        },
+        {
+          "line": 498,
+          "text": "class PhysicsAlignedVVCState:"
+        },
+        {
+          "line": 499,
+          "text": "    \"\"\"Stateful exogenous profile and reactive actuator mapper.\"\"\""
+        },
+        {
+          "line": 670,
+          "text": "        capability_clipped = self._profile_capability_clip_count"
+        },
+        {
+          "line": 671,
+          "text": "        command_vector = np.clip(np.concatenate(actions), -1.0, 1.0)"
+        },
+        {
+          "line": 672,
+          "text": "        normalized_l1 = float(np.abs(command_vector).sum())"
+        },
+        {
+          "line": 673,
+          "text": "        applied_delta_l1 = 0.0"
+        },
+        {
+          "line": 674,
+          "text": ""
+        },
+        {
+          "line": 675,
+          "text": "        for agent_idx, area_buses in enumerate(self.areas):"
+        },
+        {
+          "line": 676,
+          "text": "            action = np.asarray(actions[agent_idx], dtype=float).reshape(-1)"
+        },
+        {
+          "line": 677,
+          "text": "            ptr = 0"
+        },
+        {
+          "line": 678,
+          "text": ""
+        },
+        {
+          "line": 679,
+          "text": "            area_pv = pv_sgen_indices(self.net, buses=area_buses)"
+        },
+        {
+          "line": 680,
+          "text": "            for idx in area_pv:"
+        },
+        {
+          "line": 681,
+          "text": "                a = float(np.clip(action[ptr], -1.0, 1.0))"
+        },
+        {
+          "line": 682,
+          "text": "                s_max = float(self.net.sgen.at[idx, \"sn_mva\"])"
+        },
+        {
+          "line": 683,
+          "text": "                p_available = float(self.net.sgen.at[idx, \"p_mw\"])"
+        },
+        {
+          "line": 684,
+          "text": "                q_cap = float(np.sqrt(max(0.0, s_max**2 - p_available**2)))"
+        },
+        {
+          "line": 685,
+          "text": "                previous_q = float(self._pv_prev_q.get(int(idx), 0.0))"
+        },
+        {
+          "line": 686,
+          "text": "                ramp = self.pv_q_ramp_ratio * s_max"
+        },
+        {
+          "line": 687,
+          "text": "                applied_q, was_rate_limited, was_capability_clipped = map_reactive_action("
+        },
+        {
+          "line": 688,
+          "text": "                    a, previous_q=previous_q, q_cap=q_cap, ramp=ramp,"
+        },
+        {
+          "line": 689,
+          "text": "                    parameterization=self.action_parameterization,"
+        },
+        {
+          "line": 690,
+          "text": "                )"
+        },
+        {
+          "line": 691,
+          "text": "                rate_limited += int(was_rate_limited)"
+        },
+        {
+          "line": 692,
+          "text": "                capability_clipped += int(was_capability_clipped)"
+        },
+        {
+          "line": 693,
+          "text": "                self.net.sgen.at[idx, \"q_mvar\"] = applied_q"
+        },
+        {
+          "line": 694,
+          "text": "                self._pv_prev_q[int(idx)] = applied_q"
+        },
+        {
+          "line": 695,
+          "text": "                applied_delta_l1 += abs(applied_q - previous_q)"
+        },
+        {
+          "line": 696,
+          "text": "                ptr += 1"
+        },
+        {
+          "line": 697,
+          "text": ""
+        },
+        {
+          "line": 698,
+          "text": "            area_compensators = compensator_sgen_indices("
+        },
+        {
+          "line": 699,
+          "text": "                self.net,"
+        },
+        {
+          "line": 700,
+          "text": "                buses=area_buses,"
+        },
+        {
+          "line": 701,
+          "text": "            )"
+        },
+        {
+          "line": 702,
+          "text": "            for idx in area_compensators:"
+        },
+        {
+          "line": 703,
+          "text": "                a = float(np.clip(action[ptr], -1.0, 1.0))"
+        },
+        {
+          "line": 704,
+          "text": "                q_limit = compensator_q_limit_mvar("
+        },
+        {
+          "line": 705,
+          "text": "                    self.net,"
+        },
+        {
+          "line": 706,
+          "text": "                    int(idx),"
+        },
+        {
+          "line": 707,
+          "text": "                    self.svc_q_limit_mvar,"
+        },
+        {
+          "line": 708,
+          "text": "                )"
+        },
+        {
+          "line": 709,
+          "text": "                previous_support_q = float(self._svc_prev_support_q.get(int(idx), 0.0))"
+        },
+        {
+          "line": 710,
+          "text": "                ramp = self.svc_q_ramp_ratio * q_limit"
+        },
+        {
+          "line": 711,
+          "text": "                support_q, was_rate_limited, was_capability_clipped = map_reactive_action("
+        },
+        {
+          "line": 712,
+          "text": "                    a, previous_q=previous_support_q, q_cap=q_limit, ramp=ramp,"
+        },
+        {
+          "line": 713,
+          "text": "                    parameterization=self.action_parameterization,"
+        },
+        {
+          "line": 714,
+          "text": "                )"
+        },
+        {
+          "line": 715,
+          "text": "                rate_limited += int(was_rate_limited)"
+        },
+        {
+          "line": 716,
+          "text": "                capability_clipped += int(was_capability_clipped)"
+        },
+        {
+          "line": 717,
+          "text": "                self.net.sgen.at[idx, \"p_mw\"] = 0.0"
+        },
+        {
+          "line": 718,
+          "text": "                self.net.sgen.at[idx, \"q_mvar\"] = support_q"
+        },
+        {
+          "line": 719,
+          "text": "                self._svc_prev_support_q[int(idx)] = support_q"
+        },
+        {
+          "line": 720,
+          "text": "                applied_delta_l1 += abs(support_q - previous_support_q)"
+        },
+        {
+          "line": 721,
+          "text": "                ptr += 1"
+        },
+        {
+          "line": 722,
+          "text": ""
+        },
+        {
+          "line": 723,
+          "text": "        p_available_total = ("
+        }
+      ],
+      "github_metadata": {
+        "path": "september_original_retune/package/01_training_code/02_case69实验原版/project/source/q1_vvc_protocol.py",
+        "sha": "86ba72c0edbff0e824f9d1a2c0b6d065ed0514b5",
+        "size": 32344
+      },
+      "github_bytes_match": true,
+      "r4_inherited_source_path": "E:\\Codex\\projects\\case69-round4-kaggle-20261126\\september_original_retune\\package\\01_training_code\\02_case69瀹為獙鍘熺増\\project\\source\\q1_vvc_protocol.py",
+      "r4_inherited_source_sha256": "df25ac19beac3c6582fb18d50d1076dc3e8a9665c536beb6707c3e2171935bd0",
+      "r4_inherited_bytes_identical": true
+    },
+    {
+      "label": "cost_calibration_policy_semantics",
+      "local_path": "E:\\Codex\\projects\\case69-round3-module-screening-20261115\\repo\\september_original_retune\\package\\09_september_retune\\analyze_cost_calibration.py",
+      "sha256": "6d5e61e93a3107deda90bb3cec54d056826db8df645510abd7faaf5d2ac8489d",
+      "git_blob_sha1": "21c3377a2588c13ed11444a8aa1ac894fc1c6cd9",
+      "github_url": "https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/abbc5f5491c9e956854d54cb18ff6924bc98e02f/september_original_retune/package/09_september_retune/analyze_cost_calibration.py",
+      "lines": [
+        {
+          "line": 1,
+          "text": "\"\"\"Read-only calibration of a trusted local P0 checkpoint on saved stochastic traces."
+        },
+        {
+          "line": 2,
+          "text": ""
+        },
+        {
+          "line": 3,
+          "text": "This diagnostic never invokes a training entrypoint, creates optimizers, changes"
+        },
+        {
+          "line": 4,
+          "text": "runtime code, or writes into a run directory. It deliberately supports only the"
+        },
+        {
+          "line": 5,
+          "text": "observed global-encoder R1 Cost-Q contract and fails closed for other semantics."
+        },
+        {
+          "line": 6,
+          "text": "\"\"\""
+        },
+        {
+          "line": 7,
+          "text": "from __future__ import annotations"
+        },
+        {
+          "line": 100,
+          "text": "    trace_dir = run / \"validation_stochastic\" / f\"epoch_{args.epoch:03d}\""
+        },
+        {
+          "line": 101,
+          "text": "    saved_episodes = json.loads((trace_dir / \"episodes.json\").read_text())"
+        },
+        {
+          "line": 102,
+          "text": "    if len(saved_episodes) != 5:"
+        },
+        {
+          "line": 103,
+          "text": "        raise ValueError(\"Expected exactly five completed stochastic validation scenes\")"
+        },
+        {
+          "line": 104,
+          "text": "    provenance[\"saved_episodes_sha256\"] = file_sha(trace_dir / \"episodes.json\")"
+        },
+        {
+          "line": 105,
+          "text": "    module_states = checkpoint[\"module_states\"]"
+        },
+        {
+          "line": 177,
+          "text": "            policy_seed = (int(scene[\"profile_seed\"]) + 104729) % (2**31 - 1)"
+        },
+        {
+          "line": 178,
+          "text": "            torch.manual_seed(policy_seed)"
+        },
+        {
+          "line": 179,
+          "text": "            scorer = TransitionScorer(RewardConfig(**profile[\"reward_config\"]))"
+        },
+        {
+          "line": 180,
+          "text": "            previous_action = [0.0] * sum(opts.act_dims)"
+        },
+        {
+          "line": 181,
+          "text": "            previous_q = flatten_vectors(controlled_q_by_agent(env))"
+        },
+        {
+          "line": 182,
+          "text": "            rows, errors = [], {}"
+        },
+        {
+          "line": 183,
+          "text": "            for index, stored in enumerate(trace):"
+        },
+        {
+          "line": 184,
+          "text": "                if stored[\"policy_noise_seed\"] != policy_seed or stored[\"step_in_scene\"] != index + 1:"
+        },
+        {
+          "line": 185,
+          "text": "                    raise ValueError(\"Trace seed or step order mismatch\")"
+        },
+        {
+          "line": 186,
+          "text": "                # Read only current observation and current recorded action."
+        },
+        {
+          "line": 187,
+          "text": "                # No subsequent observation or cost exists yet in this computation."
+        },
+        {
+          "line": 188,
+          "text": "                generated = policy_actions(opts, actors, encoder, obs, \"stochastic\")"
+        },
+        {
+          "line": 189,
+          "text": "                verify(\"regenerated_policy_action\", flatten_vectors(generated), stored[\"actions\"], errors, atol=1e-6)"
+        },
+        {
+          "line": 190,
+          "text": "                flat = np.asarray(stored[\"actions\"], dtype=np.float32)"
+        },
+        {
+          "line": 191,
+          "text": "                actions = list(np.split(flat, np.cumsum(opts.act_dims)[:-1]))"
+        },
+        {
+          "line": 192,
+          "text": "                tensors = [torch.as_tensor(v, dtype=torch.float32).unsqueeze(0) for v in obs]"
+        },
+        {
+          "line": 193,
+          "text": "                embeddings = compute_bus_embeddings(encoder, tensors, detach=True)"
+        },
+        {
+          "line": 232,
+          "text": "    report = {\"schema\": \"offline_stochastic_cost_calibration_v1\", \"status\": \"REPLAY_VERIFIED\","
+        },
+        {
+          "line": 233,
+          "text": "        \"provenance\": provenance, \"trace_sha256\": trace_hashes,"
+        },
+        {
+          "line": 234,
+          "text": "        \"semantics\": {\"prediction\": \"online unweighted joint Cost-Q from original joint_cost_for_actor\","
+        },
+        {
+          "line": 235,
+          "text": "            \"model_state\": \"strict-loaded checkpoint; all modules eval, gradients disabled; no optimizer or training\","
+        },
+        {
+          "line": 236,
+          "text": "            \"inputs\": \"pre-action current raw observations + original global GCN embeddings; original node features with explicit bus_counts\","
+        },
+        {
+          "line": 237,
+          "text": "            \"context\": \"Original R1 CostMixer has ctx_dim=0 and joint_cost_from_components uses ctx=None. cost_time_context_enabled=False; no added reward context or future time features.\","
+        },
+        {
+          "line": 238,
+          "text": "            \"action\": \"recorded stochastic joint action; additionally regenerate and verify same checkpoint policy with original noise seed\","
+        },
+        {
+          "line": 239,
+          "text": "            \"mc\": \"realized finite-episode sum of safety_cost_t, gamma=.9, terminal bootstrap=0\","
+        },
+        {
+          "line": 240,
+          "text": "            \"limitations\": [\"Five stochastic trajectories are noisy realizations, not noiseless conditional expected-Q targets.\","
+        },
+        {
+          "line": 241,
+          "text": "                \"The 480 timesteps are strongly correlated within five trajectories; correlations and quantiles are descriptive, not independent-sample inference.\","
+        },
+        {
+          "line": 242,
+          "text": "                \"Single training seed and one checkpoint; no new policy-performance conclusion or causal attribution.\","
+        },
+        {
+          "line": 243,
+          "text": "                \"Recorded per-device executed Q and voltage extrema/region costs are verified; the original trace does not contain every bus voltage vector.\","
+        },
+        {
+          "line": 244,
+          "text": "                \"No deterministic-policy trace is used as a substitute for stochastic-policy Cost-Q calibration.\"]},"
+        },
+        {
+          "line": 245,
+          "text": "        \"replay_verification\": {\"episodes\": 5, \"timesteps\": len(samples), \"max_abs_errors\": global_max_errors,"
+        },
+        {
+          "line": 246,
+          "text": "                                \"physical_tolerance\": 1e-10, \"safety_cost_tolerance\": 1e-12, \"action_tolerance\": 1e-6},"
+        }
+      ],
+      "github_metadata": {
+        "path": "september_original_retune/package/09_september_retune/analyze_cost_calibration.py",
+        "sha": "21c3377a2588c13ed11444a8aa1ac894fc1c6cd9",
+        "size": 20072
+      },
+      "github_bytes_match": true
+    }
+  ],
+  "r4_archive_reported_source": {
+    "SOURCE_COMMIT.txt": "abbc5f5491c9e956854d54cb18ff6924bc98e02f\n5776f80ace7faf68942e43ca65a552f48a52f45404944c9aa57bcb0fb3b2c829\n"
+  },
+  "r4_bundle_member_count": 51,
+  "r4_bundle_members": [
+    "KAGGLE_RECOVERY_ADAPTERS.json",
+    "SOURCE_COMMIT.txt",
+    "T4_BINDINGS.json",
+    "analysis/confirmation/REPORT_ZH.md",
+    "analysis/confirmation/confirmation_report.json",
+    "analysis/confirmation/factorial_effects.csv",
+    "analysis/confirmation/paired_seed_summary.csv",
+    "analysis/confirmation/seed_endpoints.csv",
+    "analysis/development/REPORT_ZH.md",
+    "analysis/development/factorial_effects.csv",
+    "analysis/development/paired_seed_summary.csv",
+    "analysis/development/seed_endpoints.csv",
+    "analysis/development/selection.json",
+    "backups/R4_confirmation_SINGLE_ANCHOR_s1593924192/backup_receipt.json",
+    "backups/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/backup_receipt.json",
+    "backups/R4_confirmation_TWIN_ANCHOR_s1593924192/backup_receipt.json",
+    "backups/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/backup_receipt.json",
+    "engineering/r4_preflight_1795762760470858454/budget_receipt.json",
+    "engineering/r4_preflight_1795762760470858454/exact_resume_report.json",
+    "engineering/r4_preflight_1795762760470858454/physics/REPORT.json",
+    "evaluations/R4_confirmation_SINGLE_ANCHOR_s1593924192/evaluation_summary.json",
+    "evaluations/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/evaluation_summary.json",
+    "evaluations/R4_confirmation_TWIN_ANCHOR_s1593924192/evaluation_summary.json",
+    "evaluations/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/evaluation_summary.json",
+    "gates/backup.json",
+    "gates/runtime.json",
+    "plan_lock.json",
+    "queue/state.json",
+    "queue/status.json",
+    "recovery/completion.json",
+    "recovery/e200_original_runner_result.json",
+    "recovery/e200_stage_receipts.json",
+    "recovery/fullstate_retry_validation.json",
+    "recovery/queue_before_endpoint_reconciliation.json",
+    "recovery/recipe_repair_audit.json",
+    "recovery/recipe_repair_audit_before_factory_check.json",
+    "recovery/retry_authorization.json",
+    "recovery/retry_start.json",
+    "recovery/start.json",
+    "runs/R4_confirmation_SINGLE_ANCHOR_s1593924192/cross_t4_resume.json",
+    "runs/R4_confirmation_SINGLE_ANCHOR_s1593924192/run_result.json",
+    "runs/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/cross_t4_resume.json",
+    "runs/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/run_result.json",
+    "runs/R4_confirmation_TWIN_ANCHOR_s1593924192/cross_t4_resume.json",
+    "runs/R4_confirmation_TWIN_ANCHOR_s1593924192/run_result.json",
+    "runs/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/cross_t4_resume.json",
+    "runs/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/run_result.json",
+    "t4_second_acceptance/engineering/r4_preflight_1795762760456666466/budget_receipt.json",
+    "t4_second_acceptance/engineering/r4_preflight_1795762760456666466/exact_resume_report.json",
+    "t4_second_acceptance/engineering/r4_preflight_1795762760456666466/physics/REPORT.json",
+    "t4_second_acceptance/gates/runtime.json"
+  ],
+  "r4_run_metadata": [
+    {
+      "member": "runs/R4_confirmation_SINGLE_ANCHOR_s1593924192/run_result.json",
+      "candidate": "SINGLE_ANCHOR",
+      "seed": 1593924192,
+      "source_sha256": "88ffa6316c1209c6825fdd416e7463628d1fbb79dfbfea719da9abcd018836b4",
+      "execution_source_sha256": "2cbbdd715a6c0b41da24e9ed4cf9896002b0b4af78edf76599d45491a25ac2e4",
+      "completed_epochs": 200,
+      "effective_options": {
+        "actor_lr": 0.0003,
+        "actor_lr_floor_ratio": 0.2,
+        "adj_mode": "inv_z",
+        "auto_alpha": true,
+        "batch_size": 64,
+        "buffer_size": 100000,
+        "bus_gnn_dropout": 0.0,
+        "bus_gnn_embed_dim": 32,
+        "bus_gnn_hidden_dim": 64,
+        "bus_gnn_layers": 2,
+        "bus_gnn_lr_scale": 0.1,
+        "bus_gnn_scope": "global",
+        "bus_gnn_use_base_topology": true,
+        "bus_gnn_weight_mode": "inv_z",
+        "contiguous_partition": true,
+        "cost_data_control_horizon": 3,
+        "cost_n_step_horizon": 3,
+        "cost_target_type": "NSTEP_TD",
+        "cost_time_context_definition": "NONE",
+        "cost_time_context_enabled": false,
+        "cost_value_architecture": "R1_RESIDUAL_FREE_COST_VALUE",
+        "critic_lr": 0.0003,
+        "critic_lr_floor_ratio": 0.2,
+        "development_constraint_budget": null,
+        "dist_seed": 1593924192,
+        "disturbance": "none",
+        "dynamic_actor_e2_real_backprop": false,
+        "dynamic_actor_method": "control_none_local",
+        "dynamic_actor_smoke_override": false,
+        "edge_drop": 0.1,
+        "entropy_ratio": 0.9,
+        "fed_alpha": 0.3,
+        "fed_mix_scope": "shared_actor_only",
+        "fed_mode": "none",
+        "fed_personalized_topo_beta": 0.35,
+        "fed_round_every": 10,
+        "fed_self_weight_floor": 0.7,
+        "fed_similarity_temperature": 2.0,
+        "grad_clip": 1.0,
+        "hidden_dim": 256,
+        "init_alpha": 0.05,
+        "initial_lambda": null,
+        "lagrangian_constrained": false,
+        "lambda_lr": null,
+        "mixer_disable_gat": true,
+        "mixer_gat_ramp_epochs": 50,
+        "mixer_gate_init_bias": -5.0,
+        "mixer_gate_lr_scale": 0.1,
+        "mixer_gate_reg": 0.0,
+        "mixer_gnn_lr_scale": 0.1,
+        "mixer_node_feat": true,
+        "mixer_use_base_topology": true,
+        "mixer_weight_decay": 0.0001,
+        "num_agents": 4,
+        "obs_dropout_ratio": 0.0,
+        "obs_noise_std": 0.0,
+        "outage_k": 0,
+        "partition_seed": 0,
+        "r2_actor_safety_enabled": false,
+        "r2_fixed_penalty": false,
+        "r2_local_cost_only": false,
+        "r4_reward_critic_mode": "single",
+        "reset_load_mode": "keep",
+        "retune_action_parameterization": "feasible_interval",
+        "retune_actor_safety_enabled": false,
+        "retune_alpha_min": 0.001,
+        "retune_execution_state": true,
+        "retune_gradient_diagnostics": true,
+        "round3_candidate_config": {
+          "cost_encoder_hidden_dim": 64,
+          "entropy_mode": "shared",
+          "federation_mode": "none",
+          "federation_step": 0.1,
+          "fixed_lambda": 10.0,
+          "graph_mode": "original",
+          "proximal_mu": 0.001,
+          "safety_mode": "off"
+        },
+        "safe_rl_constraint_semantics_id": "",
+        "safe_rl_cost_temporal_enabled": true,
+        "safe_rl_dual_sampling_semantics": "REPLAY_OCCUPANCY",
+        "safe_rl_enabled": true,
+        "safe_rl_method_identity": "B_COST_ESTIMATOR_NO_POLICY_COUPLING_GPU_SWEEP_V1",
+        "safe_rl_protocol_id": "CASE69_ROUND4_JOB_V1",
+        "safe_rl_r2_enabled": true,
+        "safe_rl_schema_version": 2,
+        "safe_rl_stage": "cost_critic_only",
+        "tau": 0.005,
+        "topology_seed": 1593924192,
+        "upstream_voltage_amp": 0.0,
+        "use_bus_gnn": true,
+        "use_context": true
+      },
+      "mechanism_contract": {
+        "actor_safety_coupling": false,
+        "base_algorithm": "September CI/EI with explicitly isolated Round4 learning extensions",
+        "boundary_features_enabled": false,
+        "bus_gcn_enabled": true,
+        "context_enabled": true,
+        "cost_estimator_enabled": true,
+        "cost_n_step_horizon": 3,
+        "cost_target_type": "NSTEP_TD",
+        "dual_optimizer_enabled": false,
+        "dynamic_actor_federation": false,
+        "entry_equivalent_S0": false,
+        "federation_numeric_locks_preserved": true,
+        "fixed_electrical_propagation": false,
+        "independent_reward_value_chains": 1,
+        "native_CI_EI_source_loop_preserved": false,
+        "native_S0": false,
+        "regional_branch_enabled": false,
+        "regional_gat_reward_and_cost": false,
+        "regional_graph_mode": "original",
+        "reward_critic_mode": "single",
+        "round3_candidate_config": {
+          "cost_encoder_hidden_dim": 64,
+          "entropy_mode": "shared",
+          "federation_mode": "none",
+          "federation_step": 0.1,
+          "fixed_lambda": 10.0,
+          "graph_mode": "original",
+          "proximal_mu": 0.001,
+          "safety_mode": "off"
+        },
+        "unrecorded_module_reasons": {
+          "lagrangian_constraint": "actor_safety_disabled_no_lagrangian_module"
+        },
+        "unrecorded_module_roles": [
+          "lagrangian_constraint"
+        ]
+      },
+      "optimizer_counts": {
+        "actor_0": 17200,
+        "actor_1": 17200,
+        "actor_2": 17200,
+        "actor_3": 17200,
+        "alpha": 17200,
+        "cost_critic_0": 16910,
+        "cost_critic_1": 16910,
+        "cost_critic_2": 16910,
+        "cost_critic_3": 16910,
+        "cost_mixer": 16910,
+        "critic_0": 17200,
+        "critic_1": 17200,
+        "critic_2": 17200,
+        "critic_3": 17200,
+        "encoder_0": 17200,
+        "mixer": 17200
+      }
+    },
+    {
+      "member": "runs/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/run_result.json",
+      "candidate": "SINGLE_S_INDEPENDENT",
+      "seed": 1593924192,
+      "source_sha256": "88ffa6316c1209c6825fdd416e7463628d1fbb79dfbfea719da9abcd018836b4",
+      "execution_source_sha256": "6e45a140d70973601ded278ba1970b7d15541124690ec08b1fec6f29cd0b95e4",
+      "completed_epochs": 200,
+      "effective_options": {
+        "actor_lr": 0.0003,
+        "actor_lr_floor_ratio": 0.2,
+        "adj_mode": "inv_z",
+        "auto_alpha": true,
+        "batch_size": 64,
+        "buffer_size": 100000,
+        "bus_gnn_dropout": 0.0,
+        "bus_gnn_embed_dim": 32,
+        "bus_gnn_hidden_dim": 64,
+        "bus_gnn_layers": 2,
+        "bus_gnn_lr_scale": 0.1,
+        "bus_gnn_scope": "global",
+        "bus_gnn_use_base_topology": true,
+        "bus_gnn_weight_mode": "inv_z",
+        "contiguous_partition": true,
+        "cost_data_control_horizon": 3,
+        "cost_n_step_horizon": 3,
+        "cost_target_type": "NSTEP_TD",
+        "cost_time_context_definition": "NONE",
+        "cost_time_context_enabled": false,
+        "cost_value_architecture": "R1_RESIDUAL_FREE_COST_VALUE",
+        "critic_lr": 0.0003,
+        "critic_lr_floor_ratio": 0.2,
+        "development_constraint_budget": 0.0011929982555374692,
+        "dist_seed": 1593924192,
+        "disturbance": "none",
+        "dynamic_actor_e2_real_backprop": false,
+        "dynamic_actor_method": "control_none_local",
+        "dynamic_actor_smoke_override": false,
+        "edge_drop": 0.1,
+        "entropy_ratio": 0.9,
+        "fed_alpha": 0.3,
+        "fed_mix_scope": "shared_actor_only",
+        "fed_mode": "none",
+        "fed_personalized_topo_beta": 0.35,
+        "fed_round_every": 10,
+        "fed_self_weight_floor": 0.7,
+        "fed_similarity_temperature": 2.0,
+        "grad_clip": 1.0,
+        "hidden_dim": 256,
+        "init_alpha": 0.05,
+        "initial_lambda": 10.0,
+        "lagrangian_constrained": true,
+        "lambda_lr": 0.0003,
+        "mixer_disable_gat": true,
+        "mixer_gat_ramp_epochs": 50,
+        "mixer_gate_init_bias": -5.0,
+        "mixer_gate_lr_scale": 0.1,
+        "mixer_gate_reg": 0.0,
+        "mixer_gnn_lr_scale": 0.1,
+        "mixer_node_feat": true,
+        "mixer_use_base_topology": true,
+        "mixer_weight_decay": 0.0001,
+        "num_agents": 4,
+        "obs_dropout_ratio": 0.0,
+        "obs_noise_std": 0.0,
+        "outage_k": 0,
+        "partition_seed": 0,
+        "r2_actor_safety_enabled": true,
+        "r2_fixed_penalty": false,
+        "r2_local_cost_only": false,
+        "r4_reward_critic_mode": "single",
+        "reset_load_mode": "keep",
+        "retune_action_parameterization": "feasible_interval",
+        "retune_actor_safety_enabled": true,
+        "retune_alpha_min": 0.001,
+        "retune_execution_state": true,
+        "retune_gradient_diagnostics": true,
+        "round3_candidate_config": {
+          "cost_encoder_hidden_dim": 64,
+          "entropy_mode": "shared",
+          "federation_mode": "none",
+          "federation_step": 0.1,
+          "fixed_lambda": 10.0,
+          "graph_mode": "original",
+          "proximal_mu": 0.001,
+          "safety_mode": "independent_encoder"
+        },
+        "safe_rl_constraint_semantics_id": "EPISODE_START_DISCOUNTED_COST_V1",
+        "safe_rl_cost_temporal_enabled": true,
+        "safe_rl_dual_sampling_semantics": "COMPLETE_EPISODE_START_REPLAY",
+        "safe_rl_enabled": true,
+        "safe_rl_method_identity": "J_JOINT_COST_LAGRANGIAN_R2",
+        "safe_rl_protocol_id": "CASE69_ROUND4_JOB_V1",
+        "safe_rl_r2_enabled": true,
+        "safe_rl_schema_version": 2,
+        "safe_rl_stage": "lagrangian_constrained",
+        "tau": 0.005,
+        "topology_seed": 1593924192,
+        "upstream_voltage_amp": 0.0,
+        "use_bus_gnn": true,
+        "use_context": true
+      },
+      "mechanism_contract": {
+        "actor_safety_coupling": true,
+        "base_algorithm": "September CI/EI with explicitly isolated Round4 learning extensions",
+        "boundary_features_enabled": false,
+        "bus_gcn_enabled": true,
+        "context_enabled": true,
+        "cost_estimator_enabled": true,
+        "cost_n_step_horizon": 3,
+        "cost_target_type": "NSTEP_TD",
+        "dual_optimizer_enabled": true,
+        "dynamic_actor_federation": false,
+        "entry_equivalent_S0": false,
+        "federation_numeric_locks_preserved": true,
+        "fixed_electrical_propagation": false,
+        "independent_reward_value_chains": 1,
+        "native_CI_EI_source_loop_preserved": false,
+        "native_S0": false,
+        "regional_branch_enabled": false,
+        "regional_gat_reward_and_cost": false,
+        "regional_graph_mode": "original",
+        "reward_critic_mode": "single",
+        "round3_candidate_config": {
+          "cost_encoder_hidden_dim": 64,
+          "entropy_mode": "shared",
+          "federation_mode": "none",
+          "federation_step": 0.1,
+          "fixed_lambda": 10.0,
+          "graph_mode": "original",
+          "proximal_mu": 0.001,
+          "safety_mode": "independent_encoder"
+        },
+        "unrecorded_module_reasons": {},
+        "unrecorded_module_roles": []
+      },
+      "optimizer_counts": {
+        "actor_0": 17200,
+        "actor_1": 17200,
+        "actor_2": 17200,
+        "actor_3": 17200,
+        "alpha": 17200,
+        "cost_critic_0": 16910,
+        "cost_critic_1": 16910,
+        "cost_critic_2": 16910,
+        "cost_critic_3": 16910,
+        "cost_mixer": 16910,
+        "critic_0": 17200,
+        "critic_1": 17200,
+        "critic_2": 17200,
+        "critic_3": 17200,
+        "encoder_0": 17200,
+        "lambda": 17200,
+        "mixer": 17200
+      }
+    },
+    {
+      "member": "runs/R4_confirmation_TWIN_ANCHOR_s1593924192/run_result.json",
+      "candidate": "TWIN_ANCHOR",
+      "seed": 1593924192,
+      "source_sha256": "88ffa6316c1209c6825fdd416e7463628d1fbb79dfbfea719da9abcd018836b4",
+      "execution_source_sha256": "2cbbdd715a6c0b41da24e9ed4cf9896002b0b4af78edf76599d45491a25ac2e4",
+      "completed_epochs": 200,
+      "effective_options": {
+        "actor_lr": 0.0003,
+        "actor_lr_floor_ratio": 0.2,
+        "adj_mode": "inv_z",
+        "auto_alpha": true,
+        "batch_size": 64,
+        "buffer_size": 100000,
+        "bus_gnn_dropout": 0.0,
+        "bus_gnn_embed_dim": 32,
+        "bus_gnn_hidden_dim": 64,
+        "bus_gnn_layers": 2,
+        "bus_gnn_lr_scale": 0.1,
+        "bus_gnn_scope": "global",
+        "bus_gnn_use_base_topology": true,
+        "bus_gnn_weight_mode": "inv_z",
+        "contiguous_partition": true,
+        "cost_data_control_horizon": 3,
+        "cost_n_step_horizon": 3,
+        "cost_target_type": "NSTEP_TD",
+        "cost_time_context_definition": "NONE",
+        "cost_time_context_enabled": false,
+        "cost_value_architecture": "R1_RESIDUAL_FREE_COST_VALUE",
+        "critic_lr": 0.0003,
+        "critic_lr_floor_ratio": 0.2,
+        "development_constraint_budget": null,
+        "dist_seed": 1593924192,
+        "disturbance": "none",
+        "dynamic_actor_e2_real_backprop": false,
+        "dynamic_actor_method": "control_none_local",
+        "dynamic_actor_smoke_override": false,
+        "edge_drop": 0.1,
+        "entropy_ratio": 0.9,
+        "fed_alpha": 0.3,
+        "fed_mix_scope": "shared_actor_only",
+        "fed_mode": "none",
+        "fed_personalized_topo_beta": 0.35,
+        "fed_round_every": 10,
+        "fed_self_weight_floor": 0.7,
+        "fed_similarity_temperature": 2.0,
+        "grad_clip": 1.0,
+        "hidden_dim": 256,
+        "init_alpha": 0.05,
+        "initial_lambda": null,
+        "lagrangian_constrained": false,
+        "lambda_lr": null,
+        "mixer_disable_gat": true,
+        "mixer_gat_ramp_epochs": 50,
+        "mixer_gate_init_bias": -5.0,
+        "mixer_gate_lr_scale": 0.1,
+        "mixer_gate_reg": 0.0,
+        "mixer_gnn_lr_scale": 0.1,
+        "mixer_node_feat": true,
+        "mixer_use_base_topology": true,
+        "mixer_weight_decay": 0.0001,
+        "num_agents": 4,
+        "obs_dropout_ratio": 0.0,
+        "obs_noise_std": 0.0,
+        "outage_k": 0,
+        "partition_seed": 0,
+        "r2_actor_safety_enabled": false,
+        "r2_fixed_penalty": false,
+        "r2_local_cost_only": false,
+        "r4_reward_critic_mode": "twin",
+        "reset_load_mode": "keep",
+        "retune_action_parameterization": "feasible_interval",
+        "retune_actor_safety_enabled": false,
+        "retune_alpha_min": 0.001,
+        "retune_execution_state": true,
+        "retune_gradient_diagnostics": true,
+        "round3_candidate_config": {
+          "cost_encoder_hidden_dim": 64,
+          "entropy_mode": "shared",
+          "federation_mode": "none",
+          "federation_step": 0.1,
+          "fixed_lambda": 10.0,
+          "graph_mode": "original",
+          "proximal_mu": 0.001,
+          "safety_mode": "off"
+        },
+        "safe_rl_constraint_semantics_id": "",
+        "safe_rl_cost_temporal_enabled": true,
+        "safe_rl_dual_sampling_semantics": "REPLAY_OCCUPANCY",
+        "safe_rl_enabled": true,
+        "safe_rl_method_identity": "B_COST_ESTIMATOR_NO_POLICY_COUPLING_GPU_SWEEP_V1",
+        "safe_rl_protocol_id": "CASE69_ROUND4_JOB_V1",
+        "safe_rl_r2_enabled": true,
+        "safe_rl_schema_version": 2,
+        "safe_rl_stage": "cost_critic_only",
+        "tau": 0.005,
+        "topology_seed": 1593924192,
+        "upstream_voltage_amp": 0.0,
+        "use_bus_gnn": true,
+        "use_context": true
+      },
+      "mechanism_contract": {
+        "actor_safety_coupling": false,
+        "base_algorithm": "September CI/EI with explicitly isolated Round4 learning extensions",
+        "boundary_features_enabled": false,
+        "bus_gcn_enabled": true,
+        "context_enabled": true,
+        "cost_estimator_enabled": true,
+        "cost_n_step_horizon": 3,
+        "cost_target_type": "NSTEP_TD",
+        "dual_optimizer_enabled": false,
+        "dynamic_actor_federation": false,
+        "entry_equivalent_S0": false,
+        "federation_numeric_locks_preserved": true,
+        "fixed_electrical_propagation": false,
+        "independent_reward_value_chains": 2,
+        "native_CI_EI_source_loop_preserved": false,
+        "native_S0": false,
+        "regional_branch_enabled": false,
+        "regional_gat_reward_and_cost": false,
+        "regional_graph_mode": "original",
+        "reward_critic_mode": "twin",
+        "round3_candidate_config": {
+          "cost_encoder_hidden_dim": 64,
+          "entropy_mode": "shared",
+          "federation_mode": "none",
+          "federation_step": 0.1,
+          "fixed_lambda": 10.0,
+          "graph_mode": "original",
+          "proximal_mu": 0.001,
+          "safety_mode": "off"
+        },
+        "unrecorded_module_reasons": {
+          "lagrangian_constraint": "actor_safety_disabled_no_lagrangian_module"
+        },
+        "unrecorded_module_roles": [
+          "lagrangian_constraint"
+        ]
+      },
+      "optimizer_counts": {
+        "actor_0": 17200,
+        "actor_1": 17200,
+        "actor_2": 17200,
+        "actor_3": 17200,
+        "alpha": 17200,
+        "cost_critic_0": 16910,
+        "cost_critic_1": 16910,
+        "cost_critic_2": 16910,
+        "cost_critic_3": 16910,
+        "cost_mixer": 16910,
+        "critic2_0": 17200,
+        "critic2_1": 17200,
+        "critic2_2": 17200,
+        "critic2_3": 17200,
+        "critic_0": 17200,
+        "critic_1": 17200,
+        "critic_2": 17200,
+        "critic_3": 17200,
+        "encoder_0": 17200,
+        "mixer": 17200,
+        "mixer2": 17200
+      }
+    },
+    {
+      "member": "runs/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/run_result.json",
+      "candidate": "TWIN_S_INDEPENDENT",
+      "seed": 1593924192,
+      "source_sha256": "88ffa6316c1209c6825fdd416e7463628d1fbb79dfbfea719da9abcd018836b4",
+      "execution_source_sha256": "6e45a140d70973601ded278ba1970b7d15541124690ec08b1fec6f29cd0b95e4",
+      "completed_epochs": 200,
+      "effective_options": {
+        "actor_lr": 0.0003,
+        "actor_lr_floor_ratio": 0.2,
+        "adj_mode": "inv_z",
+        "auto_alpha": true,
+        "batch_size": 64,
+        "buffer_size": 100000,
+        "bus_gnn_dropout": 0.0,
+        "bus_gnn_embed_dim": 32,
+        "bus_gnn_hidden_dim": 64,
+        "bus_gnn_layers": 2,
+        "bus_gnn_lr_scale": 0.1,
+        "bus_gnn_scope": "global",
+        "bus_gnn_use_base_topology": true,
+        "bus_gnn_weight_mode": "inv_z",
+        "contiguous_partition": true,
+        "cost_data_control_horizon": 3,
+        "cost_n_step_horizon": 3,
+        "cost_target_type": "NSTEP_TD",
+        "cost_time_context_definition": "NONE",
+        "cost_time_context_enabled": false,
+        "cost_value_architecture": "R1_RESIDUAL_FREE_COST_VALUE",
+        "critic_lr": 0.0003,
+        "critic_lr_floor_ratio": 0.2,
+        "development_constraint_budget": 0.0011929982555374692,
+        "dist_seed": 1593924192,
+        "disturbance": "none",
+        "dynamic_actor_e2_real_backprop": false,
+        "dynamic_actor_method": "control_none_local",
+        "dynamic_actor_smoke_override": false,
+        "edge_drop": 0.1,
+        "entropy_ratio": 0.9,
+        "fed_alpha": 0.3,
+        "fed_mix_scope": "shared_actor_only",
+        "fed_mode": "none",
+        "fed_personalized_topo_beta": 0.35,
+        "fed_round_every": 10,
+        "fed_self_weight_floor": 0.7,
+        "fed_similarity_temperature": 2.0,
+        "grad_clip": 1.0,
+        "hidden_dim": 256,
+        "init_alpha": 0.05,
+        "initial_lambda": 10.0,
+        "lagrangian_constrained": true,
+        "lambda_lr": 0.0003,
+        "mixer_disable_gat": true,
+        "mixer_gat_ramp_epochs": 50,
+        "mixer_gate_init_bias": -5.0,
+        "mixer_gate_lr_scale": 0.1,
+        "mixer_gate_reg": 0.0,
+        "mixer_gnn_lr_scale": 0.1,
+        "mixer_node_feat": true,
+        "mixer_use_base_topology": true,
+        "mixer_weight_decay": 0.0001,
+        "num_agents": 4,
+        "obs_dropout_ratio": 0.0,
+        "obs_noise_std": 0.0,
+        "outage_k": 0,
+        "partition_seed": 0,
+        "r2_actor_safety_enabled": true,
+        "r2_fixed_penalty": false,
+        "r2_local_cost_only": false,
+        "r4_reward_critic_mode": "twin",
+        "reset_load_mode": "keep",
+        "retune_action_parameterization": "feasible_interval",
+        "retune_actor_safety_enabled": true,
+        "retune_alpha_min": 0.001,
+        "retune_execution_state": true,
+        "retune_gradient_diagnostics": true,
+        "round3_candidate_config": {
+          "cost_encoder_hidden_dim": 64,
+          "entropy_mode": "shared",
+          "federation_mode": "none",
+          "federation_step": 0.1,
+          "fixed_lambda": 10.0,
+          "graph_mode": "original",
+          "proximal_mu": 0.001,
+          "safety_mode": "independent_encoder"
+        },
+        "safe_rl_constraint_semantics_id": "EPISODE_START_DISCOUNTED_COST_V1",
+        "safe_rl_cost_temporal_enabled": true,
+        "safe_rl_dual_sampling_semantics": "COMPLETE_EPISODE_START_REPLAY",
+        "safe_rl_enabled": true,
+        "safe_rl_method_identity": "J_JOINT_COST_LAGRANGIAN_R2",
+        "safe_rl_protocol_id": "CASE69_ROUND4_JOB_V1",
+        "safe_rl_r2_enabled": true,
+        "safe_rl_schema_version": 2,
+        "safe_rl_stage": "lagrangian_constrained",
+        "tau": 0.005,
+        "topology_seed": 1593924192,
+        "upstream_voltage_amp": 0.0,
+        "use_bus_gnn": true,
+        "use_context": true
+      },
+      "mechanism_contract": {
+        "actor_safety_coupling": true,
+        "base_algorithm": "September CI/EI with explicitly isolated Round4 learning extensions",
+        "boundary_features_enabled": false,
+        "bus_gcn_enabled": true,
+        "context_enabled": true,
+        "cost_estimator_enabled": true,
+        "cost_n_step_horizon": 3,
+        "cost_target_type": "NSTEP_TD",
+        "dual_optimizer_enabled": true,
+        "dynamic_actor_federation": false,
+        "entry_equivalent_S0": false,
+        "federation_numeric_locks_preserved": true,
+        "fixed_electrical_propagation": false,
+        "independent_reward_value_chains": 2,
+        "native_CI_EI_source_loop_preserved": false,
+        "native_S0": false,
+        "regional_branch_enabled": false,
+        "regional_gat_reward_and_cost": false,
+        "regional_graph_mode": "original",
+        "reward_critic_mode": "twin",
+        "round3_candidate_config": {
+          "cost_encoder_hidden_dim": 64,
+          "entropy_mode": "shared",
+          "federation_mode": "none",
+          "federation_step": 0.1,
+          "fixed_lambda": 10.0,
+          "graph_mode": "original",
+          "proximal_mu": 0.001,
+          "safety_mode": "independent_encoder"
+        },
+        "unrecorded_module_reasons": {},
+        "unrecorded_module_roles": []
+      },
+      "optimizer_counts": {
+        "actor_0": 17200,
+        "actor_1": 17200,
+        "actor_2": 17200,
+        "actor_3": 17200,
+        "alpha": 17200,
+        "cost_critic_0": 16910,
+        "cost_critic_1": 16910,
+        "cost_critic_2": 16910,
+        "cost_critic_3": 16910,
+        "cost_mixer": 16910,
+        "critic2_0": 17200,
+        "critic2_1": 17200,
+        "critic2_2": 17200,
+        "critic2_3": 17200,
+        "critic_0": 17200,
+        "critic_1": 17200,
+        "critic_2": 17200,
+        "critic_3": 17200,
+        "encoder_0": 17200,
+        "lambda": 17200,
+        "mixer": 17200,
+        "mixer2": 17200
+      }
+    }
+  ],
+  "scope": "static text only; reported model/source IDs are not model revalidation",
+  "missing": "This small final bundle does not contain full per-epoch lambda or actor-gradient histories."
+}

@@ -1,0 +1,169 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>优化方向研究报告</title><style>body{max-width:1120px;margin:44px auto;padding:0 28px;font:18px/1.8 "Times New Roman",SimSun,serif;color:#22313c;background:#fcfcf9}h1,h2,h3{font-family:"Microsoft YaHei",sans-serif;line-height:1.4}h1{font-size:30px}h2{font-size:24px;border-bottom:1px solid #ccd5d6;padding-bottom:8px;margin-top:38px}h3{font-size:20px}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65;display:block;overflow-x:auto}td,th{padding:9px 12px;border:1px solid #d6dddd;vertical-align:top}th{background:#eaf0ee}tr:nth-child(even){background:#f4f7f5}a{color:#146476}img{max-width:100%;height:auto}pre{white-space:pre-wrap;word-break:break-word;padding:18px;background:#eef2f2;font-size:14px}code{font-family:Consolas,monospace}p,li{overflow-wrap:anywhere}nav{font:14px "Microsoft YaHei",sans-serif;color:#52666b}@media print{body{margin:0;max-width:none;font-size:11pt}table{font-size:9pt}h2,h3{break-after:avoid}img,tr{break-inside:avoid}}</style></head><body><nav><a href="README.html">本轮研究索引</a> · 2026-12-02 · 未执行新实验</nav><h1>联邦电网：优化方向与可证伪方案</h1>
+<p>2026-12-02｜基于原项目复盘的第二阶段研究｜状态：研究设计完成，未执行新实验</p>
+<h2>1. 建议推进什么</h2>
+<p><strong>优先研究“与确定性部署一致、以全天风险为目标的安全约束”。</strong> 先把三个问题分开：Cost 在评价哪种策略、预算是否产生了有效约束、风险指标是否对应全天评价。用单因素桥接实验逐一判断，最后才决定是否组合。备选是<strong>在实际无功 Q 空间做受网损和动作代价限制的安全修正</strong>。保守 Cost 估计作为第三候选，只在确认相关低估后启用。</p>
+<p>这次排序有更具体的依据：Round4 的安全模块在确定性执行下，起点折扣成本改善，全天风险却恶化；同一批模型随机执行的相对结论又不同。源码中的 Cost Bellman target、Actor 安全项和 λ 更新都使用采样动作。因此，当前最值得验证的，是安全目标与最终执行行为之间的关系。<strong>已有证据支持“存在口径差异和代理排序冲突”，还不支持“已证明它们造成 Round3/Round4 反转”。</strong></p>
+<p>工程上，可以保留简单控制器加安全修正的路线；论文上，应先建立可复现的失效机制和有边界的改进，再确定方法名。图、联邦、Twin-Q 不作为本阶段必须保留的贡献。<code>SINGLE_ANCHOR</code> 本身仍含已有 Bus 编码和 Context；冻结这些结构不等于建立了“无图 SAC”。</p>
+<p>建议讨论的工作目标是：相对<strong>同期、同种子、同场景的 SINGLE_ANCHOR</strong>，确定性执行的越限率和 CVaR 均降低，全天越限深度不恶化；网损和实际 ΔQ 的增幅先用 <strong>2%</strong> 作为研究工作预算，并同时报告 <strong>1%、5%</strong> 的敏感性。开发阶段可将“越限率下降约 10%”作为值得扩算的效应量目标。这些是待讨论的研究门槛，不是电网标准、统计等效界限或已获改善。</p>
+<h2>2. 本轮新增证据</h2>
+<h3>2.1 在相同端点上，约束代理和全天风险确实发生反向变化</h3>
+<p>以下均为 Round4 确认轮 nominal holdout，3 个独立训练种子，每个种子先汇总 5 个场景。比较 <code>SINGLE_S_INDEPENDENT − SINGLE_ANCHOR</code>，负值表示指标下降；跨执行方式不混合。相对变化是“种子均值的比值”，逐种子数据另列。</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">确定性执行变化</th>
+<th style="text-align: right;">随机执行变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>起点折扣成本，γc=0.9</td>
+<td style="text-align: right;">−11.779%</td>
+<td style="text-align: right;">−8.079%</td>
+</tr>
+<tr>
+<td>全天累计越限深度成本</td>
+<td style="text-align: right;"><strong>+4.012%</strong></td>
+<td style="text-align: right;">−11.612%</td>
+</tr>
+<tr>
+<td>bus–time 越限率</td>
+<td style="text-align: right;"><strong>+4.806%</strong></td>
+<td style="text-align: right;">−5.639%</td>
+</tr>
+<tr>
+<td>原项目 CVaR90</td>
+<td style="text-align: right;"><strong>+2.827%</strong></td>
+<td style="text-align: right;">−11.963%</td>
+</tr>
+<tr>
+<td>平均有功网损</td>
+<td style="text-align: right;">−1.131%</td>
+<td style="text-align: right;">+0.096%</td>
+</tr>
+<tr>
+<td>每回合实际 ΔQ 总量</td>
+<td style="text-align: right;">−0.238%</td>
+<td style="text-align: right;">+0.265%</td>
+</tr>
+</tbody>
+</table>
+<p>确定性越限率从 0.552492% 到 0.579044%，增加约 <strong>0.026552 个百分点</strong>；全天累计深度从约 0.001064 到 0.001107。3/3 种子的起点折扣成本下降，但其中 <strong>2/3 的全天深度和 CVaR 同时上升</strong>。最差种子的全天深度增加 26.84%，CVaR 增加 25.39%。这比只看时间权重更直接地证明了当前代理指标不能替代最终安全评价。</p>
+<p><img alt="Round4：安全模块相对同轮锚点的变化" src="figures/r4_policy_objective_conflict.png" /></p>
+<p>数据来源：<a href="tables/within_round_seed_pairs.csv">逐种子复算</a>、<a href="tables/within_round_summary.csv">汇总</a>、<a href="tables/proxy_sign_conflicts.csv">符号冲突</a>。输入为上一轮 E017，GitHub 来源为 <a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/releases/tag/untagged-8a1bc0a23cb57be256c3">Round4 最终文本证据 Release</a>。哈希核对见 <a href="evidence/numeric_checks.json">复算回执</a>。本轮读取已有 844 KB 文本包中的 CSV，没有下载该资产或权重。</p>
+<h3>2.2 随机执行的相对收益不能直接变成部署建议</h3>
+<p>同一确认轮，SINGLE_S 的实际 ΔQ 从确定性约 <strong>54.81</strong> 增加到随机约 <strong>217.32 Mvar 的逐步绝对变化累计量</strong>，约 3.97 倍；随机越限率约 1.1166%，也高于其确定性约 0.5790%。随机模式中“相对随机 base 更好”，不代表优于确定性部署。这里的累计量不是无功电量，不乘时间也不称 Mvarh。</p>
+<p>源码链条已经核实：</p>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>当前动作语义</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cost n-step bootstrap</td>
+<td><code>actor.sample</code>，采样下一动作</td>
+<td>train_gnn.py 3074–3081</td>
+</tr>
+<tr>
+<td>Actor 安全项</td>
+<td>本区域采样动作，其他区域也采样</td>
+<td>3195–3215</td>
+</tr>
+<tr>
+<td>起点 λ 更新</td>
+<td>完整回合的起点状态 + 采样动作</td>
+<td>499–545</td>
+</tr>
+<tr>
+<td>Actor 状态采样</td>
+<td>从整个 replay 的已存 transition 中均匀抽样</td>
+<td>fmasac_utils.py 271–278</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/abbc5f5491c9e956854d54cb18ff6924bc98e02f/september_original_retune/package/15_twinq_safety_20261126/runtime/train_gnn.py#L3074">冻结版本源码</a>；<a href="evidence/local_mechanism_audit.json">行号与哈希附件</a>。最终文本包另报告 SOURCE_COMMIT 为 <code>abbc5f5…</code>；运行条目还有独立的 execution source hash。它们是来源身份记录，不能替代运行文件全量重演。</p>
+<p>上述不同策略确实存在，但“它是否解释收益反转”仍是待检验假设。Round3 同样使用采样 Cost 路径，却在确定性执行下获得安全收益；它是不能忽略的反证边界。</p>
+<h3>2.3 原预算可能没有表达“比 base 更安全”的要求</h3>
+<p>当前报告的起点折扣预算为 d=0.0011929983。Round4 holdout 的 SINGLE_ANCHOR：确定性实际 MC/d 约 <strong>4.68%</strong>，随机约 <strong>11.92%</strong>；SINGLE_S 分别约 <strong>4.13%、10.96%</strong>。因此，按这些评价端点看，base 已远低于该预算。“满足此约束”与“安全优于 base”是不同任务。</p>
+<p><strong>不能据此认定训练中 λ 为零或安全梯度失效。</strong> 训练状态、Cost 预测和优化动态不同。小型最终文本包共 51 个成员，不含完整逐 epoch λ/梯度历史；现有更新次数只证明执行过更新，不证明约束始终有效。下一阶段先读取云端对应日志，若需要补采，应另行批准诊断，不能把这个缺口用推测补齐。<a href="tables/holdout_mode_means.csv">评价比值</a></p>
+<p>旧“缩紧预算”和“改 λ 学习率”已经做过。十一月单种子对照中，λ 学习率 0.0003 的分支相对同轮控制出现约 15.18% 越限率、31.12% CVaR 改善，网损约 +0.47%；当前 Round4 已使用该学习率。历史预算 d=0.0003 也试过，不能重新包装为未探索的新方向。其单种子结果支持保留线索，不支持跨轮搬用效果。</p>
+<h3>2.4 对上一轮解释的收紧</h3>
+<ol>
+<li><strong>时间错位成立，但不能直接推出改 γ 会改善。</strong> 固定轨迹上，起点回报对 cτ 的权重为 γ^τ；若均匀平均所有时刻的余下回报，则权重为 <code>(1−γ^(τ+1))/(T(1−γ))</code>。后者在晚时段接近常数。这个代数例子不是实际 Actor 梯度，但说明不能把起点成本分解直接当作全训练梯度分解。<a href="figures/time_weight_counterexample.png">代数图</a></li>
+<li><strong>旧 Cost 校准没有混淆确定性/随机策略。</strong> 校准脚本明确读取随机轨迹，重建同噪声种子的动作并核验。旧误差记录可保留，但单次随机回报是有噪声的条件期望样本，不是精确 Q 真值。</li>
+<li><strong>Cost 误差不全是低估。</strong> 旧 epoch80 λ1 在起点平均高估约 0.001102；epoch200 λ10 起点平均低估约 0.000075，而全时段平均又高估约 0.000044。负 Q 是局部不一致线索，不能推出应给所有状态统一抬高 Cost。<a href="../tables/cost_calibration_recomputed.csv">原校准复算</a></li>
+<li><strong>GPU 尚非反转根因。</strong> 已有潮流数值核验只约束固定动作物理后端误差；不证明 GPU 训练等价，也不证明它导致退化。跨轮种子与场景不同，不能做跨轮配对。</li>
+</ol>
+<h2>3. 三个候选方向及排序</h2>
+<table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>方向</th>
+<th>本项目证据</th>
+<th>最小区分性问题</th>
+<th>主要代价 / 停止条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>执行策略、预算、全天风险的一致性</td>
+<td>同轮代理排序冲突；采样 Cost 路径；评价预算余量</td>
+<td>在相同骨架上，约束最终执行策略是否改善全天安全？预算是否实际生效？</td>
+<td>Cost 估计与样本分布仍有偏差；若约束无有效作用，不能把无收益当作策略一致性被否定</td>
+</tr>
+<tr>
+<td>2</td>
+<td>实际 Q 空间的风险修正，限制网损与 ΔQ</td>
+<td>联邦/Twin 的效率收益伴随安全损失；已有硬设备约束仍有残余越限</td>
+<td>在相同信息和相同物理状态上，能否找到低代价、更安全的可行动作？</td>
+<td>额外模型/通信/潮流开销；若仅有超预算修正或闭环收益消失，停止扩展</td>
+</tr>
+<tr>
+<td>3</td>
+<td>经校准的保守 Cost 估计</td>
+<td>旧校准存在误差，但偏差方向随状态/版本变化</td>
+<td>相关状态的低估是否让 λ 或动作选择出错？</td>
+<td>多网络、保守性损失；若低估不是关键问题，不引入 ensemble</td>
+</tr>
+</tbody>
+</table>
+<h3>方向 1：先使安全分支真正对应要执行的策略</h3>
+<p>设随机训练策略为 πθ，部署动作为 μθ(o)=tanh(mθ(o))，实际无功为 <code>q=F(state, μθ)</code>，F 是已有 feasible-interval 映射。保持奖励分支和探索方式，单独研究以下安全分支：</p>
+<ul>
+<li>Cost target 的未来动作统一取 μθ；Actor 的 Cost 项和起点 dual 估计也统一取 μθ。</li>
+<li>首轮用 <strong>one-step Cost TD</strong>。当前 3-step 回报中的中间动作来自行为策略，直接保留会把“确定性未来成本”的目标重新混入随机行为。先设 n=1 的随机控制组，再比较确定性 Cost 分支。</li>
+<li>同步核对预算。若预算不约束训练相关状态，先报告“约束松弛”，不凭 λ 初值继续解释安全收益。预算只能由开发集定标，不能用本次已看过的 holdout 结果选阈值。</li>
+<li>若该一致性成立但全天代理冲突仍持续，再比较归一化的 γc=0.9 与有限时域 γc=1；两组同样加入剩余时间输入、相同终止处理和数值尺度。奖励 γ 保持不变。</li>
+</ul>
+<p>这是一项明确的算法变体：随机策略承担探索/奖励优化，确定性策略承担部署安全目标。它不是标准随机 CMDP 的无偏策略梯度实现；replay 状态分布和可观测性仍需验证。不能只把 Actor 那一行改成均值动作，其他 Cost 路径保持随机。</p>
+<p><strong>预计改善</strong>：确定性安全与 Cost 指标的一致性，避免把随机相对收益解释为部署收益。<strong>可能牺牲</strong>：探索、奖励收益、Cost 学习速度；全天目标可能需要更多无功并增加网损。因此收益必须通过联合安全—代价门槛判断，不能只看 training return。</p>
+<p>该方向的实现合同、预算门控、训练单元和失败判据见 <a href="最小验证方案.html">最小验证方案</a>。MA-DELC、CAL、折扣错位研究提供相邻机制的参考，但都不是可以直接替代当前工程的答案，详见 <a href="文献与项目核查.html">文献与项目核查</a>。</p>
+<h3>方向 2：在物理 Q 空间找改善空间，再考虑学出来</h3>
+<p>保留锚点策略，先研究动作后的有限修正。优先使用已有网络模型构建局部电压灵敏度，不额外训练图网络。候选修正在 <strong>Mvar</strong> 空间同时满足 PV/SVC 能力与 ramp 边界；目标包含越限深度、相对策略的修正量，以及真正的 <code>|q_t−q_previous|</code>。</p>
+<p>候选流程是：固定当前已知状态 → 锚点动作 → 少量可行修正候选 → 同状态 AC 潮流核验 → 在网损/ΔQ预算内择优 → 只执行一次。安全层获得的全局状态/网络参数必须记为新增信息；同样的层也应加在 base 上，否则无法区分策略贡献和安全层贡献。</p>
+<p>先回答“是否存在可用改善空间”，再决定是否做局部残差策略或蒸馏。SAVER、AAMAS 2023 安全层以及 2026 年 GRAS-AVC 已有接近思路；<strong>QP、MARL 和蒸馏的组合本身不构成已证实的新颖性</strong>。<a href="https://arxiv.org/abs/2111.15152">SAVER</a>；<a href="https://www.ifaamas.org/Proceedings/aamas2023/pdfs/p1533.pdf">AAMAS 2023</a>；<a href="https://www.mdpi.com/1424-8220/26/18/5752">GRAS-AVC</a></p>
+<p>本项目的可研究切入点是：在已有强 base、状态相关动作映射和 ramp 耦合下，限定网损与实际动作总变差，区分<strong>可行动作不足、策略没找到动作、修正引发未来代价</strong>。目前只是针对本项目的合理问题，还不能宣称独创。</p>
+<p><strong>预计改善</strong>：危险时段的直接越限深度和尾部风险。<strong>可能牺牲</strong>：计算延迟、模型依赖、全局信息要求和未来动作余量。一次线性 QP 可行不保证真实 AC 可行；单步优于同状态锚点不保证全天闭环优于独立锚点轨迹；求解失败不证明无可行解。</p>
+<h3>方向 3：只在机制证据充分时引入保守 Cost</h3>
+<p>若方向 1 的策略和预算已明确，且同策略校准显示决策相关状态存在持续低估，可比较 <code>mean(Qc)+β·std(Qc)</code> 与同容量 β=0 控制。参考 CAL 的思路，但不能同时替换其 Twin reward、dual 状态分布、预算转换和梯度修正，否则无法解释增益来源。<a href="https://arxiv.org/abs/2401.14758">CAL 论文</a>；<a href="https://github.com/ZifanWu/CAL">官方代码</a></p>
+<p>初始建议只评估 3 个 Cost 头；ensemble 离散程度是启发式不确定性，必须校准，不能称为有覆盖率保证的上界。β 仅在开发集选择。新增 Cost 网络的 FLOPs/显存与更新时间单列。旧全时段平均高估是该方向的重要反证，因此它排在最后。</p>
+<p><strong>预计改善</strong>：低估引起的错误约束判断和动作排序。<strong>可能牺牲</strong>：网损、动作量及计算。若均值误差改善但动作风险排序或部署安全不改善，应停止。</p>
+<h2>4. 当前不优先投入什么</h2>
+<ul>
+<li><strong>继续叠加图、Context、联邦、Twin-Q</strong>：历史无法支持稳定净收益。保留 GS 的 Round3 条件性收益和 FS 压力场景收益，但不据此选择新主线。</li>
+<li><strong>继续弱聚合、近端聚合或只保留私人头</strong>：旧项目已有相近机制，缺乏“只因共享不足”的证据。需要先提出独立的跨客户端泛化/通信任务，才值得重开联邦线。</li>
+<li><strong>直接改 γ=1、统一增加 λ 或缩紧 d</strong>：会混入估计目标、数值尺度、约束松紧及探索变化，且部分已经试过。</li>
+<li><strong>用分布式回报 CVaR 直接替代旧 CVaR90</strong>：旧指标是每回合最差 10 个时刻的电压惩罚平均，再平均场景；不是回报分布尾部。换目标必须单独论证。</li>
+<li><strong>把任务改成无状态单步 bandit</strong>：实际 Q 的能力投影、previous-Q 和 ramp 使动作跨时刻耦合。静态潮流不等于无时序控制。</li>
+</ul>
+<h2>5. 研究审查与证据边界</h2>
+<p>本轮按 <code>research-lit</code> 和 <code>auto-review-loop</code> 完成资料核查及两轮自我对抗审查；没有独立审稿人或子智能体。审查以证据和可证伪性为标准，不把重复提问当作独立验证。<a href="对抗审查记录.html">审查与修正记录</a></p>
+<p>本轮新增计算仅处理已有 CSV/JSON 和固定轨迹代数示例；没有运行训练、策略推理、仿真或潮流。只读取云端小型源码与元数据，没有 clone 仓库或下载权重。GitHub 项目核查保存了提交、许可证、文件哈希与相关行；是否易于安装、是否可复现论文结果均未经过运行验证。</p>
+<p>现阶段最有价值的下一步，是依照方案中的门控先判断<strong>约束是否在训练时有效、是否对应最终执行策略、以及是否存在低代价的可行动作</strong>。若这些条件不能成立，就应修改问题定义或代价预算，不继续把模块增加当作优化方向。</p></body></html>

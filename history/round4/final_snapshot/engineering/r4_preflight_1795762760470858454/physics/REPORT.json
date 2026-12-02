@@ -1,0 +1,284 @@
+{
+  "status": "PASS",
+  "runtime": {
+    "torch": "2.9.1+cu128",
+    "device": "cuda:0",
+    "cuda_runtime": "12.8",
+    "complex_dtype": "complex128",
+    "real_dtype": "float64",
+    "cpu_fallback": false,
+    "gpu_name": "Tesla T4",
+    "capability": [
+      7,
+      5
+    ],
+    "total_memory": 15636037632,
+    "device_count": 1,
+    "gpu_uuid": "GPU-0472c56b-8952-434a-db35-8fa07610bc65",
+    "versions": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.15.3",
+      "pandapower": "3.3.0"
+    },
+    "config": {
+      "schema": "CASE69_SEPTEMBER_FULLCUDA_PF_V1",
+      "backend": "torch_cuda_nonlinear_ac",
+      "case_scope": [
+        69
+      ],
+      "device": "cuda:0",
+      "gpu_uuid": "GPU-0472c56b-8952-434a-db35-8fa07610bc65",
+      "complex_dtype": "complex128",
+      "real_dtype": "float64",
+      "tolerance_mva": 1e-08,
+      "solve_tolerance_mva": 1e-10,
+      "fpi_iterations": 64,
+      "newton_iterations": 25,
+      "cpu_fallback": false,
+      "initialization": "cold_no_load_every_call",
+      "source_hashes": {
+        "vvc_cuda_pf.py": "b4b937baf6807120691a66708736b719fd207403248918f6d53cf1e7974c7a06",
+        "vvc_cuda_env.py": "eaf279ec56241ad7dc52db683c35f32f8aaa6ed77436327b756bbda2ef3618cf"
+      }
+    },
+    "source_hashes": {
+      "vvc_cuda_pf.py": "b4b937baf6807120691a66708736b719fd207403248918f6d53cf1e7974c7a06",
+      "vvc_cuda_env.py": "eaf279ec56241ad7dc52db683c35f32f8aaa6ed77436327b756bbda2ef3618cf"
+    }
+  },
+  "limits": {
+    "vm_pu": 1e-07,
+    "bus_pq": 1e-07,
+    "line_loss_pq": 1e-07,
+    "slack_pq": 1e-07,
+    "observations": 3e-06,
+    "rewards": 2e-06,
+    "safety_cost": 1e-08,
+    "safety_metrics": 2e-06,
+    "executed_sgen_pq": 0.0,
+    "load_pq": 0.0,
+    "slack_voltage": 0.0,
+    "actions": 0.0
+  },
+  "max_absolute_errors": {
+    "vm_pu": 8.419931418757187e-12,
+    "bus_pq": 2.637534635141492e-10,
+    "line_loss_pq": 4.324318680914985e-12,
+    "slack_pq": 2.637534635141492e-10,
+    "observations": 1.4901161193847656e-08,
+    "rewards": 1.502675345266269e-10,
+    "safety_cost": 1.0373563986976198e-12,
+    "safety_metrics": 2.3244339786288037e-10,
+    "executed_sgen_pq": 0.0,
+    "load_pq": 0.0,
+    "slack_voltage": 0.0,
+    "actions": 0.0
+  },
+  "trajectory_count": 3,
+  "steps_per_trajectory": 96,
+  "stress": [
+    {
+      "name": "high_load",
+      "errors": {
+        "res_bus": 4.547473508864641e-11,
+        "res_line": 1.8429702208777599e-13,
+        "res_ext_grid": 4.547473508864641e-11
+      },
+      "near_threshold": [
+        {
+          "threshold": 0.9779289180982608,
+          "distance_from_reference": -2e-07,
+          "reference_low": false,
+          "adapter_low": false
+        },
+        {
+          "threshold": 0.9779293180982608,
+          "distance_from_reference": 2e-07,
+          "reference_low": true,
+          "adapter_low": true
+        }
+      ]
+    },
+    {
+      "name": "low_pv",
+      "errors": {
+        "res_bus": 5.4569682106375694e-11,
+        "res_line": 2.3314683517128287e-14,
+        "res_ext_grid": 5.4569682106375694e-11
+      },
+      "near_threshold": [
+        {
+          "threshold": 0.9809400215915876,
+          "distance_from_reference": -2e-07,
+          "reference_low": false,
+          "adapter_low": false
+        },
+        {
+          "threshold": 0.9809404215915876,
+          "distance_from_reference": 2e-07,
+          "reference_low": true,
+          "adapter_low": true
+        }
+      ]
+    },
+    {
+      "name": "high_pv",
+      "errors": {
+        "res_bus": 9.094947017729282e-11,
+        "res_line": 1.8527401834944612e-12,
+        "res_ext_grid": 9.094947017729282e-11
+      },
+      "near_threshold": [
+        {
+          "threshold": 1.0592038004780953,
+          "distance_from_reference": -2e-07,
+          "reference_low": false,
+          "adapter_low": false
+        },
+        {
+          "threshold": 1.059204200478095,
+          "distance_from_reference": 2e-07,
+          "reference_low": true,
+          "adapter_low": true
+        }
+      ]
+    },
+    {
+      "name": "positive_q_boundary",
+      "errors": {
+        "res_bus": 4.3655745685100555e-10,
+        "res_line": 1.9394708061781785e-11,
+        "res_ext_grid": 4.3655745685100555e-10
+      },
+      "near_threshold": [
+        {
+          "threshold": 1.0557859544219967,
+          "distance_from_reference": -2e-07,
+          "reference_low": false,
+          "adapter_low": false
+        },
+        {
+          "threshold": 1.0557863544219965,
+          "distance_from_reference": 2e-07,
+          "reference_low": true,
+          "adapter_low": true
+        }
+      ]
+    },
+    {
+      "name": "negative_q_boundary",
+      "errors": {
+        "res_bus": 1.6370904631912708e-10,
+        "res_line": 8.345102386897452e-12,
+        "res_ext_grid": 1.6370904631912708e-10
+      },
+      "near_threshold": [
+        {
+          "threshold": 0.9671187781651936,
+          "distance_from_reference": -2e-07,
+          "reference_low": false,
+          "adapter_low": false
+        },
+        {
+          "threshold": 0.9671191781651937,
+          "distance_from_reference": 2e-07,
+          "reference_low": true,
+          "adapter_low": true
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "portable_environment_next_transition_exact": true,
+  "cuda_comparison": "EXECUTED_AGAINST_REAL_PANDAPOWER",
+  "scope": "Three96-step trajectories and five stress cases; selected backend versus independently loaded original pandapower source",
+  "provenance": {
+    "source_sha256": "88ffa6316c1209c6825fdd416e7463628d1fbb79dfbfea719da9abcd018836b4",
+    "runtime": {
+      "python": "3.12.3",
+      "python_implementation": "CPython",
+      "platform": "linux",
+      "machine": "x86_64",
+      "numpy": "2.2.6",
+      "torch": "2.9.1+cu128",
+      "packages": {
+        "pandas": "2.3.3",
+        "scipy": "1.15.3",
+        "pandapower": "3.3.0",
+        "gym": null,
+        "gymnasium": "1.2.0",
+        "networkx": "3.4.2"
+      },
+      "device": "cuda",
+      "device_type": "cuda",
+      "threads": 1,
+      "torch_num_threads": 1,
+      "torch_num_interop_threads": 1,
+      "cuda": {
+        "runtime": "12.8",
+        "cudnn": 91002,
+        "device_count": 1,
+        "index": 0,
+        "name": "Tesla T4",
+        "capability": [
+          7,
+          5
+        ],
+        "total_memory": 15636037632
+      },
+      "power_flow": {
+        "torch": "2.9.1+cu128",
+        "device": "cuda:0",
+        "cuda_runtime": "12.8",
+        "complex_dtype": "complex128",
+        "real_dtype": "float64",
+        "cpu_fallback": false,
+        "gpu_name": "Tesla T4",
+        "capability": [
+          7,
+          5
+        ],
+        "total_memory": 15636037632,
+        "device_count": 1,
+        "gpu_uuid": "GPU-0472c56b-8952-434a-db35-8fa07610bc65",
+        "versions": {
+          "numpy": "2.2.6",
+          "pandas": "2.3.3",
+          "scipy": "1.15.3",
+          "pandapower": "3.3.0"
+        },
+        "config": {
+          "schema": "CASE69_SEPTEMBER_FULLCUDA_PF_V1",
+          "backend": "torch_cuda_nonlinear_ac",
+          "case_scope": [
+            69
+          ],
+          "device": "cuda:0",
+          "gpu_uuid": "GPU-0472c56b-8952-434a-db35-8fa07610bc65",
+          "complex_dtype": "complex128",
+          "real_dtype": "float64",
+          "tolerance_mva": 1e-08,
+          "solve_tolerance_mva": 1e-10,
+          "fpi_iterations": 64,
+          "newton_iterations": 25,
+          "cpu_fallback": false,
+          "initialization": "cold_no_load_every_call",
+          "source_hashes": {
+            "vvc_cuda_pf.py": "b4b937baf6807120691a66708736b719fd207403248918f6d53cf1e7974c7a06",
+            "vvc_cuda_env.py": "eaf279ec56241ad7dc52db683c35f32f8aaa6ed77436327b756bbda2ef3618cf"
+          }
+        },
+        "source_hashes": {
+          "vvc_cuda_pf.py": "b4b937baf6807120691a66708736b719fd207403248918f6d53cf1e7974c7a06",
+          "vvc_cuda_env.py": "eaf279ec56241ad7dc52db683c35f32f8aaa6ed77436327b756bbda2ef3618cf"
+        }
+      }
+    },
+    "action_config": {
+      "retune_execution_state": true,
+      "retune_action_parameterization": "feasible_interval"
+    }
+  },
+  "power_flow_backend": "cuda"
+}

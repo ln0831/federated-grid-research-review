@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+outputs/
+.env
+.env.*
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors

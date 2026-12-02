@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "files_examined": 381,
+  "bytes_examined": 34551253,
+  "source_ids_verified": 120,
+  "copied_files_verified": 364,
+  "active_navigation_broken_links": [],
+  "credential_pattern_findings": [],
+  "credential_scan_scope": "Listed token/key literal patterns, not a proof of absence of every possible secret. No suspected values are printed.",
+  "weights_included": false,
+  "tar_members_verified_text_only": 51,
+  "no_training_or_powerflow_started": true,
+  "portable_recompute": {
+    "status": "PASS",
+    "compared_tables": [
+      {
+        "table": "algebraic_time_weights.csv",
+        "rows": 96,
+        "matches_archived_table": true
+      },
+      {
+        "table": "execution_mode_seed_pairs.csv",
+        "rows": 144,
+        "matches_archived_table": true
+      },
+      {
+        "table": "holdout_mode_means.csv",
+        "rows": 16,
+        "matches_archived_table": true
+      },
+      {
+        "table": "proxy_sign_conflicts.csv",
+        "rows": 36,
+        "matches_archived_table": true
+      },
+      {
+        "table": "within_round_seed_pairs.csv",
+        "rows": 216,
+        "matches_archived_table": true
+      },
+      {
+        "table": "within_round_summary.csv",
+        "rows": 72,
+        "matches_archived_table": true
+      }
+    ],
+    "input_source_ids": [
+      "E014",
+      "E017"
+    ],
+    "weights_loaded": 0,
+    "new_training_steps": 0,
+    "power_flows": 0,
+    "network_requests": 0
+  }
+}

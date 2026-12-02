@@ -1,0 +1,34 @@
+{
+  "schema": "CASE69_ROUND4_BACKUP_GATE_V1",
+  "status": "PASS",
+  "remote_verified": true,
+  "probe_download_verified": true,
+  "plan_sha256": "7cde02eb9585ea030318edf750109f896fee078ae76f0bff1975419ffd9c2633",
+  "target": "github://ln0831/sac-rf-three-case-experiment-archive/case69-round4-20261127-fullcuda",
+  "artifact": {
+    "kind": "probe",
+    "relative_path": "backup_watch/probe_1795766625712792906.json",
+    "sha256": "6e168a0fbec573bfa86f9f31571a7b84b4e822d5f202a4a7c8bc0abe6135c204",
+    "size_bytes": 165,
+    "asset_name": "probe_6e168a0fbec573bfa86f9f31_probe_1795766625712792906.json",
+    "status": "VERIFIED",
+    "verification": {
+      "asset_id": 799551439,
+      "asset_name": "probe_6e168a0fbec573bfa86f9f31_probe_1795766625712792906.json",
+      "size_bytes": 165,
+      "sha256": "6e168a0fbec573bfa86f9f31571a7b84b4e822d5f202a4a7c8bc0abe6135c204",
+      "verification_method": "github_release_sha256_digest",
+      "download_url": "https://github.com/ln0831/sac-rf-three-case-experiment-archive/releases/download/untagged-80c2e18c5873ded9a9b2/probe_6e168a0fbec573bfa86f9f31_probe_1795766625712792906.json",
+      "verified_at": "2026-11-27T08:03:47.597487+00:00",
+      "restore_scope": "BYTES_ONLY_NOT_ENVIRONMENT_OR_OPTIMIZER_RESTORE"
+    },
+    "destination": {
+      "repository": "ln0831/sac-rf-three-case-experiment-archive",
+      "tag": "case69-round4-20261127-fullcuda-preflight",
+      "release_id": 459715955,
+      "draft": true,
+      "target_branch": "abbc5f5491c9e956854d54cb18ff6924bc98e02f"
+    }
+  },
+  "verified_unix": 1795766628.3200834
+}

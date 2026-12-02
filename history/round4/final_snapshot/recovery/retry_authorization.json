@@ -1,0 +1,14 @@
+{
+  "approved_job_ids": [
+    "R4_confirmation_SINGLE_ANCHOR_s1593924192",
+    "R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192",
+    "R4_confirmation_TWIN_ANCHOR_s1593924192",
+    "R4_confirmation_TWIN_S_INDEPENDENT_s1593924192"
+  ],
+  "plan_sha256": "7cde02eb9585ea030318edf750109f896fee078ae76f0bff1975419ffd9c2633",
+  "audit_sha256": "f036db8f46464902b4d35598ed5f46c285d1be0fcf0c683e48359bf5da8bff12",
+  "worker_sha256": "8986fe781f4e081ad2558d3c39586703896c011beca1e33c5ab5b82be61b7e0a",
+  "recorded_unix": 1795766629.3398507,
+  "scope": "One additional start per audited job, on the original committed states only",
+  "remaining_formal_steps": 6720
+}

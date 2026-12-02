@@ -1,0 +1,289 @@
+{
+  "schema": "CASE69_ROUND4_ENGINEERING_BUDGET_V1",
+  "entry_id": "r4_preflight_1795762760470858454",
+  "status": "COMPLETED",
+  "started_ns": 1795762760472383793,
+  "engineering_steps_max": 30000,
+  "prior_charged_steps": 11136,
+  "prior_receipts": [
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795712537586680240/budget_receipt.json",
+      "sha256": "16872434cb1cb9eb600c3c3907b2e81808161919ec0fb4db79f80333ba79c95c",
+      "charged_steps": 11136,
+      "status": "FAILED"
+    }
+  ],
+  "environment_steps": 11136,
+  "charged_steps": 11136,
+  "evaluation_episodes": 56,
+  "charged_evaluation_episodes": 56,
+  "physics_environment_steps": 577,
+  "physics_pf_solves": 587,
+  "attempts": [
+    {
+      "kind": "physics",
+      "output_root": "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/physics",
+      "started_ns": 1795762852871753550,
+      "status": "FINISHED",
+      "environment_steps": 0,
+      "charged_steps": 0,
+      "evaluation_episodes": 6,
+      "charged_evaluation_episodes": 6,
+      "reserved_physics_environment_steps": 577,
+      "reserved_physics_pf_solves": 587,
+      "physics_environment_steps": 577,
+      "physics_pf_solves": 587,
+      "finished_ns": 1795762907354158549,
+      "returncode": 0,
+      "expected_returncode": 0,
+      "observed_report": "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/physics/REPORT.json"
+    },
+    {
+      "kind": "training",
+      "output_root": "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/SINGLE_ANCHOR_continuous",
+      "meter_path": "/kaggle/working/case69_round4_fullcuda_20261127/meters/QA_1795762760470858454_SINGLE_ANCHOR_continuous_evaluation.json",
+      "start_epoch": 0,
+      "end_epoch": 22,
+      "started_ns": 1795762907370804387,
+      "status": "FINISHED",
+      "reservation_steps": 2112,
+      "evaluation_reservation": 10,
+      "before": {
+        "absolute_environment_steps": 0,
+        "evaluation_episodes": 0,
+        "charged_evaluation_episodes": 0,
+        "evaluation_pf_steps": 0,
+        "observed_sources": []
+      },
+      "environment_steps": 2112,
+      "charged_steps": 2112,
+      "evaluation_episodes": 10,
+      "charged_evaluation_episodes": 10,
+      "finished_ns": 1795763086655073142,
+      "returncode": 0,
+      "expected_returncode": 0,
+      "after": {
+        "absolute_environment_steps": 2112,
+        "evaluation_episodes": 10,
+        "charged_evaluation_episodes": 10,
+        "evaluation_pf_steps": 960,
+        "observed_sources": [
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/SINGLE_ANCHOR_continuous/resume/progress.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/SINGLE_ANCHOR_continuous/run_result.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/SINGLE_ANCHOR_continuous/trial_summary.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/SINGLE_ANCHOR_continuous/resume/latest.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/meters/QA_1795762760470858454_SINGLE_ANCHOR_continuous_evaluation.json"
+        ]
+      },
+      "observed_evaluation_pf_steps": 960,
+      "training_endpoint_observed": true
+    },
+    {
+      "kind": "training",
+      "output_root": "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_ANCHOR_continuous",
+      "meter_path": "/kaggle/working/case69_round4_fullcuda_20261127/meters/QA_1795762760470858454_TWIN_ANCHOR_continuous_evaluation.json",
+      "start_epoch": 0,
+      "end_epoch": 22,
+      "started_ns": 1795763086669946605,
+      "status": "FINISHED",
+      "reservation_steps": 2112,
+      "evaluation_reservation": 10,
+      "before": {
+        "absolute_environment_steps": 0,
+        "evaluation_episodes": 0,
+        "charged_evaluation_episodes": 0,
+        "evaluation_pf_steps": 0,
+        "observed_sources": []
+      },
+      "environment_steps": 2112,
+      "charged_steps": 2112,
+      "evaluation_episodes": 10,
+      "charged_evaluation_episodes": 10,
+      "finished_ns": 1795763266583290573,
+      "returncode": 0,
+      "expected_returncode": 0,
+      "after": {
+        "absolute_environment_steps": 2112,
+        "evaluation_episodes": 10,
+        "charged_evaluation_episodes": 10,
+        "evaluation_pf_steps": 960,
+        "observed_sources": [
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_ANCHOR_continuous/resume/progress.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_ANCHOR_continuous/run_result.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_ANCHOR_continuous/trial_summary.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_ANCHOR_continuous/resume/latest.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/meters/QA_1795762760470858454_TWIN_ANCHOR_continuous_evaluation.json"
+        ]
+      },
+      "observed_evaluation_pf_steps": 960,
+      "training_endpoint_observed": true
+    },
+    {
+      "kind": "training",
+      "output_root": "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/SINGLE_S_INDEPENDENT_continuous",
+      "meter_path": "/kaggle/working/case69_round4_fullcuda_20261127/meters/QA_1795762760470858454_SINGLE_S_INDEPENDENT_continuous_evaluation.json",
+      "start_epoch": 0,
+      "end_epoch": 24,
+      "started_ns": 1795763266595066946,
+      "status": "FINISHED",
+      "reservation_steps": 2304,
+      "evaluation_reservation": 10,
+      "before": {
+        "absolute_environment_steps": 0,
+        "evaluation_episodes": 0,
+        "charged_evaluation_episodes": 0,
+        "evaluation_pf_steps": 0,
+        "observed_sources": []
+      },
+      "environment_steps": 2304,
+      "charged_steps": 2304,
+      "evaluation_episodes": 10,
+      "charged_evaluation_episodes": 10,
+      "finished_ns": 1795763486943934523,
+      "returncode": 0,
+      "expected_returncode": 0,
+      "after": {
+        "absolute_environment_steps": 2304,
+        "evaluation_episodes": 10,
+        "charged_evaluation_episodes": 10,
+        "evaluation_pf_steps": 960,
+        "observed_sources": [
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/SINGLE_S_INDEPENDENT_continuous/resume/progress.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/SINGLE_S_INDEPENDENT_continuous/run_result.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/SINGLE_S_INDEPENDENT_continuous/trial_summary.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/SINGLE_S_INDEPENDENT_continuous/resume/latest.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/meters/QA_1795762760470858454_SINGLE_S_INDEPENDENT_continuous_evaluation.json"
+        ]
+      },
+      "observed_evaluation_pf_steps": 960,
+      "training_endpoint_observed": true
+    },
+    {
+      "kind": "training",
+      "output_root": "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_S_INDEPENDENT_continuous",
+      "meter_path": "/kaggle/working/case69_round4_fullcuda_20261127/meters/QA_1795762760470858454_TWIN_S_INDEPENDENT_continuous_evaluation.json",
+      "start_epoch": 0,
+      "end_epoch": 24,
+      "started_ns": 1795763486959913856,
+      "status": "FINISHED",
+      "reservation_steps": 2304,
+      "evaluation_reservation": 10,
+      "before": {
+        "absolute_environment_steps": 0,
+        "evaluation_episodes": 0,
+        "charged_evaluation_episodes": 0,
+        "evaluation_pf_steps": 0,
+        "observed_sources": []
+      },
+      "environment_steps": 2304,
+      "charged_steps": 2304,
+      "evaluation_episodes": 10,
+      "charged_evaluation_episodes": 10,
+      "finished_ns": 1795763715196908291,
+      "returncode": 0,
+      "expected_returncode": 0,
+      "after": {
+        "absolute_environment_steps": 2304,
+        "evaluation_episodes": 10,
+        "charged_evaluation_episodes": 10,
+        "evaluation_pf_steps": 960,
+        "observed_sources": [
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_S_INDEPENDENT_continuous/resume/progress.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_S_INDEPENDENT_continuous/run_result.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_S_INDEPENDENT_continuous/trial_summary.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_S_INDEPENDENT_continuous/resume/latest.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/meters/QA_1795762760470858454_TWIN_S_INDEPENDENT_continuous_evaluation.json"
+        ]
+      },
+      "observed_evaluation_pf_steps": 960,
+      "training_endpoint_observed": true
+    },
+    {
+      "kind": "training",
+      "output_root": "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_S_INDEPENDENT_split",
+      "meter_path": "/kaggle/working/case69_round4_fullcuda_20261127/meters/QA_1795762760470858454_TWIN_S_INDEPENDENT_split_evaluation.json",
+      "start_epoch": 0,
+      "end_epoch": 23,
+      "started_ns": 1795763715215366591,
+      "status": "FINISHED",
+      "reservation_steps": 2208,
+      "evaluation_reservation": 0,
+      "before": {
+        "absolute_environment_steps": 0,
+        "evaluation_episodes": 0,
+        "charged_evaluation_episodes": 0,
+        "evaluation_pf_steps": 0,
+        "observed_sources": []
+      },
+      "environment_steps": 2208,
+      "charged_steps": 2208,
+      "evaluation_episodes": 0,
+      "charged_evaluation_episodes": 0,
+      "finished_ns": 1795763877849261577,
+      "returncode": 75,
+      "expected_returncode": 75,
+      "after": {
+        "absolute_environment_steps": 2208,
+        "evaluation_episodes": 0,
+        "charged_evaluation_episodes": 0,
+        "evaluation_pf_steps": 0,
+        "observed_sources": [
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_S_INDEPENDENT_split/resume/progress.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_S_INDEPENDENT_split/run_result.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_S_INDEPENDENT_split/trial_interrupted.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_S_INDEPENDENT_split/resume/latest.json"
+        ]
+      },
+      "observed_evaluation_pf_steps": 0,
+      "training_endpoint_observed": true
+    },
+    {
+      "kind": "training",
+      "output_root": "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_S_INDEPENDENT_split",
+      "meter_path": "/kaggle/working/case69_round4_fullcuda_20261127/meters/QA_1795762760470858454_TWIN_S_INDEPENDENT_split_evaluation.json",
+      "start_epoch": 23,
+      "end_epoch": 24,
+      "started_ns": 1795763877869677677,
+      "status": "FINISHED",
+      "reservation_steps": 96,
+      "evaluation_reservation": 10,
+      "before": {
+        "absolute_environment_steps": 2208,
+        "evaluation_episodes": 0,
+        "charged_evaluation_episodes": 0,
+        "evaluation_pf_steps": 0,
+        "observed_sources": [
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_S_INDEPENDENT_split/resume/progress.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_S_INDEPENDENT_split/run_result.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_S_INDEPENDENT_split/trial_interrupted.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_S_INDEPENDENT_split/resume/latest.json"
+        ]
+      },
+      "environment_steps": 96,
+      "charged_steps": 96,
+      "evaluation_episodes": 10,
+      "charged_evaluation_episodes": 10,
+      "finished_ns": 1795763967215684645,
+      "returncode": 0,
+      "expected_returncode": 0,
+      "after": {
+        "absolute_environment_steps": 2304,
+        "evaluation_episodes": 10,
+        "charged_evaluation_episodes": 10,
+        "evaluation_pf_steps": 960,
+        "observed_sources": [
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_S_INDEPENDENT_split/resume/progress.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_S_INDEPENDENT_split/run_result.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_S_INDEPENDENT_split/trial_summary.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_S_INDEPENDENT_split/resume/latest.json",
+          "/kaggle/working/case69_round4_fullcuda_20261127/meters/QA_1795762760470858454_TWIN_S_INDEPENDENT_split_evaluation.json"
+        ]
+      },
+      "observed_evaluation_pf_steps": 960,
+      "training_endpoint_observed": true
+    }
+  ],
+  "scope": "Only new training transitions consume engineering_steps_max. Interrupted, resumed, failed and abandoned processes retain separate rows. Evaluation trajectories and physics solves are reported separately; initialization/reset PF solves are not included in PF counts.",
+  "cumulative_charged_steps": 22272,
+  "finished_ns": 1795763971162594366
+}

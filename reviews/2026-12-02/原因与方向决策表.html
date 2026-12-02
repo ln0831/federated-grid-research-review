@@ -1,0 +1,208 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>原因与方向决策表</title><style>body{font:17px/1.8 "Microsoft YaHei",sans-serif;color:#23313c;max-width:1160px;margin:40px auto;padding:0 24px}h1{font-size:34px;color:#173b43}h2{margin-top:2.5em;border-bottom:2px solid #b7cecd}h3{margin-top:2em}a{color:#156c7b}table{border-collapse:collapse;font-size:14px;display:block;overflow-x:auto;margin:20px 0}td,th{padding:9px 12px;border:1px solid #cdd6db;vertical-align:top}th{background:#edf4f4}tr:nth-child(even){background:#f8fafb}img{max-width:100%;height:auto}pre{background:#eff3f5;padding:16px;overflow:auto}code{font-size:.88em}p{margin:14px 0}nav{padding:12px 0;border-bottom:1px solid #ddd} @media print{body{font-size:11pt;max-width:none;margin:0}table{font-size:8pt;display:table;width:100%;overflow-wrap:anywhere}img{max-height:230mm}h2,h3{break-after:avoid}tr{break-inside:avoid}}</style><nav><a href="原项目评估报告.html">评估报告</a> · <a href="原因与方向决策表.html">方向决策</a> · <a href="可核查证据附件.html">证据附件</a></nav><h1>原因与方向决策表</h1>
+<p>2026-12-02｜本阶段为分析结论和讨论建议。以下诊断、评估或训练均是下一阶段建议，本次没有执行。</p>
+<h2>先决定研究问题</h2>
+<p>建议把主问题改为：<strong>在指定执行方式下，怎样使全天电压风险改善，并说明网损、实际 ΔQ 和计算代价的代价边界？</strong> 现有证据不足以将“保留图＋联邦＋安全模块”当作必须达成的结构目标。</p>
+<p>确定性与随机执行必须分别研究。Round3/Round4 的确定性安全结果发生反转；Round4 随机执行已有安全改善且平均代价变化较小。若未来部署确定性均值策略，应该解决确定性安全；若允许随机执行，GS/S/Twin-S 的已有收益需要进入候选比较。不能为了结果好看在实验结束后切换主执行方式。两种执行方式也不能仅凭安全相对提升比较：随机动作的绝对 ΔQ 往往明显更大。</p>
+<h2>原因证据分级</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">编号</th>
+<th style="text-align: left;">原因命题</th>
+<th style="text-align: left;">证据等级</th>
+<th style="text-align: left;">观察</th>
+<th style="text-align: left;">限制/反事实缺口</th>
+<th style="text-align: left;">证据来源</th>
+<th style="text-align: left;">决策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">C01</td>
+<td style="text-align: left;">当前联邦可立即恶化安全，同时改善确定性效率</td>
+<td style="text-align: left;">直接证据支持</td>
+<td style="text-align: left;">早期F1/F3相对F0八种子全差；R2同事件11/12越限、12/12 CVaR变差</td>
+<td style="text-align: left;">不能断定全程唯一原因；12事件仅2训练种子</td>
+<td style="text-align: left;">E002/E019</td>
+<td style="text-align: left;">先Local；共享收益不存在则停联邦</td>
+</tr>
+<tr>
+<td style="text-align: left;">C02</td>
+<td style="text-align: left;">l2/l3参数语义错位或Adam状态是联邦根因</td>
+<td style="text-align: left;">间接支持</td>
+<td style="text-align: left;">输入/动作/区域异构；只共享中间层</td>
+<td style="text-align: left;">没有对齐/重置优化器的独立反事实</td>
+<td style="text-align: left;">M019/M020及代码行表</td>
+<td style="text-align: left;">如保留联邦，先查表示及聚合后适应</td>
+</tr>
+<tr>
+<td style="text-align: left;">C03</td>
+<td style="text-align: left;">起点折扣风险与全天目标的时空权重不同</td>
+<td style="text-align: left;">直接证据支持</td>
+<td style="text-align: left;">后半天60.62%越限只占4.66%起点Cost；代码γ=.9</td>
+<td style="text-align: left;">不等于改γ必改善；Actor仍采样后续状态</td>
+<td style="text-align: left;">M001—M004/M016—M018</td>
+<td style="text-align: left;">方向1优先</td>
+</tr>
+<tr>
+<td style="text-align: left;">C04</td>
+<td style="text-align: left;">目标错位是性能落后的主要因果根因</td>
+<td style="text-align: left;">无法判定</td>
+<td style="text-align: left;">时间分解及奖励/Cost公式提供合理解释</td>
+<td style="text-align: left;">缺同容量同预算的目标反事实；基线也有时间错位</td>
+<td style="text-align: left;">同C03</td>
+<td style="text-align: left;">先轨迹排序及可控性诊断</td>
+</tr>
+<tr>
+<td style="text-align: left;">C05</td>
+<td style="text-align: left;">Cost估计有偏差和负预测</td>
+<td style="text-align: left;">直接证据支持</td>
+<td style="text-align: left;">四组MC/MAE复算；epoch200仍有负Qc</td>
+<td style="text-align: left;">单种子相关样本；不等于动作梯度错误</td>
+<td style="text-align: left;">M005—M008</td>
+<td style="text-align: left;">先校准与动作风险排序</td>
+</tr>
+<tr>
+<td style="text-align: left;">C06</td>
+<td style="text-align: left;">reward梯度直接压坏Cost，所以独立编码解决根因</td>
+<td style="text-align: left;">存在反证</td>
+<td style="text-align: left;">旧Cost更新detach，优化器独立；R4确定性收益反转</td>
+<td style="text-align: left;">独立编码同时改变容量/表示，机制未拆开</td>
+<td style="text-align: left;">M018/M011/E014/E017</td>
+<td style="text-align: left;">避免错误梯度解释</td>
+</tr>
+<tr>
+<td style="text-align: left;">C07</td>
+<td style="text-align: left;">Safe RL未激活，只有增加训练才会好</td>
+<td style="text-align: left;">存在反证</td>
+<td style="text-align: left;">紧预算有激活/约束响应；200E仍有校准误差</td>
+<td style="text-align: left;">不同版本机制不能混用；不排除某些配置欠训练</td>
+<td style="text-align: left;">E005/E006/M007/M008</td>
+<td style="text-align: left;">不默认延长至400E</td>
+</tr>
+<tr>
+<td style="text-align: left;">C08</td>
+<td style="text-align: left;">图结构或Context已带来普适收益</td>
+<td style="text-align: left;">存在反证</td>
+<td style="text-align: left;">GNN跨馈线不稳定；Context同时增加信息及容量</td>
+<td style="text-align: left;">后期G关闭仍有Bus；不能推出所有图无用</td>
+<td style="text-align: left;">E003/E004/E008</td>
+<td style="text-align: left;">同信息同容量后才识别结构作用</td>
+</tr>
+<tr>
+<td style="text-align: left;">C09</td>
+<td style="text-align: left;">Twin-Q更标准所以必然更安全</td>
+<td style="text-align: left;">存在反证</td>
+<td style="text-align: left;">R4确定性网损/ΔQ下降，安全平均恶化</td>
+<td style="text-align: left;">随机执行和Twin-S存在局部收益</td>
+<td style="text-align: left;">E016/E017</td>
+<td style="text-align: left;">保留效率比较，不当安全主线默认项</td>
+</tr>
+<tr>
+<td style="text-align: left;">C10</td>
+<td style="text-align: left;">R3/R4反转已由GPU潮流错误解释</td>
+<td style="text-align: left;">存在反证</td>
+<td style="text-align: left;">物理轨迹校验误差很小；公共配方及继承机制一致</td>
+<td style="text-align: left;">训练后端、种子、场景同时变，无法拆因果</td>
+<td style="text-align: left;">M009—M015</td>
+<td style="text-align: left;">共同场景复评，必要时同种子后端桥接</td>
+</tr>
+<tr>
+<td style="text-align: left;">C11</td>
+<td style="text-align: left;">安全收益受种子、场景、执行方式影响</td>
+<td style="text-align: left;">直接证据支持</td>
+<td style="text-align: left;">逐种子方向及det/stochastic反转</td>
+<td style="text-align: left;">少种子不能量化总体失败概率</td>
+<td style="text-align: left;">E014/E017</td>
+<td style="text-align: left;">预设执行方式，最差种子并列</td>
+</tr>
+<tr>
+<td style="text-align: left;">C12</td>
+<td style="text-align: left;">现有设备能力足够消除主要越限</td>
+<td style="text-align: left;">无法判定</td>
+<td style="text-align: left;">动作边界可行不等于电压可行</td>
+<td style="text-align: left;">没有统一可行性证书/闭环工程上限</td>
+<td style="text-align: left;">M016及历史设备记录</td>
+<td style="text-align: left;">方向2先查可改进空间</td>
+</tr>
+<tr>
+<td style="text-align: left;">C13</td>
+<td style="text-align: left;">部分比较身份被错误等同</td>
+<td style="text-align: left;">直接证据支持</td>
+<td style="text-align: left;">原始S0≠S0_TUNED≠anchor；配置哈希不含Twin维度</td>
+<td style="text-align: left;">身份风险不意味着同轮所有比较无效</td>
+<td style="text-align: left;">E007/E010/M009/M010</td>
+<td style="text-align: left;">严格对照名、源码、场景、后端</td>
+</tr>
+</tbody>
+</table>
+<p>“直接支持”只针对表述中的观察或机制，不自动扩张为全程因果解释；“无法判定”保留为需要反事实记录的问题。表格对应的机器可读版本：<a href="tables/cause_decision_ledger.csv">cause_decision_ledger.csv</a>。</p>
+<h2>优先方向 1：对齐全天风险与安全学习目标，先诊断再决定改法</h2>
+<p><strong>针对的问题。</strong> 现有 Cost 使用平均越限深度、γ=0.9 和回合起点约束，评价关心全天频率及尾部风险。已保存的五种子数据中，完整方法后半天约 60.62% 越限只占起点折扣成本约 4.66%；Cost 校准又存在偏差和负 Q。另有安全收益依赖执行方式的事实。这使“目标/估计是否匹配”比继续加编码模块更值得先检查。</p>
+<p><strong>与过去不同。</strong> 过去已试更紧预算、n-step、λ 强度、自动温度、独立编码，不能把再扫这些参数叫新方向。本方向先明确风险量和时间范围，检查预测是否能识别真实风险及动作差，再判断是否需要改变 Cost 回报。PID 或别的更新法只有在发现 λ 振荡、滞后证据后才进入，不预设它能解决当前问题。</p>
+<p><strong>可复用来源。</strong> PID-Lagrangian 论文将乘子更新视为反馈控制，讨论振荡和尺度问题，可用来设计日志和诊断，而非证明本电网任务会获益。<a href="https://proceedings.mlr.press/v119/stooke20a.html">Stooke 等，ICML 2020</a>。OmniSafe 提供 SACLag/SACPID；已在线核对 SACLag 使用 episode cost 更新乘子、Actor 同时使用 reward 和 cost Q。它自身也有折扣 Q 与回合成本的语义，需要适配，不能视作自动正确的替换包。<a href="https://github.com/PKU-Alignment/omnisafe">官方代码</a>、<a href="https://omnisafe.readthedocs.io/en/latest/saferl/lag.html">文档</a>。本次核验的文件提交及许可见<a href="evidence/literature_implementation_audit.json">实现清单</a>。</p>
+<p><strong>预计收益和代价。</strong> 让后续高风险时段进入预算与训练反馈，可能改善全天频率/尾部风险；长时域回报可能增加估计方差、动作强度或网损，必须观察。让 Cost 输出非负可以改善数值一致性，却不保证动作梯度有效；任何输出变换都需按约 0.001 的真实尺度校准。</p>
+<p><strong>最小诊断，零新策略训练。</strong></p>
+<ol>
+<li>用云端已有 R3/R4 模型在一套共同的诊断场景复评，按训练种子保留身份；固定 policy、噪声张量、动作映射、完整 96 步和评价后端。R3/R4 仍不能凭此变成同种子训练对照，但可隔离场景构成对排序的影响。该共同集只作诊断，不再称从未触碰的最终测试集。</li>
+<li>对同一条既有轨迹重算起点 γ=0.9 Cost、全天平均深度、全天越限频率和尾部风险，按时间窗与区域检查排序；Cost MC 的折扣、末步 done、PF sentinel 和预算尺度同时核查。不得把不同量直接共用原 d。</li>
+<li>若已有云端模型可按原日志状态求 Qc，做留一场景检验：报告预测偏差、分位数误差与动作候选风险排序。离线改动作只能提供局部反事实，不等价于新策略的全天闭环收益；若保存的信息不足，记录缺口，不能从 MAE 推导梯度结论。</li>
+</ol>
+<p>资源：优先复用已归档云端模型，下载到本机的权重为零。若只做 2 轮×4 角色×3 种子×5 场景×96 步的一次确定性复评，约 11,520 次潮流；加噪声重复另列。实际耗时需根据原后端实测，当前不承诺 GPU 小时数。若只分析既有轨迹，新增环境交互也可为零。</p>
+<p><strong>进入小训练的条件与设计。</strong> 仅当上面确认全天风险存在可被当前动作改变的空间，且旧安全信号不能稳定区分这些风险，才讨论一个有限时域 Cost 原型。一个可讨论的最小矩阵是同一简化 anchor 上三臂×两个开发种子：安全关闭、原 γ=0.9 安全回报、归一化全天有限时域安全回报。每臂同容量、同更新次数；若 Cost Critic 需要剩余时间信息，三臂的 Cost sidecar 均加入该信息，保留原冻结 S 作为历史参照，明确这是新的桥接协议，不伪装成仅修改一个超参数。首先选定一种风险量，频率或尾部不同时叠加。</p>
+<p>每模型沿用 200×96 步，则六模型上限 115,200 环境步；工程验证和失败重试另列，不自动加倍。用同场景云端已有 S0_TUNED 做研究参照；如果新方法显示希望，再在同轮从头训练该简单基线作正式比较。不得把“优于 anchor”说成“已优于原始 S0”。随后只允许冻结一个候选进入三个新训练种子，另留新的最终场景，避免反复挑选。</p>
+<p><strong>失败判据/停止条件。</strong> 若重算后风险排序几乎不变、Cost 误差与可行动作风险无关，降低此方向优先级；若共同场景下原 S 已稳定满足目标，优先复用而非改算法。训练提案阶段可用“两个开发种子的安全方向均不改善，或只有显著增加动作/网损才改善”作为停止信号；最终容差需在讨论后冻结，1/2/5% 目前只给敏感性。若后端桥接无法复现同配方基线，暂停算法比较，先解决比较身份。</p>
+<h2>备选方向 2：先量化安全可改进空间，再评估最小物理修正</h2>
+<p><strong>针对的问题。</strong> 已有多轮方法通过减少动作降低网损，却增加安全风险；目前 <code>feasible_interval</code> 约束的是设备能力/动作区间，并不等于全网电压安全。现有记录尚不能回答：在这些负荷/PV 与设备限制下，越限有多少本来就不可避免？如果物理上不可行，再叠加 RL 模块也无法消除。</p>
+<p><strong>与过去不同。</strong> 早期已有规则 shield，因而“加一个 shield”本身不是新工作。这里先做设备限值、变化率和电压耦合下的可行性对照，再研究相对原策略动作最小的修正；明确记录修正量、失败回退和真实 AC 潮流后果。它不是复制旧规则开关，也不是默认换成更复杂的端到端网络。</p>
+<p><strong>可复用来源。</strong> Gao、Yu 的 VVC 工作使用学习模型与 QP 约束修正层，提供问题相关的设计依据；本次只读到出版社摘要及作者稿的索引片段，完整 PDF 直连返回 403，不能声称复核了其所有实验。<a href="https://doi.org/10.1016/j.apenergy.2022.118762">论文 DOI</a>。作者的 <a href="https://github.com/yg-smile/RL_VVC_dataset">RL_VVC_dataset</a> 是不同馈线的环境/基准，未核验其实现该论文完整 QP 层，不把它列成可直接复现该算法的代码。可复用的通用软件是 <a href="https://github.com/learnsyslab/safe-control-gym">safe-control-gym 的安全过滤接口</a>，本次核对了 CBF 与线性 MPSC 实现；其原环境是机器人，必须重新写电网灵敏度与约束适配，不能照搬其稳定性保证。<a href="https://arxiv.org/abs/2109.06325">原论文</a>。</p>
+<p><strong>预计收益和代价。</strong> 对可修正的高风险状态直接调整 Q，可能比提高惩罚更可解释；代价是额外潮流/优化求解、更多测量或全局模型、动作及网损增加。信息条件必须列明：使用全局拓扑/测量的过滤器不能冒充只用局部观测的纯分散策略。模型误差或不可行状态下不承诺严格电压保证。</p>
+<p><strong>最小验证。</strong> 不训练新策略。固定云端原 S0_TUNED 与一个 anchor：逐一比较原策略、同设备限制的工程参照、最小修正后策略；在固定名义和压力场景做完整闭环。先用少量已有高风险快照求解可行性，再决定是否扩大。只用局部非线性优化找到可行解是“找到可改进动作”的证据；局部求解器失败不是不可行性的证明，真正的不可行结论需明确的证书或可靠下界。</p>
+<p>六个控制器角色（2 基础策略×3 处理）×5 场景×96 步约 2,880 闭环时点，优化器内部多次潮流另计；无需策略训练。评价原始实际 ΔQ、修正引入的额外 ΔQ、网损、最差风险、求解延迟和失败回退。确定性与随机方式分开，不用瞬时动作离线筛选代替全天闭环。</p>
+<p><strong>失败判据/停止条件。</strong> 如果风险主要来自设备能力不足，转向场景/约束说明，不声称算法可消除；若有可行改进动作但修正后的真实潮流不改善，检查模型误差，停止扩大 RL 训练；若收益依赖额外全局信息或高计算预算，定位为工程上限参照。连续超过冻结的耗时或动作预算则停止过滤器路线。</p>
+<h2>条件性备选方向 3：只在存在共享收益的任务中重做联邦</h2>
+<p><strong>针对的问题。</strong> F0—F3 的八种子比较及 Round2 聚合前后快照表明，当前共享会损害安全；弱聚合/近端已试过。历史“私有输入层和动作头＋共享中间层”已经是个性化，不能把简单的私有头再当成新贡献。</p>
+<p><strong>与过去的实质区别。</strong> 先设定能形成共享收益的任务：各参与方拥有不同、有限的场景数据，且有一致语义的可共享表征；私人 Actor 动作映射和安全责任保留。如果所有区域在同一仿真进程里同时见到充分数据，继续平均 Actor 中间层没有明显的数据收益动机。可考虑共享经过共同辅助任务定义的电网表示、保留整条策略头，但只有确认表征语义及信息可用性后才值得实现。</p>
+<p><strong>可复用来源。</strong> FedRep 将共享表示与私有头分离，理论与实验面向监督学习，不能将其收敛结论直接迁移到本多智能体 RL。<a href="https://proceedings.mlr.press/v139/collins21a.html">Collins 等，ICML 2021</a>。原 <code>lgcollins/FedRep</code> 链接本次返回 404；可读的工程参照为 <a href="https://github.com/TsingZ0/PFLlib">PFLlib</a>，本次已检查 clientrep 的交替冻结/更新以及服务器聚合实现。这是库作者维护的 FedRep 实现，不冒称论文原仓库。它也不能自动解决异质 Actor、off-policy replay 或安全梯度问题。</p>
+<p><strong>收益和代价。</strong> 目标是少数据区域的安全样本效率与最差区域表现；可能牺牲充分数据情况下的平均表现，并增加表示学习、通信及接口成本。必须同模型容量、同总交互预算比较，通信量与真实部署成本分开。</p>
+<p><strong>最小验证与停止。</strong> 首先只用已有数据做按场景封锁的表示迁移诊断，不能随机拆同一轨迹造成泄漏。若没有跨区域迁移信号，不开联邦训练。若有，下一阶段可比较 Local、现有弱/近端方案、明确语义的新共享表示，三臂×两个种子，19,200 步/臂仅是可讨论的 115,200 步上限。固定数据可见范围、各方预算、共享时机；每次聚合前后用相同场景评价，报告最差区域、worst seed、通信和 Wall time。只改善 Return 或网损但使安全持续恶化即停止；新方案不胜同容量 Local，则不保留联邦主线。</p>
+<h2>排序与本次建议</h2>
+<table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>方向</th>
+<th>证据强度</th>
+<th>与当前目标匹配</th>
+<th>首轮资源</th>
+<th>当前决定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>全天风险/Cost/执行方式对齐</td>
+<td>目标口径及时间错位有直接证据；算法因果待验</td>
+<td>直接对应安全优先</td>
+<td>既有轨迹复算或少量云端复评</td>
+<td>优先讨论，先做诊断</td>
+</tr>
+<tr>
+<td>2</td>
+<td>可行性参照＋最小物理修正</td>
+<td>电气控制机制明确；本任务可改进空间待验</td>
+<td>安全与动作代价可直接核查</td>
+<td>不训练策略，需优化/潮流</td>
+<td>方向1无效或物理边界不明时推进</td>
+</tr>
+<tr>
+<td>3</td>
+<td>有任务收益的表示共享</td>
+<td>当前联邦负面证据强；新共享收益尚无证据</td>
+<td>间接、成本更高</td>
+<td>先离线迁移诊断</td>
+<td>不作为默认主线</td>
+</tr>
+</tbody>
+</table>
+<p>建议下一阶段暂定一个具体研究问题：<strong>固定确定性执行后，先检验全天安全风险与 γ=0.9 回合起点 Cost 的排序及可控性是否一致；结合 R3/R4 共同场景复评，判断是否值得做全天风险目标的小原型。</strong> 这不是自动授权启动下一阶段。应先与你讨论两个选择：最终部署是否坚持确定性动作，以及网损与实际 ΔQ 各自愿意容忍多大的增加。二者将决定保留哪项已有收益、采用哪一类验证判据。</p></html>

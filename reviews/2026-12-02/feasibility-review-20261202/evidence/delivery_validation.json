@@ -1,0 +1,977 @@
+{
+  "status": "PASS",
+  "scope": "Offline document/source preservation, arithmetic and links; not algorithm validation.",
+  "checks_passed": 192,
+  "preserved_deliveries": {
+    "original": 56,
+    "previous_design": 27
+  },
+  "source_files_checked": 12,
+  "artifact_files_excluding_receipts": 21,
+  "artifact_bytes_excluding_receipts": 337905,
+  "training_or_inference_or_powerflow_executed": false,
+  "original_training_files_modified": false,
+  "review_type": "Two self-review passes; no independent agent or expert review.",
+  "checks": [
+    {
+      "check": "preserved:original:evidence/github_audit.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:evidence/literature_implementation_audit.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:evidence/mechanism_checks.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:evidence/r4_plan_identity.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:evidence/recalculation_checks.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:evidence/scene_identity.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:evidence/static_mechanism_audit.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:figures/original_p0_minus_s0.png",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:figures/r3_r4_safety_paired.png",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:figures/r3_r4_safety_paired.svg",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:figures/time_objective_mismatch.png",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:README.html",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:README.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:scripts/assemble_identity.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:scripts/build_report.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:scripts/directions_template.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:scripts/github_audit.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:scripts/literature_audit.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:scripts/mechanism_audit.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:scripts/recompute.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:scripts/report_template.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:scripts/validate_delivery.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/analysis_coverage.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/cause_decision_ledger.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/code_evidence_lines.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/computational_cost_summary.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/cost_calibration_recomputed.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/experiment_evidence_index.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/federation_same_event_pairs.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/federation_same_event_summary.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/github_evidence_locations.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/github_source_matches.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/historical_federation_exact_test.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/historical_source_crosswalk.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/historical_实验批次.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/historical_版本谱系.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/historical_缺口与冲突.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/historical_运行尝试.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/key_comparisons_long.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/mechanism_source_manifest.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/october_d6_paired.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/paired_seed_differences.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/paired_summary.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/region_risk_shares.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/seed_endpoints_normalized.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/source_manifest.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/temporal_seed_shares.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/temporal_window_summary.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/tolerance_sensitivity_1_2_5.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:tables/version_lineage_updated.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:原因与方向决策表.html",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:原因与方向决策表.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:原项目评估报告.html",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:原项目评估报告.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:可核查证据附件.html",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:original:可核查证据附件.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:evidence/local_mechanism_audit.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:evidence/numeric_checks.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:evidence/remote_project_audit.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:figures/r4_policy_objective_conflict.png",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:figures/time_weight_counterexample.png",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:README.html",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:README.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:scripts/analyze_objective_policy.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:scripts/build_and_validate.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:scripts/local_mechanism_audit.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:scripts/remote_project_audit.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:tables/algebraic_time_weights.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:tables/execution_mode_seed_pairs.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:tables/holdout_mode_means.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:tables/proxy_sign_conflicts.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:tables/within_round_seed_pairs.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:tables/within_round_summary.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:优化方向研究报告.html",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:优化方向研究报告.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:关键数据与来源.html",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:关键数据与来源.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:对抗审查记录.html",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:对抗审查记录.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:文献与项目核查.html",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:文献与项目核查.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:最小验证方案.html",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "preserved:previous_design:最小验证方案.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source_preserved:F01",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "github_identity:F01",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source_lines:F01",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source_preserved:F02",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "github_identity:F02",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source_lines:F02",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source_preserved:F03",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "github_identity:F03",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source_lines:F03",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source_preserved:F04",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "github_identity:F04",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source_lines:F04",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source_preserved:F05",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "github_identity:F05",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source_lines:F05",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source_preserved:F06",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "github_identity:F06",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source_lines:F06",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source_preserved:F07",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "github_identity:F07",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source_lines:F07",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source_preserved:F08",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "github_identity:F08",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source_lines:F08",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source_preserved:F09",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "github_identity:F09",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source_lines:F09",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source_preserved:F10",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "github_identity:F10",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source_lines:F10",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source_preserved:F11",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "github_identity:F11",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source_lines:F11",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source_preserved:F12",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "github_identity:F12",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "source_lines:F12",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "metadata_digest",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "no_weights_in_inspected_archive",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "metadata_small",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "restore_status_not_overclaimed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "19_action_coordinates",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "cost_chain_params",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "cost_extra_memory",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "optimizer_count_gap",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "time_observable_configuration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "suffix_cost",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "sparse_suffix_cost",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "finite_difference_count",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "training_budgets",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "sign_test:2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "sign_test:3",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "sign_test:4",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "sign_test:5",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "sign_test:6",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "sign_test:8",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "scalar_example_not_history",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "r3_mean_vs_seed_feasibility",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "r4_safety_mean_not_joint",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "reported_metric:deterministic:discounted_start_cost",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "reported_metric:deterministic:day_total_depth_cost",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "reported_metric:deterministic:violation_rate",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "reported_metric:deterministic:cvar90",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "reported_metric:stochastic:violation_rate",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "reported_metric:stochastic:cvar90",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "17_review_items",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "five_documents",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "no_placeholders:README.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "offline_html:README.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:README.md:方案可行性复审报告.html",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:README.md:修订后的最小验证方案.html",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:README.md:审查问题与修正.html",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:README.md:证据索引.html",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:README.md:../原项目评估报告.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:README.md:../optimization-design-20261202/优化方向研究报告.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "no_placeholders:修订后的最小验证方案.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "offline_html:修订后的最小验证方案.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "no_placeholders:审查问题与修正.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "offline_html:审查问题与修正.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "no_placeholders:方案可行性复审报告.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "offline_html:方案可行性复审报告.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:方案可行性复审报告.md:修订后的最小验证方案.html",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:方案可行性复审报告.md:../optimization-design-20261202/tables/within_round_summary.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:方案可行性复审报告.md:../optimization-design-20261202/tables/proxy_sign_conflicts.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:方案可行性复审报告.md:evidence/resource_accounting.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:方案可行性复审报告.md:evidence/numerical_audit.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:方案可行性复审报告.md:tables/scalar_dual_illustration.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:方案可行性复审报告.md:evidence/resource_accounting.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:方案可行性复审报告.md:evidence/cloud_inventory.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:方案可行性复审报告.md:evidence/resource_accounting.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:方案可行性复审报告.md:tables/historical_budget_feasibility.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:方案可行性复审报告.md:tables/sign_test_resolution.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:方案可行性复审报告.md:evidence/source_audit.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:方案可行性复审报告.md:evidence/cloud_inventory.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "no_placeholders:证据索引.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "offline_html:证据索引.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:证据索引.md:evidence/source_audit.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:证据索引.md:evidence/cloud_inventory.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:证据索引.md:evidence/resource_accounting.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:证据索引.md:evidence/numerical_audit.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:证据索引.md:tables/historical_budget_feasibility.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:证据索引.md:tables/sign_test_resolution.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:证据索引.md:tables/scalar_dual_illustration.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:证据索引.md:tables/审查问题与修正.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:证据索引.md:../optimization-design-20261202/文献与项目核查.md",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:证据索引.md:evidence/delivery_validation.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "local_link:证据索引.md:evidence/delivery_files.csv",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "no_ml_pf_import:audit_feasibility.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "no_ml_pf_import:build_reports.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "no_ml_pf_import:validate_delivery.py",
+      "pass": true,
+      "detail": null
+    }
+  ]
+}

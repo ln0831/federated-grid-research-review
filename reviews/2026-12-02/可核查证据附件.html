@@ -1,0 +1,1979 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>可核查证据附件</title><style>body{font:17px/1.8 "Microsoft YaHei",sans-serif;color:#23313c;max-width:1160px;margin:40px auto;padding:0 24px}h1{font-size:34px;color:#173b43}h2{margin-top:2.5em;border-bottom:2px solid #b7cecd}h3{margin-top:2em}a{color:#156c7b}table{border-collapse:collapse;font-size:14px;display:block;overflow-x:auto;margin:20px 0}td,th{padding:9px 12px;border:1px solid #cdd6db;vertical-align:top}th{background:#edf4f4}tr:nth-child(even){background:#f8fafb}img{max-width:100%;height:auto}pre{background:#eff3f5;padding:16px;overflow:auto}code{font-size:.88em}p{margin:14px 0}nav{padding:12px 0;border-bottom:1px solid #ddd} @media print{body{font-size:11pt;max-width:none;margin:0}table{font-size:8pt;display:table;width:100%;overflow-wrap:anywhere}img{max-height:230mm}h2,h3{break-after:avoid}tr{break-inside:avoid}}</style><nav><a href="原项目评估报告.html">评估报告</a> · <a href="原因与方向决策表.html">方向决策</a> · <a href="可核查证据附件.html">证据附件</a></nav><h1>可核查证据附件</h1>
+<p>2026-12-02。本附件解释每个数字从哪里来、如何复算，以及没有被验证的部分。</p>
+<h2>复算方法和统计单位</h2>
+<p>先按训练种子内汇总场景/噪声，再配对同种子。定义差=候选−参照；表中相对差=100×(候选种子均值−参照种子均值)/参照种子均值。最差相对差使用逐种子百分比取最大，因而不与均值百分比混用。基准为零留空，不造无穷改善。没有把时间步当样本做显著性。历史八种子联邦使用对所有2^8符号分配的均值差检验；其它小样本结果描述方向与最差值，不给虚假的高置信度。</p>
+<p>R3/R4确认表同时含development及holdout复评，本分析按split分开，未混在一起。R2 confirmation指新训练种子，不等于新场景。压力情景、k=.5噪声与随机执行分开；相同模型在多个情景的端点不增加训练次数。旧control_cost与实际执行ΔQ分列。</p>
+<h2>与原表的差异及验证结果</h2>
+<ul>
+<li>历史144行与五份独立原表的记录及SHA核对；没有把这份合并表另算144次训练。</li>
+<li>R3/R4已保存的逐种子差与本次重算一致。主表均采用各自确认种子、holdout、nominal、deterministic；旧报告的development值因切片不同而不同，不属于计算矛盾。</li>
+<li>十月D6由S41实际长表重新计算，仅取NEW_FROZEN_CONFIRMATION_SEED两种子；开发种子不混入确认。</li>
+<li>1,500回合的分区风险合计、设备ΔQ及|Q|与ALL_ENDPOINTS核对，150种子端点重新汇总；全局重复字段没有按区域重复累加。</li>
+<li>四份校准数据逐轨迹倒序求γ=.9 MC，重算MAE和负Q数量；没有读取或执行模型。</li>
+<li>3196项端点检查与25项机制检查全部通过；源数据不同精度的容差写在脚本中。不声称核对了所有历史表、所有逐步日志或权重内容。</li>
+<li>Release哈希由GitHub资产元数据与已有本地小包核对；未下载任何资产或模型。GitHub blob匹配允许明确标注CRLF/LF转换，不把换行等价说成原字节相同。</li>
+</ul>
+<h2>关键比较的完整量级和最差表现</h2>
+<p>越限与深度保存为原始fraction/pu；网损MW、实际ΔQ为逐设备逐步绝对变化累计后对场景平均。CVaR为各回合时间尾部，不是训练种子之间的CVaR。每个对照的完整逐种子数值见paired_seed_differences.csv。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">比较</th>
+<th style="text-align: left;">指标</th>
+<th style="text-align: left;">n</th>
+<th style="text-align: left;">参照均值</th>
+<th style="text-align: left;">候选均值</th>
+<th style="text-align: left;">绝对差</th>
+<th style="text-align: left;">相对差</th>
+<th style="text-align: left;">下降/上升/同</th>
+<th style="text-align: left;">最差绝对差</th>
+<th style="text-align: left;">最差相对差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">SAC_RF_36/33/historical_common20/historical_protocol/nominal: P0−S0</td>
+<td style="text-align: left;">violation</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0.00018446181</td>
+<td style="text-align: left;">+0.000184462</td>
+<td style="text-align: left;">不定义（基准为零）</td>
+<td style="text-align: left;">0/1/2</td>
+<td style="text-align: left;">+0.000553385</td>
+<td style="text-align: left;">不定义（基准为零）</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/33/historical_common20/historical_protocol/nominal: P0−S0</td>
+<td style="text-align: left;">cvar</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0.00013682337</td>
+<td style="text-align: left;">+0.000136823</td>
+<td style="text-align: left;">不定义（基准为零）</td>
+<td style="text-align: left;">0/1/2</td>
+<td style="text-align: left;">+0.00041047</td>
+<td style="text-align: left;">不定义（基准为零）</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/33/historical_common20/historical_protocol/nominal: P0−S0</td>
+<td style="text-align: left;">loss</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.15154006</td>
+<td style="text-align: left;">0.14936534</td>
+<td style="text-align: left;">-0.00217472</td>
+<td style="text-align: left;">-1.44%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.00314151</td>
+<td style="text-align: left;">+1.99%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/33/historical_common20/historical_protocol/nominal: P0−S0</td>
+<td style="text-align: left;">dq</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">129.5461</td>
+<td style="text-align: left;">180.30271</td>
+<td style="text-align: left;">+50.7566</td>
+<td style="text-align: left;">+39.18%</td>
+<td style="text-align: left;">0/3/0</td>
+<td style="text-align: left;">+70.4392</td>
+<td style="text-align: left;">+60.71%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/33/historical_common20/historical_protocol/nominal: P0−S0</td>
+<td style="text-align: left;">depth</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">4.2827887e-07</td>
+<td style="text-align: left;">+4.28279e-07</td>
+<td style="text-align: left;">不定义（基准为零）</td>
+<td style="text-align: left;">0/1/2</td>
+<td style="text-align: left;">+1.28484e-06</td>
+<td style="text-align: left;">不定义（基准为零）</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/33/historical_common20/historical_protocol/nominal: P1−S1</td>
+<td style="text-align: left;">violation</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">1.0850694e-05</td>
+<td style="text-align: left;">7.0529514e-05</td>
+<td style="text-align: left;">+5.96788e-05</td>
+<td style="text-align: left;">+550.00%</td>
+<td style="text-align: left;">1/1/1</td>
+<td style="text-align: left;">+0.000195313</td>
+<td style="text-align: left;">-50.00%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/33/historical_common20/historical_protocol/nominal: P1−S1</td>
+<td style="text-align: left;">cvar</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">1.6613705e-06</td>
+<td style="text-align: left;">2.0143799e-05</td>
+<td style="text-align: left;">+1.84824e-05</td>
+<td style="text-align: left;">+1112.48%</td>
+<td style="text-align: left;">1/1/1</td>
+<td style="text-align: left;">+5.97073e-05</td>
+<td style="text-align: left;">-85.47%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/33/historical_common20/historical_protocol/nominal: P1−S1</td>
+<td style="text-align: left;">loss</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.1708536</td>
+<td style="text-align: left;">0.15451318</td>
+<td style="text-align: left;">-0.0163404</td>
+<td style="text-align: left;">-9.56%</td>
+<td style="text-align: left;">3/0/0</td>
+<td style="text-align: left;">-0.0122017</td>
+<td style="text-align: left;">-6.78%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/33/historical_common20/historical_protocol/nominal: P1−S1</td>
+<td style="text-align: left;">dq</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">169.26126</td>
+<td style="text-align: left;">204.91768</td>
+<td style="text-align: left;">+35.6564</td>
+<td style="text-align: left;">+21.07%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+79.4408</td>
+<td style="text-align: left;">+61.38%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/33/historical_common20/historical_protocol/nominal: P1−S1</td>
+<td style="text-align: left;">depth</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">5.3780726e-09</td>
+<td style="text-align: left;">6.4514572e-08</td>
+<td style="text-align: left;">+5.91365e-08</td>
+<td style="text-align: left;">+1099.59%</td>
+<td style="text-align: left;">1/1/1</td>
+<td style="text-align: left;">+1.9119e-07</td>
+<td style="text-align: left;">-85.41%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/69/historical_common20/historical_protocol/nominal: P0−S0</td>
+<td style="text-align: left;">violation</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.026608456</td>
+<td style="text-align: left;">0.036494077</td>
+<td style="text-align: left;">+0.00988562</td>
+<td style="text-align: left;">+37.15%</td>
+<td style="text-align: left;">0/3/0</td>
+<td style="text-align: left;">+0.0104013</td>
+<td style="text-align: left;">+43.06%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/69/historical_common20/historical_protocol/nominal: P0−S0</td>
+<td style="text-align: left;">cvar</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.040958865</td>
+<td style="text-align: left;">0.050823291</td>
+<td style="text-align: left;">+0.00986443</td>
+<td style="text-align: left;">+24.08%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.0263979</td>
+<td style="text-align: left;">+110.69%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/69/historical_common20/historical_protocol/nominal: P0−S0</td>
+<td style="text-align: left;">loss</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.21018688</td>
+<td style="text-align: left;">0.2064933</td>
+<td style="text-align: left;">-0.00369358</td>
+<td style="text-align: left;">-1.76%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.00460272</td>
+<td style="text-align: left;">+2.23%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/69/historical_common20/historical_protocol/nominal: P0−S0</td>
+<td style="text-align: left;">dq</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">146.81242</td>
+<td style="text-align: left;">178.90465</td>
+<td style="text-align: left;">+32.0922</td>
+<td style="text-align: left;">+21.86%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+75.4053</td>
+<td style="text-align: left;">+69.74%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/69/historical_common20/historical_protocol/nominal: P0−S0</td>
+<td style="text-align: left;">depth</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">9.8001154e-05</td>
+<td style="text-align: left;">0.00016875095</td>
+<td style="text-align: left;">+7.07498e-05</td>
+<td style="text-align: left;">+72.19%</td>
+<td style="text-align: left;">0/3/0</td>
+<td style="text-align: left;">+0.000106727</td>
+<td style="text-align: left;">+144.40%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/69/historical_common20/historical_protocol/nominal: P1−S1</td>
+<td style="text-align: left;">violation</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.016990911</td>
+<td style="text-align: left;">0.022337112</td>
+<td style="text-align: left;">+0.0053462</td>
+<td style="text-align: left;">+31.47%</td>
+<td style="text-align: left;">0/3/0</td>
+<td style="text-align: left;">+0.00916054</td>
+<td style="text-align: left;">+102.49%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/69/historical_common20/historical_protocol/nominal: P1−S1</td>
+<td style="text-align: left;">cvar</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.028543198</td>
+<td style="text-align: left;">0.03064244</td>
+<td style="text-align: left;">+0.00209924</td>
+<td style="text-align: left;">+7.35%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.0192341</td>
+<td style="text-align: left;">+178.68%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/69/historical_common20/historical_protocol/nominal: P1−S1</td>
+<td style="text-align: left;">loss</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.23458162</td>
+<td style="text-align: left;">0.22439488</td>
+<td style="text-align: left;">-0.0101867</td>
+<td style="text-align: left;">-4.34%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.00598123</td>
+<td style="text-align: left;">+2.65%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/69/historical_common20/historical_protocol/nominal: P1−S1</td>
+<td style="text-align: left;">dq</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">203.45383</td>
+<td style="text-align: left;">207.62707</td>
+<td style="text-align: left;">+4.17324</td>
+<td style="text-align: left;">+2.05%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+26.7305</td>
+<td style="text-align: left;">+16.37%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/69/historical_common20/historical_protocol/nominal: P1−S1</td>
+<td style="text-align: left;">depth</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">6.0612847e-05</td>
+<td style="text-align: left;">7.3563459e-05</td>
+<td style="text-align: left;">+1.29506e-05</td>
+<td style="text-align: left;">+21.37%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+4.65611e-05</td>
+<td style="text-align: left;">+265.13%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/141/historical_common20/historical_protocol/nominal: P0−S0</td>
+<td style="text-align: left;">violation</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.0092919147</td>
+<td style="text-align: left;">0.012369792</td>
+<td style="text-align: left;">+0.00307788</td>
+<td style="text-align: left;">+33.12%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.0114249</td>
+<td style="text-align: left;">+370.45%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/141/historical_common20/historical_protocol/nominal: P0−S0</td>
+<td style="text-align: left;">cvar</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.025468202</td>
+<td style="text-align: left;">0.047808147</td>
+<td style="text-align: left;">+0.0223399</td>
+<td style="text-align: left;">+87.72%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.0431983</td>
+<td style="text-align: left;">+1127.50%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/141/historical_common20/historical_protocol/nominal: P0−S0</td>
+<td style="text-align: left;">loss</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.34694434</td>
+<td style="text-align: left;">0.34346654</td>
+<td style="text-align: left;">-0.0034778</td>
+<td style="text-align: left;">-1.00%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.00754654</td>
+<td style="text-align: left;">+2.21%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/141/historical_common20/historical_protocol/nominal: P0−S0</td>
+<td style="text-align: left;">dq</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">392.59767</td>
+<td style="text-align: left;">320.82332</td>
+<td style="text-align: left;">-71.7743</td>
+<td style="text-align: left;">-18.28%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+103.906</td>
+<td style="text-align: left;">+40.97%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/141/historical_common20/historical_protocol/nominal: P0−S0</td>
+<td style="text-align: left;">depth</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">1.8374585e-05</td>
+<td style="text-align: left;">3.416319e-05</td>
+<td style="text-align: left;">+1.57886e-05</td>
+<td style="text-align: left;">+85.93%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+3.10342e-05</td>
+<td style="text-align: left;">+1104.61%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/141/historical_common20/historical_protocol/nominal: P1−S1</td>
+<td style="text-align: left;">violation</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.00546875</td>
+<td style="text-align: left;">0.0054315476</td>
+<td style="text-align: left;">-3.72024e-05</td>
+<td style="text-align: left;">-0.68%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.00307292</td>
+<td style="text-align: left;">+15.30%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/141/historical_common20/historical_protocol/nominal: P1−S1</td>
+<td style="text-align: left;">cvar</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.011184241</td>
+<td style="text-align: left;">0.010954121</td>
+<td style="text-align: left;">-0.000230121</td>
+<td style="text-align: left;">-2.06%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.00444076</td>
+<td style="text-align: left;">+14.49%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/141/historical_common20/historical_protocol/nominal: P1−S1</td>
+<td style="text-align: left;">loss</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.35411868</td>
+<td style="text-align: left;">0.35185999</td>
+<td style="text-align: left;">-0.00225869</td>
+<td style="text-align: left;">-0.64%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.0144516</td>
+<td style="text-align: left;">+4.18%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/141/historical_common20/historical_protocol/nominal: P1−S1</td>
+<td style="text-align: left;">dq</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">428.85862</td>
+<td style="text-align: left;">371.89972</td>
+<td style="text-align: left;">-56.9589</td>
+<td style="text-align: left;">-13.28%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+3.30406</td>
+<td style="text-align: left;">+1.08%</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAC_RF_36/141/historical_common20/historical_protocol/nominal: P1−S1</td>
+<td style="text-align: left;">depth</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">8.1282402e-06</td>
+<td style="text-align: left;">7.9589427e-06</td>
+<td style="text-align: left;">-1.69297e-07</td>
+<td style="text-align: left;">-2.08%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+3.24999e-06</td>
+<td style="text-align: left;">+14.52%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R2_confirmation/69/development/deterministic/nominal: C1B1_A005_G0F0S0_COST1−C0B0_A005_G0F0S0_COST0</td>
+<td style="text-align: left;">violation</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.0078839869</td>
+<td style="text-align: left;">0.0064031863</td>
+<td style="text-align: left;">-0.0014808</td>
+<td style="text-align: left;">-18.78%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.00088848</td>
+<td style="text-align: left;">+18.47%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R2_confirmation/69/development/deterministic/nominal: C1B1_A005_G0F0S0_COST1−C0B0_A005_G0F0S0_COST0</td>
+<td style="text-align: left;">cvar</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.010276632</td>
+<td style="text-align: left;">0.0089731835</td>
+<td style="text-align: left;">-0.00130345</td>
+<td style="text-align: left;">-12.68%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.00522764</td>
+<td style="text-align: left;">+89.98%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R2_confirmation/69/development/deterministic/nominal: C1B1_A005_G0F0S0_COST1−C0B0_A005_G0F0S0_COST0</td>
+<td style="text-align: left;">loss</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.17738509</td>
+<td style="text-align: left;">0.17872558</td>
+<td style="text-align: left;">+0.00134049</td>
+<td style="text-align: left;">+0.76%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.00456838</td>
+<td style="text-align: left;">+2.59%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R2_confirmation/69/development/deterministic/nominal: C1B1_A005_G0F0S0_COST1−C0B0_A005_G0F0S0_COST0</td>
+<td style="text-align: left;">dq</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">52.899267</td>
+<td style="text-align: left;">55.410171</td>
+<td style="text-align: left;">+2.5109</td>
+<td style="text-align: left;">+4.75%</td>
+<td style="text-align: left;">0/3/0</td>
+<td style="text-align: left;">+6.81897</td>
+<td style="text-align: left;">+12.10%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R2_confirmation/69/development/deterministic/nominal: C1B1_A005_G1F1S1_COST1−C1B1_A005_G0F0S0_COST1</td>
+<td style="text-align: left;">violation</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.0064031863</td>
+<td style="text-align: left;">0.0076695261</td>
+<td style="text-align: left;">+0.00126634</td>
+<td style="text-align: left;">+19.78%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.00202206</td>
+<td style="text-align: left;">+33.87%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R2_confirmation/69/development/deterministic/nominal: C1B1_A005_G1F1S1_COST1−C1B1_A005_G0F0S0_COST1</td>
+<td style="text-align: left;">cvar</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.0089731835</td>
+<td style="text-align: left;">0.008376901</td>
+<td style="text-align: left;">-0.000596283</td>
+<td style="text-align: left;">-6.65%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.00180366</td>
+<td style="text-align: left;">+25.55%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R2_confirmation/69/development/deterministic/nominal: C1B1_A005_G1F1S1_COST1−C1B1_A005_G0F0S0_COST1</td>
+<td style="text-align: left;">loss</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.17872558</td>
+<td style="text-align: left;">0.17748743</td>
+<td style="text-align: left;">-0.00123815</td>
+<td style="text-align: left;">-0.69%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.00131907</td>
+<td style="text-align: left;">+0.75%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R2_confirmation/69/development/deterministic/nominal: C1B1_A005_G1F1S1_COST1−C1B1_A005_G0F0S0_COST1</td>
+<td style="text-align: left;">dq</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">55.410171</td>
+<td style="text-align: left;">49.302279</td>
+<td style="text-align: left;">-6.10789</td>
+<td style="text-align: left;">-11.02%</td>
+<td style="text-align: left;">3/0/0</td>
+<td style="text-align: left;">-2.07763</td>
+<td style="text-align: left;">-4.08%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/nominal: S_independent−ANCHOR000</td>
+<td style="text-align: left;">violation</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.0057598039</td>
+<td style="text-align: left;">0.0048713235</td>
+<td style="text-align: left;">-0.00088848</td>
+<td style="text-align: left;">-15.43%</td>
+<td style="text-align: left;">3/0/0</td>
+<td style="text-align: left;">-9.19118e-05</td>
+<td style="text-align: left;">-1.56%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/nominal: S_independent−ANCHOR000</td>
+<td style="text-align: left;">cvar</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.0057578348</td>
+<td style="text-align: left;">0.004896586</td>
+<td style="text-align: left;">-0.000861249</td>
+<td style="text-align: left;">-14.96%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.000101171</td>
+<td style="text-align: left;">+1.81%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/nominal: S_independent−ANCHOR000</td>
+<td style="text-align: left;">loss</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.17594754</td>
+<td style="text-align: left;">0.17576592</td>
+<td style="text-align: left;">-0.000181613</td>
+<td style="text-align: left;">-0.10%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.00222151</td>
+<td style="text-align: left;">+1.28%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/nominal: S_independent−ANCHOR000</td>
+<td style="text-align: left;">dq</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">52.793094</td>
+<td style="text-align: left;">53.623841</td>
+<td style="text-align: left;">+0.830747</td>
+<td style="text-align: left;">+1.57%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+3.62887</td>
+<td style="text-align: left;">+7.14%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/nominal: GS_fixed_independent−ANCHOR000</td>
+<td style="text-align: left;">violation</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.0057598039</td>
+<td style="text-align: left;">0.0050449346</td>
+<td style="text-align: left;">-0.000714869</td>
+<td style="text-align: left;">-12.41%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.0018076</td>
+<td style="text-align: left;">+37.58%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/nominal: GS_fixed_independent−ANCHOR000</td>
+<td style="text-align: left;">cvar</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.0057578348</td>
+<td style="text-align: left;">0.0049945962</td>
+<td style="text-align: left;">-0.000763239</td>
+<td style="text-align: left;">-13.26%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.0033527</td>
+<td style="text-align: left;">+63.00%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/nominal: GS_fixed_independent−ANCHOR000</td>
+<td style="text-align: left;">loss</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.17594754</td>
+<td style="text-align: left;">0.17755254</td>
+<td style="text-align: left;">+0.001605</td>
+<td style="text-align: left;">+0.91%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.00402535</td>
+<td style="text-align: left;">+2.31%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/nominal: GS_fixed_independent−ANCHOR000</td>
+<td style="text-align: left;">dq</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">52.793094</td>
+<td style="text-align: left;">53.407879</td>
+<td style="text-align: left;">+0.614785</td>
+<td style="text-align: left;">+1.16%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+3.20342</td>
+<td style="text-align: left;">+6.31%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/nominal: FS_proximal_independent−ANCHOR000</td>
+<td style="text-align: left;">violation</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.0057598039</td>
+<td style="text-align: left;">0.0060457516</td>
+<td style="text-align: left;">+0.000285948</td>
+<td style="text-align: left;">+4.96%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.00165441</td>
+<td style="text-align: left;">+28.12%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/nominal: FS_proximal_independent−ANCHOR000</td>
+<td style="text-align: left;">cvar</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.0057578348</td>
+<td style="text-align: left;">0.0067878341</td>
+<td style="text-align: left;">+0.00103</td>
+<td style="text-align: left;">+17.89%</td>
+<td style="text-align: left;">0/3/0</td>
+<td style="text-align: left;">+0.00189332</td>
+<td style="text-align: left;">+35.58%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/nominal: FS_proximal_independent−ANCHOR000</td>
+<td style="text-align: left;">loss</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.17594754</td>
+<td style="text-align: left;">0.17507704</td>
+<td style="text-align: left;">-0.000870494</td>
+<td style="text-align: left;">-0.49%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.00153536</td>
+<td style="text-align: left;">+0.88%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/nominal: FS_proximal_independent−ANCHOR000</td>
+<td style="text-align: left;">dq</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">52.793094</td>
+<td style="text-align: left;">48.600144</td>
+<td style="text-align: left;">-4.19295</td>
+<td style="text-align: left;">-7.94%</td>
+<td style="text-align: left;">3/0/0</td>
+<td style="text-align: left;">-1.33079</td>
+<td style="text-align: left;">-2.62%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/deterministic/nominal: SINGLE_S_INDEPENDENT−SINGLE_ANCHOR</td>
+<td style="text-align: left;">violation</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.0055249183</td>
+<td style="text-align: left;">0.0057904412</td>
+<td style="text-align: left;">+0.000265523</td>
+<td style="text-align: left;">+4.81%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.000765931</td>
+<td style="text-align: left;">+15.72%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/deterministic/nominal: SINGLE_S_INDEPENDENT−SINGLE_ANCHOR</td>
+<td style="text-align: left;">cvar</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.0072942485</td>
+<td style="text-align: left;">0.0075004677</td>
+<td style="text-align: left;">+0.000206219</td>
+<td style="text-align: left;">+2.83%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.00139454</td>
+<td style="text-align: left;">+25.39%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/deterministic/nominal: SINGLE_S_INDEPENDENT−SINGLE_ANCHOR</td>
+<td style="text-align: left;">loss</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.18197997</td>
+<td style="text-align: left;">0.17992192</td>
+<td style="text-align: left;">-0.00205806</td>
+<td style="text-align: left;">-1.13%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+4.71094e-05</td>
+<td style="text-align: left;">+0.03%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/deterministic/nominal: SINGLE_S_INDEPENDENT−SINGLE_ANCHOR</td>
+<td style="text-align: left;">dq</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">54.938809</td>
+<td style="text-align: left;">54.808101</td>
+<td style="text-align: left;">-0.130707</td>
+<td style="text-align: left;">-0.24%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.775393</td>
+<td style="text-align: left;">+1.44%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/deterministic/nominal: SINGLE_S_INDEPENDENT−SINGLE_ANCHOR</td>
+<td style="text-align: left;">depth</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">1.1084233e-05</td>
+<td style="text-align: left;">1.1528902e-05</td>
+<td style="text-align: left;">+4.44669e-07</td>
+<td style="text-align: left;">+4.01%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+2.25205e-06</td>
+<td style="text-align: left;">+26.84%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/deterministic/nominal: TWIN_ANCHOR−SINGLE_ANCHOR</td>
+<td style="text-align: left;">violation</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.0055249183</td>
+<td style="text-align: left;">0.0063419118</td>
+<td style="text-align: left;">+0.000816993</td>
+<td style="text-align: left;">+14.79%</td>
+<td style="text-align: left;">0/3/0</td>
+<td style="text-align: left;">+0.00159314</td>
+<td style="text-align: left;">+29.71%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/deterministic/nominal: TWIN_ANCHOR−SINGLE_ANCHOR</td>
+<td style="text-align: left;">cvar</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.0072942485</td>
+<td style="text-align: left;">0.0077466113</td>
+<td style="text-align: left;">+0.000452363</td>
+<td style="text-align: left;">+6.20%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.0010355</td>
+<td style="text-align: left;">+13.83%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/deterministic/nominal: TWIN_ANCHOR−SINGLE_ANCHOR</td>
+<td style="text-align: left;">loss</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.18197997</td>
+<td style="text-align: left;">0.17725617</td>
+<td style="text-align: left;">-0.0047238</td>
+<td style="text-align: left;">-2.60%</td>
+<td style="text-align: left;">3/0/0</td>
+<td style="text-align: left;">-0.00303961</td>
+<td style="text-align: left;">-1.68%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/deterministic/nominal: TWIN_ANCHOR−SINGLE_ANCHOR</td>
+<td style="text-align: left;">dq</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">54.938809</td>
+<td style="text-align: left;">50.047383</td>
+<td style="text-align: left;">-4.89143</td>
+<td style="text-align: left;">-8.90%</td>
+<td style="text-align: left;">3/0/0</td>
+<td style="text-align: left;">-4.07132</td>
+<td style="text-align: left;">-7.23%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/deterministic/nominal: TWIN_ANCHOR−SINGLE_ANCHOR</td>
+<td style="text-align: left;">depth</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">1.1084233e-05</td>
+<td style="text-align: left;">1.2072464e-05</td>
+<td style="text-align: left;">+9.88231e-07</td>
+<td style="text-align: left;">+8.92%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+2.21861e-06</td>
+<td style="text-align: left;">+19.66%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/deterministic/nominal: TWIN_S_INDEPENDENT−SINGLE_ANCHOR</td>
+<td style="text-align: left;">violation</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.0055249183</td>
+<td style="text-align: left;">0.0058721405</td>
+<td style="text-align: left;">+0.000347222</td>
+<td style="text-align: left;">+6.28%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.00196078</td>
+<td style="text-align: left;">+36.57%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/deterministic/nominal: TWIN_S_INDEPENDENT−SINGLE_ANCHOR</td>
+<td style="text-align: left;">cvar</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.0072942485</td>
+<td style="text-align: left;">0.0078783225</td>
+<td style="text-align: left;">+0.000584074</td>
+<td style="text-align: left;">+8.01%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.00242949</td>
+<td style="text-align: left;">+32.45%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/deterministic/nominal: TWIN_S_INDEPENDENT−SINGLE_ANCHOR</td>
+<td style="text-align: left;">loss</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.18197997</td>
+<td style="text-align: left;">0.17889828</td>
+<td style="text-align: left;">-0.00308169</td>
+<td style="text-align: left;">-1.69%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.00165125</td>
+<td style="text-align: left;">+0.90%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/deterministic/nominal: TWIN_S_INDEPENDENT−SINGLE_ANCHOR</td>
+<td style="text-align: left;">dq</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">54.938809</td>
+<td style="text-align: left;">49.603128</td>
+<td style="text-align: left;">-5.33568</td>
+<td style="text-align: left;">-9.71%</td>
+<td style="text-align: left;">3/0/0</td>
+<td style="text-align: left;">-1.11968</td>
+<td style="text-align: left;">-2.05%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/deterministic/nominal: TWIN_S_INDEPENDENT−SINGLE_ANCHOR</td>
+<td style="text-align: left;">depth</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">1.1084233e-05</td>
+<td style="text-align: left;">1.2126886e-05</td>
+<td style="text-align: left;">+1.04265e-06</td>
+<td style="text-align: left;">+9.41%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+4.48905e-06</td>
+<td style="text-align: left;">+39.77%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/deterministic/nominal: TWIN_S_INDEPENDENT−TWIN_ANCHOR</td>
+<td style="text-align: left;">violation</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.0063419118</td>
+<td style="text-align: left;">0.0058721405</td>
+<td style="text-align: left;">-0.000469771</td>
+<td style="text-align: left;">-7.41%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.000367647</td>
+<td style="text-align: left;">+5.29%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/deterministic/nominal: TWIN_S_INDEPENDENT−TWIN_ANCHOR</td>
+<td style="text-align: left;">cvar</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.0077466113</td>
+<td style="text-align: left;">0.0078783225</td>
+<td style="text-align: left;">+0.000131711</td>
+<td style="text-align: left;">+1.70%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.00139399</td>
+<td style="text-align: left;">+16.36%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/deterministic/nominal: TWIN_S_INDEPENDENT−TWIN_ANCHOR</td>
+<td style="text-align: left;">loss</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.17725617</td>
+<td style="text-align: left;">0.17889828</td>
+<td style="text-align: left;">+0.00164211</td>
+<td style="text-align: left;">+0.93%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.00687881</td>
+<td style="text-align: left;">+3.86%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/deterministic/nominal: TWIN_S_INDEPENDENT−TWIN_ANCHOR</td>
+<td style="text-align: left;">dq</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">50.047383</td>
+<td style="text-align: left;">49.603128</td>
+<td style="text-align: left;">-0.444256</td>
+<td style="text-align: left;">-0.89%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+4.53388</td>
+<td style="text-align: left;">+9.27%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/deterministic/nominal: TWIN_S_INDEPENDENT−TWIN_ANCHOR</td>
+<td style="text-align: left;">depth</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">1.2072464e-05</td>
+<td style="text-align: left;">1.2126886e-05</td>
+<td style="text-align: left;">+5.44222e-08</td>
+<td style="text-align: left;">+0.45%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+2.27044e-06</td>
+<td style="text-align: left;">+16.81%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/stochastic/nominal: GS_fixed_independent−ANCHOR000</td>
+<td style="text-align: left;">violation</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.012949346</td>
+<td style="text-align: left;">0.010940904</td>
+<td style="text-align: left;">-0.00200844</td>
+<td style="text-align: left;">-15.51%</td>
+<td style="text-align: left;">3/0/0</td>
+<td style="text-align: left;">-0.000837418</td>
+<td style="text-align: left;">-6.70%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/stochastic/nominal: GS_fixed_independent−ANCHOR000</td>
+<td style="text-align: left;">cvar</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.01510635</td>
+<td style="text-align: left;">0.012986017</td>
+<td style="text-align: left;">-0.00212033</td>
+<td style="text-align: left;">-14.04%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+8.92821e-05</td>
+<td style="text-align: left;">+0.61%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/stochastic/nominal: GS_fixed_independent−ANCHOR000</td>
+<td style="text-align: left;">loss</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.18473077</td>
+<td style="text-align: left;">0.18679009</td>
+<td style="text-align: left;">+0.00205932</td>
+<td style="text-align: left;">+1.11%</td>
+<td style="text-align: left;">0/3/0</td>
+<td style="text-align: left;">+0.00367435</td>
+<td style="text-align: left;">+1.97%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/stochastic/nominal: GS_fixed_independent−ANCHOR000</td>
+<td style="text-align: left;">dq</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">216.58433</td>
+<td style="text-align: left;">216.54713</td>
+<td style="text-align: left;">-0.0372032</td>
+<td style="text-align: left;">-0.02%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.833759</td>
+<td style="text-align: left;">+0.39%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/noise_diagnostic/nominal: GS_fixed_independent−ANCHOR000</td>
+<td style="text-align: left;">violation</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.0082414216</td>
+<td style="text-align: left;">0.006372549</td>
+<td style="text-align: left;">-0.00186887</td>
+<td style="text-align: left;">-22.68%</td>
+<td style="text-align: left;">3/0/0</td>
+<td style="text-align: left;">-0.000214461</td>
+<td style="text-align: left;">-2.86%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/noise_diagnostic/nominal: GS_fixed_independent−ANCHOR000</td>
+<td style="text-align: left;">cvar</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.008314002</td>
+<td style="text-align: left;">0.0063858724</td>
+<td style="text-align: left;">-0.00192813</td>
+<td style="text-align: left;">-23.19%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.000380814</td>
+<td style="text-align: left;">+4.65%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/noise_diagnostic/nominal: GS_fixed_independent−ANCHOR000</td>
+<td style="text-align: left;">loss</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.1792002</td>
+<td style="text-align: left;">0.18189906</td>
+<td style="text-align: left;">+0.00269886</td>
+<td style="text-align: left;">+1.51%</td>
+<td style="text-align: left;">0/3/0</td>
+<td style="text-align: left;">+0.00448536</td>
+<td style="text-align: left;">+2.48%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/noise_diagnostic/nominal: GS_fixed_independent−ANCHOR000</td>
+<td style="text-align: left;">dq</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">141.08294</td>
+<td style="text-align: left;">141.3214</td>
+<td style="text-align: left;">+0.238453</td>
+<td style="text-align: left;">+0.17%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+1.82337</td>
+<td style="text-align: left;">+1.31%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/stochastic/nominal: S_independent−ANCHOR000</td>
+<td style="text-align: left;">violation</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.012949346</td>
+<td style="text-align: left;">0.011345997</td>
+<td style="text-align: left;">-0.00160335</td>
+<td style="text-align: left;">-12.38%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.000377859</td>
+<td style="text-align: left;">+2.90%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/stochastic/nominal: S_independent−ANCHOR000</td>
+<td style="text-align: left;">cvar</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.01510635</td>
+<td style="text-align: left;">0.014260756</td>
+<td style="text-align: left;">-0.000845594</td>
+<td style="text-align: left;">-5.60%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.00275354</td>
+<td style="text-align: left;">+17.98%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/stochastic/nominal: S_independent−ANCHOR000</td>
+<td style="text-align: left;">loss</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.18473077</td>
+<td style="text-align: left;">0.18600243</td>
+<td style="text-align: left;">+0.00127166</td>
+<td style="text-align: left;">+0.69%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.00266264</td>
+<td style="text-align: left;">+1.46%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/stochastic/nominal: S_independent−ANCHOR000</td>
+<td style="text-align: left;">dq</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">216.58433</td>
+<td style="text-align: left;">216.30118</td>
+<td style="text-align: left;">-0.283153</td>
+<td style="text-align: left;">-0.13%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.0729261</td>
+<td style="text-align: left;">+0.03%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/load_high: FS_proximal_independent−ANCHOR000</td>
+<td style="text-align: left;">violation</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.022671569</td>
+<td style="text-align: left;">0.021119281</td>
+<td style="text-align: left;">-0.00155229</td>
+<td style="text-align: left;">-6.85%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.00101103</td>
+<td style="text-align: left;">+4.48%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/load_high: FS_proximal_independent−ANCHOR000</td>
+<td style="text-align: left;">cvar</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.029371379</td>
+<td style="text-align: left;">0.028462233</td>
+<td style="text-align: left;">-0.000909145</td>
+<td style="text-align: left;">-3.10%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.0049673</td>
+<td style="text-align: left;">+16.88%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/load_high: FS_proximal_independent−ANCHOR000</td>
+<td style="text-align: left;">loss</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.18677667</td>
+<td style="text-align: left;">0.18632284</td>
+<td style="text-align: left;">-0.000453826</td>
+<td style="text-align: left;">-0.24%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.00203991</td>
+<td style="text-align: left;">+1.10%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/load_high: FS_proximal_independent−ANCHOR000</td>
+<td style="text-align: left;">dq</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">52.60784</td>
+<td style="text-align: left;">48.597335</td>
+<td style="text-align: left;">-4.0105</td>
+<td style="text-align: left;">-7.62%</td>
+<td style="text-align: left;">3/0/0</td>
+<td style="text-align: left;">-0.0552768</td>
+<td style="text-align: left;">-0.11%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/pv_high: FS_proximal_independent−ANCHOR000</td>
+<td style="text-align: left;">violation</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.011111111</td>
+<td style="text-align: left;">0.010825163</td>
+<td style="text-align: left;">-0.000285948</td>
+<td style="text-align: left;">-2.57%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.000459559</td>
+<td style="text-align: left;">+4.56%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/pv_high: FS_proximal_independent−ANCHOR000</td>
+<td style="text-align: left;">cvar</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.014509276</td>
+<td style="text-align: left;">0.015179378</td>
+<td style="text-align: left;">+0.000670101</td>
+<td style="text-align: left;">+4.62%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.00343361</td>
+<td style="text-align: left;">+24.50%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/pv_high: FS_proximal_independent−ANCHOR000</td>
+<td style="text-align: left;">loss</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.1950388</td>
+<td style="text-align: left;">0.19479275</td>
+<td style="text-align: left;">-0.000246046</td>
+<td style="text-align: left;">-0.13%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.00297802</td>
+<td style="text-align: left;">+1.55%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/pv_high: FS_proximal_independent−ANCHOR000</td>
+<td style="text-align: left;">dq</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">53.141037</td>
+<td style="text-align: left;">49.040314</td>
+<td style="text-align: left;">-4.10072</td>
+<td style="text-align: left;">-7.72%</td>
+<td style="text-align: left;">3/0/0</td>
+<td style="text-align: left;">-1.78279</td>
+<td style="text-align: left;">-3.51%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/load_high_pv_low: FS_proximal_independent−ANCHOR000</td>
+<td style="text-align: left;">violation</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.020046977</td>
+<td style="text-align: left;">0.018954248</td>
+<td style="text-align: left;">-0.00109273</td>
+<td style="text-align: left;">-5.45%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.00232843</td>
+<td style="text-align: left;">+11.36%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/load_high_pv_low: FS_proximal_independent−ANCHOR000</td>
+<td style="text-align: left;">cvar</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.029199247</td>
+<td style="text-align: left;">0.028375391</td>
+<td style="text-align: left;">-0.000823856</td>
+<td style="text-align: left;">-2.82%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.00515861</td>
+<td style="text-align: left;">+17.71%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/load_high_pv_low: FS_proximal_independent−ANCHOR000</td>
+<td style="text-align: left;">loss</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.16379881</td>
+<td style="text-align: left;">0.16265396</td>
+<td style="text-align: left;">-0.00114485</td>
+<td style="text-align: left;">-0.70%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.00274727</td>
+<td style="text-align: left;">+1.70%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/load_high_pv_low: FS_proximal_independent−ANCHOR000</td>
+<td style="text-align: left;">dq</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">50.793575</td>
+<td style="text-align: left;">45.810445</td>
+<td style="text-align: left;">-4.98313</td>
+<td style="text-align: left;">-9.81%</td>
+<td style="text-align: left;">3/0/0</td>
+<td style="text-align: left;">-0.482807</td>
+<td style="text-align: left;">-1.00%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/load_low_pv_high: FS_proximal_independent−ANCHOR000</td>
+<td style="text-align: left;">violation</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.009936683</td>
+<td style="text-align: left;">0.009252451</td>
+<td style="text-align: left;">-0.000684232</td>
+<td style="text-align: left;">-6.89%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.0013174</td>
+<td style="text-align: left;">+16.48%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/load_low_pv_high: FS_proximal_independent−ANCHOR000</td>
+<td style="text-align: left;">cvar</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.018042755</td>
+<td style="text-align: left;">0.015959667</td>
+<td style="text-align: left;">-0.00208309</td>
+<td style="text-align: left;">-11.55%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.00378689</td>
+<td style="text-align: left;">+28.88%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/load_low_pv_high: FS_proximal_independent−ANCHOR000</td>
+<td style="text-align: left;">loss</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.18918063</td>
+<td style="text-align: left;">0.18940412</td>
+<td style="text-align: left;">+0.000223489</td>
+<td style="text-align: left;">+0.12%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.0071441</td>
+<td style="text-align: left;">+3.88%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3/69/holdout/deterministic/load_low_pv_high: FS_proximal_independent−ANCHOR000</td>
+<td style="text-align: left;">dq</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">53.202014</td>
+<td style="text-align: left;">48.977211</td>
+<td style="text-align: left;">-4.2248</td>
+<td style="text-align: left;">-7.94%</td>
+<td style="text-align: left;">3/0/0</td>
+<td style="text-align: left;">-1.91266</td>
+<td style="text-align: left;">-3.71%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/stochastic/nominal: SINGLE_S_INDEPENDENT−SINGLE_ANCHOR</td>
+<td style="text-align: left;">violation</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.011832789</td>
+<td style="text-align: left;">0.011165577</td>
+<td style="text-align: left;">-0.000667211</td>
+<td style="text-align: left;">-5.64%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.00129698</td>
+<td style="text-align: left;">+11.99%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/stochastic/nominal: SINGLE_S_INDEPENDENT−SINGLE_ANCHOR</td>
+<td style="text-align: left;">cvar</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.017037069</td>
+<td style="text-align: left;">0.014998864</td>
+<td style="text-align: left;">-0.00203821</td>
+<td style="text-align: left;">-11.96%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.00223356</td>
+<td style="text-align: left;">+16.55%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/stochastic/nominal: SINGLE_S_INDEPENDENT−SINGLE_ANCHOR</td>
+<td style="text-align: left;">loss</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.18747895</td>
+<td style="text-align: left;">0.18765957</td>
+<td style="text-align: left;">+0.000180621</td>
+<td style="text-align: left;">+0.10%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.00219121</td>
+<td style="text-align: left;">+1.17%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/stochastic/nominal: SINGLE_S_INDEPENDENT−SINGLE_ANCHOR</td>
+<td style="text-align: left;">dq</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">216.74805</td>
+<td style="text-align: left;">217.32253</td>
+<td style="text-align: left;">+0.574472</td>
+<td style="text-align: left;">+0.27%</td>
+<td style="text-align: left;">0/3/0</td>
+<td style="text-align: left;">+0.847359</td>
+<td style="text-align: left;">+0.39%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/stochastic/nominal: SINGLE_S_INDEPENDENT−SINGLE_ANCHOR</td>
+<td style="text-align: left;">depth</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">2.9110651e-05</td>
+<td style="text-align: left;">2.5730302e-05</td>
+<td style="text-align: left;">-3.38035e-06</td>
+<td style="text-align: left;">-11.61%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+4.42937e-06</td>
+<td style="text-align: left;">+18.75%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/stochastic/nominal: TWIN_S_INDEPENDENT−SINGLE_ANCHOR</td>
+<td style="text-align: left;">violation</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.011832789</td>
+<td style="text-align: left;">0.01087963</td>
+<td style="text-align: left;">-0.000953159</td>
+<td style="text-align: left;">-8.06%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.00158292</td>
+<td style="text-align: left;">+14.04%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/stochastic/nominal: TWIN_S_INDEPENDENT−SINGLE_ANCHOR</td>
+<td style="text-align: left;">cvar</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.017037069</td>
+<td style="text-align: left;">0.015271542</td>
+<td style="text-align: left;">-0.00176553</td>
+<td style="text-align: left;">-10.36%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+0.00269681</td>
+<td style="text-align: left;">+16.95%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/stochastic/nominal: TWIN_S_INDEPENDENT−SINGLE_ANCHOR</td>
+<td style="text-align: left;">loss</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0.18747895</td>
+<td style="text-align: left;">0.1872923</td>
+<td style="text-align: left;">-0.000186649</td>
+<td style="text-align: left;">-0.10%</td>
+<td style="text-align: left;">1/2/0</td>
+<td style="text-align: left;">+0.00214045</td>
+<td style="text-align: left;">+1.13%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/stochastic/nominal: TWIN_S_INDEPENDENT−SINGLE_ANCHOR</td>
+<td style="text-align: left;">dq</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">216.74805</td>
+<td style="text-align: left;">215.43531</td>
+<td style="text-align: left;">-1.31275</td>
+<td style="text-align: left;">-0.61%</td>
+<td style="text-align: left;">3/0/0</td>
+<td style="text-align: left;">-0.0955738</td>
+<td style="text-align: left;">-0.04%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R4/69/holdout/stochastic/nominal: TWIN_S_INDEPENDENT−SINGLE_ANCHOR</td>
+<td style="text-align: left;">depth</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">2.9110651e-05</td>
+<td style="text-align: left;">2.606602e-05</td>
+<td style="text-align: left;">-3.04463e-06</td>
+<td style="text-align: left;">-10.46%</td>
+<td style="text-align: left;">2/1/0</td>
+<td style="text-align: left;">+5.75868e-06</td>
+<td style="text-align: left;">+21.40%</td>
+</tr>
+</tbody>
+</table>
+<h2>文件索引</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">文件</th>
+<th style="text-align: left;">用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="tables/experiment_evidence_index.csv">experiment_evidence_index.csv</a></td>
+<td style="text-align: left;">811行实验身份：源码/模型/配方/种子/后端/场景/原始行/GitHub路径；缺值不推断</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="tables/source_manifest.csv">source_manifest.csv</a></td>
+<td style="text-align: left;">结果来源E编号、字节数、SHA256与Git blob</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="tables/mechanism_source_manifest.csv">mechanism_source_manifest.csv</a></td>
+<td style="text-align: left;">机制/历史原文来源M编号</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="tables/github_source_matches.csv">github_source_matches.csv</a></td>
+<td style="text-align: left;">本地文本对固定GitHub提交的匹配；未定位不等于未归档</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="tables/github_evidence_locations.csv">github_evidence_locations.csv</a></td>
+<td style="text-align: left;">云端分支中的证据路径和大小，仅元数据</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="tables/version_lineage_updated.csv">version_lineage_updated.csv</a></td>
+<td style="text-align: left;">早期至Round4谱系与完成状态</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="tables/analysis_coverage.csv">analysis_coverage.csv</a></td>
+<td style="text-align: left;">不同研究/阶段/场景的端点及模型角色数</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="tables/seed_endpoints_normalized.csv">seed_endpoints_normalized.csv</a></td>
+<td style="text-align: left;">同口径整理，未填补缺失物理指标</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="tables/paired_seed_differences.csv">paired_seed_differences.csv</a></td>
+<td style="text-align: left;">3729行种子—指标配对差</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="tables/paired_summary.csv">paired_summary.csv</a></td>
+<td style="text-align: left;">1188行对照—指标汇总及最差值</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="tables/tolerance_sensitivity_1_2_5.csv">tolerance_sensitivity_1_2_5.csv</a></td>
+<td style="text-align: left;">网损/ΔQ上限的描述性敏感性；不是统计等效</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="tables/federation_same_event_pairs.csv">federation_same_event_pairs.csv</a></td>
+<td style="text-align: left;">同事件聚合前后差</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="tables/historical_federation_exact_test.csv">historical_federation_exact_test.csv</a></td>
+<td style="text-align: left;">旧8种子精确符号翻转复核</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="tables/temporal_seed_shares.csv">temporal_seed_shares.csv</a></td>
+<td style="text-align: left;">种子内风险时间份额</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="tables/region_risk_shares.csv">region_risk_shares.csv</a></td>
+<td style="text-align: left;">种子内区域份额及汇总</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="tables/cost_calibration_recomputed.csv">cost_calibration_recomputed.csv</a></td>
+<td style="text-align: left;">γ=.9 MC及成本校准误差</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="tables/october_d6_paired.csv">october_d6_paired.csv</a></td>
+<td style="text-align: left;">十月两新种子D6对D0；不混开发种子</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="tables/code_evidence_lines.csv">code_evidence_lines.csv</a></td>
+<td style="text-align: left;">关键公式、detach、优化器及Twin实现的行定位</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="tables/cause_decision_ledger.csv">cause_decision_ledger.csv</a></td>
+<td style="text-align: left;">因果命题证据分级</td>
+</tr>
+</tbody>
+</table>
+<h2>云端源码与原始来源</h2>
+<p>归档commit是该文本可追溯的固定位置，不自动等同实际训练源码。各行记录的source/config/model hash需联合使用。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">编号</th>
+<th style="text-align: left;">文件</th>
+<th style="text-align: left;">SHA256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="C:/Users/ASUS/Desktop/case69_成果梳理与Reward讨论_20260908/01_数据与实验矩阵/已完成实验_逐种子数据_144行.csv">E001 · 已有原始文件</a></td>
+<td style="text-align: left;">已完成实验_逐种子数据_144行.csv</td>
+<td style="text-align: left;">60a3d788fb9d927f5b7e6f15030312695a08572b42447f76faa4bf4861091755</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/case69_federation_decomposition_p0_runs_r1_20260827/P0_FED_ARM_RESULTS_BY_SEED.csv">E002 · 已有原始文件</a></td>
+<td style="text-align: left;">P0_FED_ARM_RESULTS_BY_SEED.csv</td>
+<td style="text-align: left;">43999698f661a26c66856b2c0e9820a984ab45a0a176af888117e82846efe73c</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/case69_gnn_factorial_p0_runs_r4_20260825/P0_GNN_ARM_RESULTS_BY_SEED.csv">E003 · 已有原始文件</a></td>
+<td style="text-align: left;">P0_GNN_ARM_RESULTS_BY_SEED.csv</td>
+<td style="text-align: left;">c9a994b4fa15c80cb70f8abbb292e2629d73237278e40fa18261b8df68bf65a9</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/case69_multifeeder_g0_g2_confirmation_runs_20260828/MULTI_FEEDER_G0_G2_RESULTS_BY_SEED.csv">E004 · 已有原始文件</a></td>
+<td style="text-align: left;">MULTI_FEEDER_G0_G2_RESULTS_BY_SEED.csv</td>
+<td style="text-align: left;">48da6654f49b190172e35e185637eac15463e8dc65a47e87306576690a4223d6</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/case69_safe_rl_formal_evidence_frozen_20260824/seed_level/FORMAL_SEED_LEVEL_RESULTS.csv">E005 · 已有原始文件</a></td>
+<td style="text-align: left;">FORMAL_SEED_LEVEL_RESULTS.csv</td>
+<td style="text-align: left;">16ba0ec222318a090372ecb615a49affe828b9273498d6116ef07b34479c9ed4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/case69_safe_rl_supplementary_p0_3r1_runs_20260824/raw/ABC_POLICY_METRICS_BY_SEED.csv">E006 · 已有原始文件</a></td>
+<td style="text-align: left;">ABC_POLICY_METRICS_BY_SEED.csv</td>
+<td style="text-align: left;">dd3e7bdb594637e9eee485b0f57136eacde36875f5061f60a20f7e3442eac356</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/1c7b843d14e5f90cd430128773dd6134fd16ea75/batches/2026-11-06-case69-fixed-batch-resume/package/02_final_results/three_cases_results_by_seed.csv">E007 · GitHub</a></td>
+<td style="text-align: left;">three_cases_results_by_seed.csv</td>
+<td style="text-align: left;">a3e07ed7ce544fb3d6cdc48be2a34ea7318447bd5f2524f7d88e4ae2292448f7</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/fc780e7b48ade44db091107a023b7e12586cf99b/september_original_retune/package/13_causal_followup_20261114/evidence/current/analysis/structure/seed_endpoints.csv">E008 · GitHub</a></td>
+<td style="text-align: left;">seed_endpoints.csv</td>
+<td style="text-align: left;">0afefe3bf8a6208b52d18fb98340e14cdfdcd318b06c7512c0cfe01ab27d267f</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/fc780e7b48ade44db091107a023b7e12586cf99b/september_original_retune/package/13_causal_followup_20261114/evidence/current/analysis/gfs/seed_endpoints.csv">E009 · GitHub</a></td>
+<td style="text-align: left;">seed_endpoints.csv</td>
+<td style="text-align: left;">ea6e0524cfcf2d5cc0446f1492f2c11d06d9b4a705ec9a837941725e2f3131a9</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/fc780e7b48ade44db091107a023b7e12586cf99b/september_original_retune/package/13_causal_followup_20261114/evidence/current/analysis/confirmation/confirmation_seed_endpoints.csv">E010 · GitHub</a></td>
+<td style="text-align: left;">confirmation_seed_endpoints.csv</td>
+<td style="text-align: left;">1c8f0cf6b749faf659074dcbf3eb29de8de113e25235f1345092acdc84667dbb</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/fc780e7b48ade44db091107a023b7e12586cf99b/september_original_retune/package/13_causal_followup_20261114/analysis_artifacts/sensitivity/stress_seed_endpoints.csv">E011 · GitHub</a></td>
+<td style="text-align: left;">stress_seed_endpoints.csv</td>
+<td style="text-align: left;">3cf6027bade66301afb17404412c74233776f169ff3d6a9488306acb7f1845b8</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/fc780e7b48ade44db091107a023b7e12586cf99b/september_original_retune/package/13_causal_followup_20261114/analysis_artifacts/sensitivity/noise_seed_endpoints.csv">E012 · GitHub</a></td>
+<td style="text-align: left;">noise_seed_endpoints.csv</td>
+<td style="text-align: left;">7925ec499126d2946fcfd81aed7a70adc2fbd23d1e5f11addbeebc7e14a85994</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/abbc5f5491c9e956854d54cb18ff6924bc98e02f/september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/development_with_combinations/analysis/development/seed_endpoints.csv">E013 · GitHub</a></td>
+<td style="text-align: left;">seed_endpoints.csv</td>
+<td style="text-align: left;">37bf9529756c56ca3b432cd2a2d25282d12d714a5a7b7a0697cd2cc8fe62ae63</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/abbc5f5491c9e956854d54cb18ff6924bc98e02f/september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/final_campaign/analysis/confirmation/seed_endpoints.csv">E014 · GitHub</a></td>
+<td style="text-align: left;">seed_endpoints.csv</td>
+<td style="text-align: left;">52ff6455591548434949753f0dd51d7e78d7c9afe33f13bc3910268cc53600f0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/releases/tag/untagged-8a1bc0a23cb57be256c3">E015 · Release</a></td>
+<td style="text-align: left;">campaign_snapshot_1e88a37d57e2c5b911f3a4b8_after_confirmation_1795769927624243791.tar.gz</td>
+<td style="text-align: left;">1e88a37d57e2c5b911f3a4b89aced9d360219c8731c1c51708a2399c039a17c3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/releases/tag/untagged-8a1bc0a23cb57be256c3">E016 · Release</a></td>
+<td style="text-align: left;">campaign_snapshot_1e88a37d57e2c5b911f3a4b8_after_confirmation_1795769927624243791.tar.gz::analysis/development/seed_endpoints.csv</td>
+<td style="text-align: left;">f048a2ea31885d23ebe78b24bec4f4c7c1470c543d866ba3d51e2f2f3e229b76</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/releases/tag/untagged-8a1bc0a23cb57be256c3">E017 · Release</a></td>
+<td style="text-align: left;">campaign_snapshot_1e88a37d57e2c5b911f3a4b8_after_confirmation_1795769927624243791.tar.gz::analysis/confirmation/seed_endpoints.csv</td>
+<td style="text-align: left;">26a533e7c9cec3e1e5e4c8d23b3d442b8f9a01c80eaa7447034722df5256cff7</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/releases/tag/untagged-8a1bc0a23cb57be256c3">E018 · Release</a></td>
+<td style="text-align: left;">campaign_snapshot_1e88a37d57e2c5b911f3a4b8_after_confirmation_1795769927624243791.tar.gz::plan_lock.json</td>
+<td style="text-align: left;">829ce2ecf0933a8550a6f6df7331cf6cd63aa6d8b84a27f4c7c048a20ff17092</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/fc780e7b48ade44db091107a023b7e12586cf99b/september_original_retune/package/13_causal_followup_20261114/analysis_artifacts/federation/plot_data.csv">E019 · GitHub</a></td>
+<td style="text-align: left;">plot_data.csv</td>
+<td style="text-align: left;">f485a8d308c9954f2a25e1877c03d5167f386f0ca064e1af6cfc62171a45a90d</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/abbc5f5491c9e956854d54cb18ff6924bc98e02f/september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/final_campaign/analysis/confirmation/paired_seed_summary.csv">E020 · GitHub</a></td>
+<td style="text-align: left;">paired_seed_summary.csv</td>
+<td style="text-align: left;">41fc09422bbadd144eb98504f3ba062928a29291181a2f2e8a9582b150500ec9</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/projects/case69-round4-kaggle-20261126/resume-20261127/final/paired_seed_summary.csv">E021 · 已有原始文件</a></td>
+<td style="text-align: left;">paired_seed_summary.csv</td>
+<td style="text-align: left;">f6c840d41c63a6c70f27c272f2a7a7e48ac0127127693ce088e652d6b3e9016a</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/projects/safe-graph-fed-research-retrospective-20261015/csv/版本谱系.csv">E022 · 已有原始文件</a></td>
+<td style="text-align: left;">版本谱系.csv</td>
+<td style="text-align: left;">d55c53226bb54f56cd26ee70c1c8fa61fae69877c7a2b6c2b589e18584186e3f</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/projects/safe-graph-fed-research-retrospective-20261015/csv/实验批次.csv">E023 · 已有原始文件</a></td>
+<td style="text-align: left;">实验批次.csv</td>
+<td style="text-align: left;">ec972cffcc3c8c90dca4541ce23cda82b11e0302e2f912daf8062b10e7ebf07e</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/projects/safe-graph-fed-research-retrospective-20261015/csv/运行尝试.csv">E024 · 已有原始文件</a></td>
+<td style="text-align: left;">运行尝试.csv</td>
+<td style="text-align: left;">e6515d5e71e686a9fe7e1d822a83797ded523fcd81bccae9fcf06bfc305a4467</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/projects/safe-graph-fed-research-retrospective-20261015/csv/缺口与冲突.csv">E025 · 已有原始文件</a></td>
+<td style="text-align: left;">缺口与冲突.csv</td>
+<td style="text-align: left;">9a0eb2d1ecc30bd37df6db40e8c9387c6f549a76eecdeedb16e68b767da34657</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/fc780e7b48ade44db091107a023b7e12586cf99b/september_original_retune/package/12_causal_diagnostics/evidence/current/TEMPORAL_AREA_RISK.csv">M001 · GitHub</a></td>
+<td style="text-align: left;">TEMPORAL_AREA_RISK.csv</td>
+<td style="text-align: left;">f9201784f61bd2366a52ad36db9b6eb5f108cd5d724eacb11ec51d2817ca2b3f</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/fc780e7b48ade44db091107a023b7e12586cf99b/september_original_retune/package/12_causal_diagnostics/evidence/current/DEVICE_Q_DELTAQ.csv">M002 · GitHub</a></td>
+<td style="text-align: left;">DEVICE_Q_DELTAQ.csv</td>
+<td style="text-align: left;">fe78793063a6013e2b1845b9cf0e48a47a13dd2cb3ae532cbb15b0ead6c57c03</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/fc780e7b48ade44db091107a023b7e12586cf99b/september_original_retune/package/12_causal_diagnostics/evidence/current/ALL_ENDPOINTS.csv">M003 · GitHub</a></td>
+<td style="text-align: left;">ALL_ENDPOINTS.csv</td>
+<td style="text-align: left;">ff0fd7d05b8572e0781bb46342398c11f2ecae877e3c7252aa2bf3f137aca6ad</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/fc780e7b48ade44db091107a023b7e12586cf99b/september_original_retune/package/12_causal_diagnostics/evidence/current/SEED_METRICS.csv">M004 · GitHub</a></td>
+<td style="text-align: left;">SEED_METRICS.csv</td>
+<td style="text-align: left;">76700e2ed72a6b62a0c698185afd9724709a412be0f9af7d15e15049508e72de</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/fc780e7b48ade44db091107a023b7e12586cf99b/september_original_retune/package/09_september_retune/verification/cost_calibration_p0_lambda1_epoch080.json">M005 · GitHub</a></td>
+<td style="text-align: left;">cost_calibration_p0_lambda1_epoch080.json</td>
+<td style="text-align: left;">860354c84680ddf2c2a526438cf035aea8d4c22c67281915f35742b478662f28</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/fc780e7b48ade44db091107a023b7e12586cf99b/september_original_retune/package/09_september_retune/verification/cost_calibration_p0_safety30_alpha005_epoch080.json">M006 · GitHub</a></td>
+<td style="text-align: left;">cost_calibration_p0_safety30_alpha005_epoch080.json</td>
+<td style="text-align: left;">96ab63d468b336e1f2976e55fce1e1b00eef75bb1cff0d2fd37715b5a9b07601</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/fc780e7b48ade44db091107a023b7e12586cf99b/september_original_retune/package/09_september_retune/results/lambda_balance_e200_archive_replay_v1/cost/p0_compact_feasible_safety10_alpha005/cost_calibration.json">M007 · GitHub</a></td>
+<td style="text-align: left;">cost_calibration.json</td>
+<td style="text-align: left;">fa65ae78e918b4a1c48482dd2ab54afbf556d82f02efa923a2f36a1b8f527fa6</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/fc780e7b48ade44db091107a023b7e12586cf99b/september_original_retune/package/09_september_retune/results/lambda_balance_e200_archive_replay_v1/cost/p0_compact_feasible_safety3_alpha005/cost_calibration.json">M008 · GitHub</a></td>
+<td style="text-align: left;">cost_calibration.json</td>
+<td style="text-align: left;">c8a3d61d5ff815810c8c8a60b43f5deaa82bfe97e5884f1f38e162ce0e48c2e9</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/abbc5f5491c9e956854d54cb18ff6924bc98e02f/september_original_retune/package/14_module_screening_20261115/experiment_plan.json">M009 · GitHub</a></td>
+<td style="text-align: left;">experiment_plan.json</td>
+<td style="text-align: left;">2f451e914567b31b0c2ab6723024d65f51e7ff3ef2f7cc74f9c41662ebd17134</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/abbc5f5491c9e956854d54cb18ff6924bc98e02f/september_original_retune/package/15_twinq_safety_20261126/experiment_plan.json">M010 · GitHub</a></td>
+<td style="text-align: left;">experiment_plan.json</td>
+<td style="text-align: left;">7e53f772b55bfd831f4b85553c3489ffcf99e1852af4c49e1eb13374720db848</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/abbc5f5491c9e956854d54cb18ff6924bc98e02f/september_original_retune/package/14_module_screening_20261115/runtime/r3_learning.py">M011 · GitHub</a></td>
+<td style="text-align: left;">r3_learning.py</td>
+<td style="text-align: left;">ea4e84a95243be21347c1cf236b44483b929b79eebe7968985770eb7a835549b</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/abbc5f5491c9e956854d54cb18ff6924bc98e02f/september_original_retune/package/14_module_screening_20261115/runtime/r3_learning.py">M012 · GitHub</a></td>
+<td style="text-align: left;">r3_learning.py</td>
+<td style="text-align: left;">ea4e84a95243be21347c1cf236b44483b929b79eebe7968985770eb7a835549b</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/abbc5f5491c9e956854d54cb18ff6924bc98e02f/september_original_retune/package/14_module_screening_20261115/runtime/r3_graph.py">M013 · GitHub</a></td>
+<td style="text-align: left;">r3_graph.py</td>
+<td style="text-align: left;">b8a103f299abcd2af8a4ec27a71ca090a2d0dc4c84b3a42a63c5f84bc2f32bae</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/abbc5f5491c9e956854d54cb18ff6924bc98e02f/september_original_retune/package/14_module_screening_20261115/runtime/r3_graph.py">M014 · GitHub</a></td>
+<td style="text-align: left;">r3_graph.py</td>
+<td style="text-align: left;">b8a103f299abcd2af8a4ec27a71ca090a2d0dc4c84b3a42a63c5f84bc2f32bae</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/releases/tag/untagged-8a1bc0a23cb57be256c3">M015 · Release</a></td>
+<td style="text-align: left;">campaign_snapshot_1e88a37d57e2c5b911f3a4b8_after_confirmation_1795769927624243791.tar.gz::engineering/r4_preflight_1795762760470858454/physics/REPORT.json</td>
+<td style="text-align: left;">f57f929f581d6571615283e05f1b98e1f613201ef784aff03bcfd107e7615e52</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/fc780e7b48ade44db091107a023b7e12586cf99b/september_original_retune/package/01_training_code/02_case69%E5%AE%9E%E9%AA%8C%E5%8E%9F%E7%89%88/project/source/env_69.py">M016 · GitHub</a></td>
+<td style="text-align: left;">env_69.py</td>
+<td style="text-align: left;">81138ce1e544391d080c5c1c2c24f8a2a208c80bc96d4162abb083bdaa44e4be</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/1c7b843d14e5f90cd430128773dd6134fd16ea75/batches/2026-11-06-case69-fixed-batch-resume/package/01_training_code/01_%E6%9C%80%E6%96%B0%E5%AE%8C%E6%95%B4%E6%96%B9%E6%B3%95/project/source/safety_cost.py">M017 · GitHub</a></td>
+<td style="text-align: left;">safety_cost.py</td>
+<td style="text-align: left;">d29c7fc6ad9c6f13bcc221f71a85189d4b364286c4c0569678921f81d433ec5a</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/1c7b843d14e5f90cd430128773dd6134fd16ea75/batches/2026-11-06-case69-fixed-batch-resume/package/01_training_code/01_%E6%9C%80%E6%96%B0%E5%AE%8C%E6%95%B4%E6%96%B9%E6%B3%95/project/source/safe_rl_cost_critic.py">M018 · GitHub</a></td>
+<td style="text-align: left;">safe_rl_cost_critic.py</td>
+<td style="text-align: left;">dece437a7c319774a92a81e56c085b29a8e68154e3237e86311a8dc81e2ff5f5</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/1c7b843d14e5f90cd430128773dd6134fd16ea75/batches/2026-11-06-case69-fixed-batch-resume/package/01_training_code/01_%E6%9C%80%E6%96%B0%E5%AE%8C%E6%95%B4%E6%96%B9%E6%B3%95/project/dynamic_actor_federation.py">M019 · GitHub</a></td>
+<td style="text-align: left;">dynamic_actor_federation.py</td>
+<td style="text-align: left;">7360131d051d0ce792d2aaf32cce27221f2aec4c6113ca942f4715451a131912</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/1c7b843d14e5f90cd430128773dd6134fd16ea75/batches/2026-11-06-case69-fixed-batch-resume/package/01_training_code/01_%E6%9C%80%E6%96%B0%E5%AE%8C%E6%95%B4%E6%96%B9%E6%B3%95/project/dynamic_actor_optimizer.py">M020 · GitHub</a></td>
+<td style="text-align: left;">dynamic_actor_optimizer.py</td>
+<td style="text-align: left;">8e4ead383e51bea56fbdb90a1d5beee074b2c6fc0774e818926e264211d9c02d</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/abbc5f5491c9e956854d54cb18ff6924bc98e02f/september_original_retune/package/15_twinq_safety_20261126/runtime/train_gnn.py">M021 · GitHub</a></td>
+<td style="text-align: left;">train_gnn.py</td>
+<td style="text-align: left;">332785edbe6f6c6e5b9209ad58366641f3a6695a500d486713dc53d2e9409516</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/abbc5f5491c9e956854d54cb18ff6924bc98e02f/september_original_retune/package/15_twinq_safety_20261126/runtime/r4_twinq.py">M022 · GitHub</a></td>
+<td style="text-align: left;">r4_twinq.py</td>
+<td style="text-align: left;">127de2450f212538cc34835f0b6b0af9d8741169b06813840c6cad01d0e64b6e</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/fc780e7b48ade44db091107a023b7e12586cf99b/september_original_retune/package/13_causal_followup_20261114/round2_profile.py">M023 · GitHub</a></td>
+<td style="text-align: left;">round2_profile.py</td>
+<td style="text-align: left;">7b224cb950ee8fc86cb4a4c22643f30cd83ba795de61783f071e4a85b99caa38</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="D:/fuxian/codes-v10安全图联邦功能增强版/README_SAFE_GRAPH_FED_ENHANCEMENTS.html">M024 · 已有原始文件</a></td>
+<td style="text-align: left;">README_SAFE_GRAPH_FED_ENHANCEMENTS.md</td>
+<td style="text-align: left;">4943dcdb5f3d43ac1b5985c08098c142ffe2df696316ba83d6ee379d3768559a</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="D:/fuxian/codes-v10安全图联邦功能增强版/analysis_workspace/reports/current_evidence_status_20260601.html">M025 · 已有原始文件</a></td>
+<td style="text-align: left;">current_evidence_status_20260601.md</td>
+<td style="text-align: left;">215652dbfe2dc22f2e215573311417257456991e8252f7cf7a2a3361215d6b2c</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/q1_v3_5_comprehensive_document_20260727/MATERIAL_INVENTORY.html">M026 · 已有原始文件</a></td>
+<td style="text-align: left;">MATERIAL_INVENTORY.md</td>
+<td style="text-align: left;">9cdb060a47ead08ffdd4c80d969eaaba6a6b83240d3f64e74bbf1e440a8b4591</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/q1_v3_5_case69_personalized_debug_20260716/evidence/STAGE1_E100_TERMINAL_AUDIT.json">M027 · 已有原始文件</a></td>
+<td style="text-align: left;">STAGE1_E100_TERMINAL_AUDIT.json</td>
+<td style="text-align: left;">a51606e4c4269b6cf280a5751865ba22bb5c748d84b39769aa45d730299f4f21</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/q1_v3_5_case69_personalized_debug_20260716/closure/STAGE2_E100_CLOSURE_20260731.json">M028 · 已有原始文件</a></td>
+<td style="text-align: left;">STAGE2_E100_CLOSURE_20260731.json</td>
+<td style="text-align: left;">5652f0a6680eb968b55ff76833f2a26906f0d80fb11236185b51e2d88792c658</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/q1_v3_5_case69_dynamic_actor_planning_20260731/THREAD_HANDOFF_20260731.html">M029 · 已有原始文件</a></td>
+<td style="text-align: left;">THREAD_HANDOFF_20260731.md</td>
+<td style="text-align: left;">c021e8ad301480a08894ee77b41c4504c16f6918c5bbbb6b7f90cd5c5ec87f32</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/q1_v3_5_case69_dynamic_actor_runs_20260731/_meta/E100_COMPLETION_AUDIT.json">M030 · 已有原始文件</a></td>
+<td style="text-align: left;">E100_COMPLETION_AUDIT.json</td>
+<td style="text-align: left;">b632093917e518842bd4b600cf190f5102bc52406534d597b329d5fcab887916</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/case69-static-paper/blob/bf8650d488a8155e211267b99da6e97d5d4c4bc3/formal_results/E100_SEED_METRICS.csv">M031 · GitHub</a></td>
+<td style="text-align: left;">E100_SEED_METRICS.csv</td>
+<td style="text-align: left;">5b4ae8c7ffa1e09950f5d0567cdb8df208434fb62d6a05e82273f0c6d20775a5</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/case69-static-paper/blob/bf8650d488a8155e211267b99da6e97d5d4c4bc3/authority/FINAL_COMPLETION_AUDIT.json">M032 · GitHub</a></td>
+<td style="text-align: left;">FINAL_COMPLETION_AUDIT.json</td>
+<td style="text-align: left;">ff65e1dea9274211a2cc23d57fee76fd389b9dc2f775227bd9e7c1c18ddefd84</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/case69_safe_rl_v1_planning_20260821/SAFE_RL_GOAL_04E_COST_VALUE_REVISION_REPORT.html">M033 · 已有原始文件</a></td>
+<td style="text-align: left;">SAFE_RL_GOAL_04E_COST_VALUE_REVISION_REPORT.md</td>
+<td style="text-align: left;">7e3ae39470f0003f4acee844d17df16e3e111a4258e12abf2968927f0d0b56cb</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/case69_safe_rl_formal_evidence_frozen_20260824/formal_results/SAFE_RL_GOAL_06R1_FORMAL_MATRIX_REPORT.html">M034 · 已有原始文件</a></td>
+<td style="text-align: left;">SAFE_RL_GOAL_06R1_FORMAL_MATRIX_REPORT.md</td>
+<td style="text-align: left;">6dffb26803ed6e87009fbe13f80f0272ff724c17ec5d17a27f1b3e260f4ba94f</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/case69_safe_rl_formal_evidence_frozen_20260824/seed_level/FORMAL_SEED_LEVEL_RESULTS.csv">M035 · 已有原始文件</a></td>
+<td style="text-align: left;">FORMAL_SEED_LEVEL_RESULTS.csv</td>
+<td style="text-align: left;">16ba0ec222318a090372ecb615a49affe828b9273498d6116ef07b34479c9ed4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/case69_safe_rl_supplementary_p0_1_20260824/reports/P0_1_REVIEWER_CLOSURE_MATRIX.html">M036 · 已有原始文件</a></td>
+<td style="text-align: left;">P0_1_REVIEWER_CLOSURE_MATRIX.md</td>
+<td style="text-align: left;">c9591c0e74b05495ac3f61ee999520ed12e0dbd597cee842802e378d15dccc1d</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/case69_safe_rl_supplementary_p0_2_20260824/reports/P0_2_ANALYSIS_SUMMARY.json">M037 · 已有原始文件</a></td>
+<td style="text-align: left;">P0_2_ANALYSIS_SUMMARY.json</td>
+<td style="text-align: left;">ffb5e16a349e3eb9dbbdef235605ab0dec4dac991693c2dd65d2ab60c9efcf6c</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/case69_safe_rl_supplementary_p0_3r1_runs_20260824/P0_3R1_EXECUTION_FINAL_AUDIT.json">M038 · 已有原始文件</a></td>
+<td style="text-align: left;">P0_3R1_EXECUTION_FINAL_AUDIT.json</td>
+<td style="text-align: left;">b1f22d916225cbfb6d9e9bff1d5b16bb7f58acb0623c69f5321c7fad65c91fb9</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/case69_gnn_factorial_p0_runs_r4_20260825/P0_GNN_FACTORIAL_EXECUTION_REPORT.html">M039 · 已有原始文件</a></td>
+<td style="text-align: left;">P0_GNN_FACTORIAL_EXECUTION_REPORT.md</td>
+<td style="text-align: left;">cd195ec0dfec3081df68c2a48c6dc5f4b0fa430fa88debd692ad960916e46539</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/case69_federation_decomposition_p0_runs_r1_20260827/P0_FEDERATION_DECOMPOSITION_EXECUTION_REPORT.html">M040 · 已有原始文件</a></td>
+<td style="text-align: left;">P0_FEDERATION_DECOMPOSITION_EXECUTION_REPORT.md</td>
+<td style="text-align: left;">291eedc256ef2b4e51f7f6184abbefc8d218ee45c7eb8af040922bccff9fad19</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/case69_multifeeder_g0_g2_confirmation_runs_20260828/MULTI_FEEDER_G0_G2_CONFIRMATION_EXECUTION_REPORT.html">M041 · 已有原始文件</a></td>
+<td style="text-align: left;">MULTI_FEEDER_G0_G2_CONFIRMATION_EXECUTION_REPORT.md</td>
+<td style="text-align: left;">dd6bd878c2b2f834ed5d9c75d069b0c5fd6427f28f98436080d1f8f25d3c7653</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/case69_three_paper_p0_4_final_evidence_20260904/P0_4_FINAL_EVIDENCE_REPORT.html">M042 · 已有原始文件</a></td>
+<td style="text-align: left;">P0_4_FINAL_EVIDENCE_REPORT.md</td>
+<td style="text-align: left;">c451ed62fba1a499fbf3f1aa6e831535e6fc0b0c6b490bf3d6f2d22df99f22d1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/case69_tii_astra_scientific_reconstruction_20260906/02_METHOD_IMPLEMENTATION_IDENTITY_AUDIT.html">M043 · 已有原始文件</a></td>
+<td style="text-align: left;">02_METHOD_IMPLEMENTATION_IDENTITY_AUDIT.md</td>
+<td style="text-align: left;">f206d1fe2f3487bfb12720c98fe69f507de36bfaa04cd8780f3c65a14925e93f</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/case69_safe_rl_episode_constraint_r2_planning_20260905/GOAL10_56_CELL_FACTORIZATION.html">M044 · 已有原始文件</a></td>
+<td style="text-align: left;">GOAL10_56_CELL_FACTORIZATION.md</td>
+<td style="text-align: left;">4f4742c4637831b185f54fcfd4183551cd71867604430d07444c062251b6c767</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/case69_safe_rl_episode_constraint_r2_planning_20260905/GOAL11A_FINAL_PREFLIGHT_AUDIT.json">M045 · 已有原始文件</a></td>
+<td style="text-align: left;">GOAL11A_FINAL_PREFLIGHT_AUDIT.json</td>
+<td style="text-align: left;">9c5024d1893c507c2507bc4a960cf0f2915aed2a893a9156e14fbbfffa594eed</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="C:/Users/ASUS/Desktop/case69_成果梳理与Reward讨论_20260908/01_数据与实验矩阵/已完成实验_逐种子数据_144行.csv">M046 · 已有原始文件</a></td>
+<td style="text-align: left;">已完成实验_逐种子数据_144行.csv</td>
+<td style="text-align: left;">60a3d788fb9d927f5b7e6f15030312695a08572b42447f76faa4bf4861091755</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/1c7b843d14e5f90cd430128773dd6134fd16ea75/batches/2026-11-06-case69-fixed-batch-resume/package/README_FIRST.html">M047 · GitHub</a></td>
+<td style="text-align: left;">README_FIRST.md</td>
+<td style="text-align: left;">6ae0d62cb33cc19481aa5fb89fb838456b72df949086b08a4662593bb2eaf11c</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/1c7b843d14e5f90cd430128773dd6134fd16ea75/batches/2026-11-06-case69-fixed-batch-resume/package/CELL_SOURCE_BINDING_36.csv">M048 · GitHub</a></td>
+<td style="text-align: left;">CELL_SOURCE_BINDING_36.csv</td>
+<td style="text-align: left;">79acfe17055001c15fcc0737e68346d77e3f49b4a60cdf65b41dd28396f7703a</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/1c7b843d14e5f90cd430128773dd6134fd16ea75/batches/2026-11-06-case69-fixed-batch-resume/package/02_final_results/ATTEMPT_MAPPING.csv">M049 · GitHub</a></td>
+<td style="text-align: left;">ATTEMPT_MAPPING.csv</td>
+<td style="text-align: left;">2dcc93535190ffbdda95e26481d5c1ba5c5e3517423e3fa9724d28bfd8859f77</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/1c7b843d14e5f90cd430128773dd6134fd16ea75/batches/2026-11-06-case69-fixed-batch-resume/package/02_final_results/CELL_STATUS_36.csv">M050 · GitHub</a></td>
+<td style="text-align: left;">CELL_STATUS_36.csv</td>
+<td style="text-align: left;">0c934003a314e854dfcec75719f30db54c3a2284d3411f9f766a2d793d201f9e</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/1c7b843d14e5f90cd430128773dd6134fd16ea75/batches/2026-11-06-case69-fixed-batch-resume/package/02_final_results/three_cases_results_by_seed.csv">M051 · GitHub</a></td>
+<td style="text-align: left;">three_cases_results_by_seed.csv</td>
+<td style="text-align: left;">a3e07ed7ce544fb3d6cdc48be2a34ea7318447bd5f2524f7d88e4ae2292448f7</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/1c7b843d14e5f90cd430128773dd6134fd16ea75/batches/2026-11-06-case69-fixed-batch-resume/package/02_final_results/EFFECTIVE_CONFIG_MATRIX.csv">M052 · GitHub</a></td>
+<td style="text-align: left;">EFFECTIVE_CONFIG_MATRIX.csv</td>
+<td style="text-align: left;">1f1497e82bd1d628a27cebe8190d0725702ca6ee11752745fb8ff2af8a9ede60</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/1c7b843d14e5f90cd430128773dd6134fd16ea75/batches/2026-11-06-case69-fixed-batch-resume/package/02_final_results/SCIENTIFIC_STATUS.json">M053 · GitHub</a></td>
+<td style="text-align: left;">SCIENTIFIC_STATUS.json</td>
+<td style="text-align: left;">d3673175a877c9cf80e177c0b213fd288bdbad8149937eacecd86dfd94ea174f</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/1c7b843d14e5f90cd430128773dd6134fd16ea75/batches/2026-11-06-case69-fixed-batch-resume/package/02_final_results/FINAL_SUMMARY_CN.html">M054 · GitHub</a></td>
+<td style="text-align: left;">FINAL_SUMMARY_CN.md</td>
+<td style="text-align: left;">546fbdcb8ad52661726abe7da4aad6304c58aa0f673585a1a14106e412b194e2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/1c7b843d14e5f90cd430128773dd6134fd16ea75/provenance/final-weights-results-20261014/MODEL_RESULT_MAPPING.csv">M055 · GitHub</a></td>
+<td style="text-align: left;">MODEL_RESULT_MAPPING.csv</td>
+<td style="text-align: left;">20ea4ae9a192c520eb20e21b38134a8c07034d0ed7a7a6429d7a9cef67212514</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/1c7b843d14e5f90cd430128773dd6134fd16ea75/batches/2026-11-06-case69-fixed-batch-resume/package/05_provenance/FULL_ARCHIVE_LOCATIONS.html">M056 · GitHub</a></td>
+<td style="text-align: left;">FULL_ARCHIVE_LOCATIONS.md</td>
+<td style="text-align: left;">36a86baa240fcba83e9142b476d6709da0e84ed7e4972be07982b9e96c7f7ea0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/case69-safe-rl-experiments/blob/12489ed9dba803ada298b527e137891b299d4853/inventory_summary.json">M057 · GitHub</a></td>
+<td style="text-align: left;">inventory_summary.json</td>
+<td style="text-align: left;">3394122b82ef828f0e5d70514f6c7dc9607d5868a19ff13f4891544942a0d010</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/case69-safe-rl-experiments/blob/12489ed9dba803ada298b527e137891b299d4853/completion_evidence.json">M058 · GitHub</a></td>
+<td style="text-align: left;">completion_evidence.json</td>
+<td style="text-align: left;">35a7696d89584f6adece5469cff730c2b2a56de95b97110699a50408ead92f03</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/case69-safe-rl-experiments/blob/12489ed9dba803ada298b527e137891b299d4853/excluded_cells.json">M059 · GitHub</a></td>
+<td style="text-align: left;">excluded_cells.json</td>
+<td style="text-align: left;">c45154e95aa034bb87ca054a48a31bfc6e9dbddd384e4d438a7e82685766ff57</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/case69-safe-rl-experiments/blob/12489ed9dba803ada298b527e137891b299d4853/omitted_over_100MiB.json">M060 · GitHub</a></td>
+<td style="text-align: left;">omitted_over_100MiB.json</td>
+<td style="text-align: left;">d27da256c35d30661ef9762e4d2d757e6722f6defaba8fdd7cdd2f9f23e2f268</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/case69-safe-rl-experiments/blob/12489ed9dba803ada298b527e137891b299d4853/experiments/case69_historical_20261015/confirmation/_shared/seed_all/results/confirmation_20261015/reports/final_report/README_%E4%B8%AD%E6%96%87.html">M061 · GitHub</a></td>
+<td style="text-align: left;">ceeda1653809_README_中文.md</td>
+<td style="text-align: left;">83ec9d10feba435bc9d85416f96753574e671252c5ce1fba0cd59cc3ff9ba8c0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/case69-safe-rl-experiments/blob/12489ed9dba803ada298b527e137891b299d4853/experiments/case69_historical_20261015/v4/_shared/seed_all/results/v4_actor_adaptation_20261015/audit/FINAL200_DIAGNOSTIC_SUMMARY/REPORT.html">M062 · GitHub</a></td>
+<td style="text-align: left;">9fba5366bee7_REPORT.md</td>
+<td style="text-align: left;">cea21a52e047a17a80c60fdab9e58507bca6a7c653c3152adb0094baddbb1bf6</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/case69-safe-rl-experiments/blob/12489ed9dba803ada298b527e137891b299d4853/experiments/case69_historical_20261015/v4/_shared/seed_all/records/v4_actor_adaptation_20261015/audit/FULL200_COMPLETE.json">M063 · GitHub</a></td>
+<td style="text-align: left;">7fda46f1689d_FULL200_COMPLETE.json</td>
+<td style="text-align: left;">842b716a6b095e778f68ebd19657b48aa93f2630d3928602aefe778cda564641</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/case69-safe-rl-experiments/blob/12489ed9dba803ada298b527e137891b299d4853/experiments/case69_historical_20261015/confirmation/_shared/seed_all/results/confirmation_20261015/reports/seed_level_summary/all_seed_means.csv">M064 · GitHub</a></td>
+<td style="text-align: left;">e70ff56b7d12_all_seed_means.csv</td>
+<td style="text-align: left;">3a1e4ba7fbcf560382ac7348594db381b2d475cf5bb0d328fb516cf665dbc94e</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/case69-safe-rl-experiments/blob/12489ed9dba803ada298b527e137891b299d4853/experiments/case69_historical_20261015/v3r2/_shared/seed_all/results/v3r2/reports/partitionA_final200_five_candidates/RESULTS.html">M065 · GitHub</a></td>
+<td style="text-align: left;">cea4e2054f37_RESULTS.md</td>
+<td style="text-align: left;">c6f43cf81a3d9392279373beac77ff23c51052bd77b1eb1faab422c74ebd84f1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/case69-safe-rl-experiments/blob/12489ed9dba803ada298b527e137891b299d4853/experiments/case69_historical_20261015/v3r2/_shared/seed689509/results/v3r2/reports/holdout_partitionA_seed689509_final_audit/training_curves/README_zh.html">M066 · GitHub</a></td>
+<td style="text-align: left;">d764115a1d1a_README_zh.md</td>
+<td style="text-align: left;">15d0e7564e82a38911fdc171ae0d74aed690d615b1b57fdc8122272d07b1dbdd</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/case69-safe-rl-experiments/blob/12489ed9dba803ada298b527e137891b299d4853/experiments/case69_historical_20261015/v4/_shared/seed_all/results/v4_actor_adaptation_20261015/audit/STORED_FEDERATION_DIAGNOSTICS/REPORT.html">M067 · GitHub</a></td>
+<td style="text-align: left;">7c248c5ff301_REPORT.md</td>
+<td style="text-align: left;">6b5918c46007deda3ec0c01aa1a2f2ea60b82ef318219a875c0edd5cc5bb0a30</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/1c7b843d14e5f90cd430128773dd6134fd16ea75/README.html">M068 · GitHub</a></td>
+<td style="text-align: left;">README.md</td>
+<td style="text-align: left;">e56a605d6139351b6437d7f4c28079212eb1637db0dc920b46dfdd07c5fff293</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="C:/Users/ASUS/Desktop/case69_成果梳理与Reward讨论_20260908/00_成果总览.html">M069 · 已有原始文件</a></td>
+<td style="text-align: left;">00_成果总览.md</td>
+<td style="text-align: left;">256bcec46cc4d3f98f5fe8a8c11200167e409b285d50118bb5c3cfe2356e094e</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/1c7b843d14e5f90cd430128773dd6134fd16ea75/batches/2026-11-06-case69-fixed-batch-resume/package/CODE_ENTRYPOINTS.html">M070 · GitHub</a></td>
+<td style="text-align: left;">CODE_ENTRYPOINTS.md</td>
+<td style="text-align: left;">297de30378e07492913263219ec74683cd079a0bd8747b0e0d8bebc84465a74b</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="C:/Users/ASUS/Desktop/case69_成果梳理与Reward讨论_20260908/01_数据与实验矩阵/R2_8单元校准结果_非方法对比.csv">M071 · 已有原始文件</a></td>
+<td style="text-align: left;">R2_8单元校准结果_非方法对比.csv</td>
+<td style="text-align: left;">98b94752fc9caab9e04fbfdb45495f7ddece2a01a36619dcad89f85523eb912c</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/projects/safe-graph-fed-research-retrospective-20261015/sources/历史消息摘录.html">M072 · 已有原始文件</a></td>
+<td style="text-align: left;">历史消息摘录.md</td>
+<td style="text-align: left;">32db2979afd8453b1f5978e5c8fbff3ebe3e9fe5aa5c609183e01c50d4db7ab5</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/q1_v3_5_case69_personalized_debug_20260716/runs/stage1_e100_calibration_20260716_185413/E100_CALIBRATION_SUMMARY.json">M073 · 已有原始文件</a></td>
+<td style="text-align: left;">E100_CALIBRATION_SUMMARY.json</td>
+<td style="text-align: left;">52849e68f8c6183b8b700dd6287aeec891cb320017b483dd720b49f37333f44a</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="E:/Codex/q1_v3_5_case69_personalized_debug_20260716/runs/stage2_e100_calibration_20260719_171759/E100_STATUS.json">M074 · 已有原始文件</a></td>
+<td style="text-align: left;">E100_STATUS.json</td>
+<td style="text-align: left;">404d4c6a6bf75de895c70fbbd98cd51836862abeb0bc1dec9fe2bf9a1356ab7f</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="C:/Users/ASUS/Desktop/case69_成果梳理与Reward讨论_20260908/01_数据与实验矩阵/R2_56单元冻结计划_不是结果.csv">M075 · 已有原始文件</a></td>
+<td style="text-align: left;">R2_56单元冻结计划_不是结果.csv</td>
+<td style="text-align: left;">c51a5db55c8dfb4ce401af333a82fedf0123978c33a6e1fd453565d7a3a8e8df</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/case69-safe-rl-experiments/blob/12489ed9dba803ada298b527e137891b299d4853/experiments/case69_historical_20261015/v3r2/_shared/seed689509/results/v3r2/reports/holdout_partitionA_seed689509_final_audit/README_zh.html">M076 · GitHub</a></td>
+<td style="text-align: left;">55cd76da096d_README_zh.md</td>
+<td style="text-align: left;">70cb10ed360f6bbd6568e2812c5e7ea68634da132c74480990a867196e72bf27</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/fc780e7b48ade44db091107a023b7e12586cf99b/september_original_retune/package/12_causal_diagnostics/evidence/current/ROOT_CAUSE_REPORT.html">M077 · GitHub</a></td>
+<td style="text-align: left;">ROOT_CAUSE_REPORT.md</td>
+<td style="text-align: left;">5e6319aded8ff76123c46e90747ef317cda5d833d729a2677fe398fb3aa6efac</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/abbc5f5491c9e956854d54cb18ff6924bc98e02f/september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/final_report/REPORT_ZH.html">M078 · GitHub</a></td>
+<td style="text-align: left;">REPORT_ZH.md</td>
+<td style="text-align: left;">a6f3bef7a550e40347587da7620e784e848deb9edd9744083eebe6b23f48a0c1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/fc780e7b48ade44db091107a023b7e12586cf99b/september_original_retune/package/13_causal_followup_20261114/analysis_artifacts/REPORT_ZH.html">M079 · GitHub</a></td>
+<td style="text-align: left;">REPORT_ZH.md</td>
+<td style="text-align: left;">c837fee58e5af5eabfbe9edd634ff0b78e40f29eadeb82f1f38335196ad9a4c5</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/abbc5f5491c9e956854d54cb18ff6924bc98e02f/september_original_retune/package/15_twinq_safety_20261126/MAINLINE_PLAN.html">M080 · GitHub</a></td>
+<td style="text-align: left;">MAINLINE_PLAN.md</td>
+<td style="text-align: left;">75bf2078fa1707cf17e04b8f2d08800f48da8161def29384a4ca9de2c197f476</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/fc780e7b48ade44db091107a023b7e12586cf99b/september_original_retune/package/09_september_retune/verification/negative_cost_q_followup_recovered.html">M081 · GitHub</a></td>
+<td style="text-align: left;">negative_cost_q_followup_recovered.md</td>
+<td style="text-align: left;">922ca8d0d9934bb9c3c1d3be35b7a6c3069936f920420513e9276d21fc779afd</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/fc780e7b48ade44db091107a023b7e12586cf99b/september_original_retune/package/09_september_retune/verification/cost_calibration_epoch080_comparison.html">M082 · GitHub</a></td>
+<td style="text-align: left;">cost_calibration_epoch080_comparison.md</td>
+<td style="text-align: left;">528616efefb0df68cd5d383f82df3afceade93f8ccd512e56e5c7e6aa23fed78</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/fc780e7b48ade44db091107a023b7e12586cf99b/september_original_retune/package/11_single_gpu_fullcuda/verification/mixed22/FROZEN_MECHANISM_SELECTION.json">M083 · GitHub</a></td>
+<td style="text-align: left;">FROZEN_MECHANISM_SELECTION.json</td>
+<td style="text-align: left;">085bb16be1fb8e29cb1ec38aded372ab19ced7462f626a6c31de7eb45b8886a3</td>
+</tr>
+</tbody>
+</table>
+<h2>本地可复算入口</h2>
+<p>以下脚本只处理已有文本或只读远端元数据；均没有训练/仿真入口、模型加载或仓库克隆。</p>
+<pre><code class="language-powershell">python E:/Codex/projects/federated-grid-reassessment-20261202/scripts/recompute.py
+python E:/Codex/projects/federated-grid-reassessment-20261202/scripts/mechanism_audit.py
+python E:/Codex/projects/federated-grid-reassessment-20261202/scripts/assemble_identity.py
+python E:/Codex/projects/federated-grid-reassessment-20261202/scripts/build_report.py
+</code></pre>
+<p>需要重新核查云端时再运行github_audit.py与literature_audit.py；正常复算无需重新请求网络。输入路径记录在source_manifest、mechanism_source_manifest及脚本常量中。报告可重建，但不是脱离原归档材料的完整训练复现包；本轮有意不复制模型和大型项目。</p></html>

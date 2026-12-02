@@ -1,0 +1,26 @@
+{
+  "source_hash_checks": 2,
+  "source_hashes_passed": true,
+  "unique_seed_pairs": 36,
+  "metric_seed_rows": 216,
+  "means_rows": 16,
+  "summary_rows": 72,
+  "no_training_or_inference": true,
+  "data_unit": "scene-aggregated training seed endpoint",
+  "input_sources": [
+    {
+      "source_id": "E014",
+      "path": "E:\\Codex\\projects\\case69-round3-module-screening-20261115\\repo\\september_original_retune\\package\\14_module_screening_20261115\\evidence\\cpu_20261116\\final_report\\seed_endpoints.csv",
+      "member": null,
+      "sha256": "52ff6455591548434949753f0dd51d7e78d7c9afe33f13bc3910268cc53600f0"
+    },
+    {
+      "source_id": "E017",
+      "path": "E:\\Codex\\projects\\case69-round4-kaggle-20261126\\resume-20261127\\final\\campaign_snapshot_1e88a37d57e2c5b911f3a4b8_after_confirmation_1795769927624243791.tar.gz",
+      "member": "analysis/confirmation/seed_endpoints.csv",
+      "sha256": "26a533e7c9cec3e1e5e4c8d23b3d442b8f9a01c80eaa7447034722df5256cff7"
+    }
+  ],
+  "budget_ratio_scope": "evaluation only; cannot infer training dual activity",
+  "algebra_scope": "fixed-trajectory scalar value-sum coefficients; not actor gradients"
+}

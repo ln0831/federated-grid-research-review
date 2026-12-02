@@ -1,0 +1,421 @@
+{
+  "schema": "CASE69_ROUND4_RUNTIME_V1",
+  "status": "PASS",
+  "session": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466",
+  "plan_sha256": "97a32ddf879e4fb7f8405dbea88b2686cf8a13fd586901e3d16873f446b2978e",
+  "helper_sha256": "7eb88f06e23d1bebfbbca2656198cb51cf3bfabdffc2460d5c1229b50d59b421",
+  "backend": "cuda",
+  "power_flow_backend": "cuda",
+  "physics_passed": true,
+  "full_state_resume_passed": true,
+  "evidence": [
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/validated_jobs.json",
+      "sha256": "fe51a1182af1b7191916ce09564b7ee48574863c9901b7e9512a25ab3926668f"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/input_report.json",
+      "sha256": "a43e6c9805a3aadb0e766baa5d222918f45d7e8b9eb87a392f513a2bd27754c9"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/budget_plan.json",
+      "sha256": "b51d1b2a5475e41c5cf919fe0ece7b616f9f5441143e6ffbffc60b7871f64b4b"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/inputs/scenes_materialized.json",
+      "sha256": "49f0b1fc2d0f33166fcf5b97b604af159e516cd63a7d54c236fda56e6320a3a8"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/physical_profile_arrays.npz",
+      "sha256": "558f6207cc2e5f8e20cec5722e87688678613b7f4449c0b6c1eb0adbec3efe53"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/inputs/development/epsilon.npy",
+      "sha256": "dc55a8e7bb45153ebb189aecf440bdcfc7ffec8fa04ac04ebc0a47c184762252"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/inputs/development/EPSILON_BANK_MANIFEST.json",
+      "sha256": "ee985ea0f6287c39583767b2e3dd463968aeabab8ec17d1c251e27ad7151b605"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/inputs/holdout/epsilon.npy",
+      "sha256": "59ceba85f790ce880adeddbb6ecd2fa0090034458861db6ce5461f89c41a1205"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/inputs/holdout/EPSILON_BANK_MANIFEST.json",
+      "sha256": "fc4e31458e0ec0f6fd5d72164326599ffdf226c3c11b94674fb68e3cbb9f48d5"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/development/jobs/R4_development_SINGLE_ANCHOR_s133261260.json",
+      "sha256": "c841aa3cec76c0e23aa800f16b76cd737dda0dc2c8be967842e7289f60ebf064"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/development/jobs/R4_development_SINGLE_ANCHOR_s447868312.json",
+      "sha256": "75a769693c3fcd51a5696b139f8e77f5ebe94818fcb5e58c7d71084e5ac5437a"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/development/jobs/R4_development_SINGLE_S_INDEPENDENT_s133261260.json",
+      "sha256": "732702d7b5bc4681f46a21fa42a7e6995985819fced8043a05d27cc6c2d2b864"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/development/jobs/R4_development_SINGLE_S_INDEPENDENT_s447868312.json",
+      "sha256": "180fdc2af70e5f875c384ee2ffa2f9219b70e2114bafa6141fef8b859115f2d1"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/development/jobs/R4_development_TWIN_ANCHOR_s133261260.json",
+      "sha256": "7cba29c195efa2f700ff0a6fe07721d9a196d6dbec2e4e9597133df510b888e6"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/development/jobs/R4_development_TWIN_ANCHOR_s447868312.json",
+      "sha256": "f00cc050dd9b9614ae79880d2ca8ff2875f5894cbd05437ce8dbf318b8fe58e8"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/development/jobs/R4_development_TWIN_S_INDEPENDENT_s133261260.json",
+      "sha256": "38968e5184f2c50099256c0dce065378efad5b4a5ff488c3f68ba4fc73611bb6"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/development/jobs/R4_development_TWIN_S_INDEPENDENT_s447868312.json",
+      "sha256": "e47bc0101af640649ce7825a93539789c2dfdd24aa810354886cb630157108e1"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/validate/00_R4_development_SINGLE_ANCHOR_s133261260.json",
+      "sha256": "e856fddd490c4e7ef44010c9d29977b7b58dfa8f01b52be59b1aecd3232590c0"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/validate/01_R4_development_SINGLE_ANCHOR_s447868312.json",
+      "sha256": "d0b1f33e1b6894df74eda28681af7ebb063eff55af107f0ee36b560d9b3ddf54"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/validate/02_R4_development_SINGLE_S_INDEPENDENT_s133261260.json",
+      "sha256": "51ce0e633c028d53e52550d3d1e56415cb68c7e64a5e2133c2e3f3d65bcbdf54"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/validate/03_R4_development_SINGLE_S_INDEPENDENT_s447868312.json",
+      "sha256": "924631188dc1fe8b43d0b43908db8c60a4b9ea52dfd1035c9be90e5232e89e1b"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/validate/04_R4_development_TWIN_ANCHOR_s133261260.json",
+      "sha256": "07686d8abda431e9bf53ccc600689aa7ce0454110a2e89abad9d247494a6d3cf"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/validate/05_R4_development_TWIN_ANCHOR_s447868312.json",
+      "sha256": "783670a217c292cd57e1e0ff8af3a7c75f2754767439dd3075f109d720b50e7c"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/validate/06_R4_development_TWIN_S_INDEPENDENT_s133261260.json",
+      "sha256": "652fa0c49cdc08d62f84a1c62a2812bdd7f92a075b7726f2ebc6dcbd4a790b97"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/validate/07_R4_development_TWIN_S_INDEPENDENT_s447868312.json",
+      "sha256": "94ff1e725290531033f3c7878b8a30eaf8ed538c0ecbf69ebca3f46ef23d2b8d"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/mechanism_tests.json",
+      "sha256": "e8d25833ca2e2bf341c4ba9be9251448d884f81686bd56da4f2fd5e4a354395e"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/mechanism_tests.xml",
+      "sha256": "1751b79730b5096f02ed1ed90d89a8dd23e937a7185865e4bc8c23b89f39b533"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/mechanism_tests.log",
+      "sha256": "6e2fc52773a2e4b1b0c791fb1801d808037590a906740131f46ca7f308814bc0"
+    },
+    {
+      "path": "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/tests/test_backup.py",
+      "sha256": "041b33ec346b64a26b5a144237fb2b0d38db2b28bba1df143dfd3b5ae43feecb"
+    },
+    {
+      "path": "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/tests/test_capture.py",
+      "sha256": "54df0058ad23d53d6514575d293ee62d7b45bf5d363228e5247fa8e62cf215cc"
+    },
+    {
+      "path": "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/tests/test_round4_orchestration.py",
+      "sha256": "a0ac90f70c3b835ef4acdcce1a7696c3a1eead79f909a8a1bd634fd36205d4f9"
+    },
+    {
+      "path": "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/tests/test_twinq.py",
+      "sha256": "55cf1b4d77694dc5406814ebf1a45fc165d124b5d3a726667e0c134052f8889f"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/physics/REPORT.json",
+      "sha256": "e1f85792099c63a7bc952b281d55b17885729c385ace684548fe280fcfdea684"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/physics.log",
+      "sha256": "1f7540b5c49a71366db9267345d850bf5a78fe473d28a74e7685fa52707ae955"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/QA_1795762760456666466_SINGLE_ANCHOR_continuous_e0_to_e22.log",
+      "sha256": "228228bd60989f4bf9ea4292e842cf0d92eb5614a4a1e99f8f4d3f6ea03b75d6"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/QA_1795762760456666466_TWIN_ANCHOR_continuous_e0_to_e22.log",
+      "sha256": "731cc22360ff9ddae14b6e27ed9ed78ca6ccbf230e640748ddc1158becdd9ffc"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/QA_1795762760456666466_SINGLE_S_INDEPENDENT_continuous_e0_to_e24.log",
+      "sha256": "f8a9a239ac4fa447c5c1d1dab8b01b0b496c1b8ffe72b3998c9edf10aa157462"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/QA_1795762760456666466_TWIN_S_INDEPENDENT_continuous_e0_to_e24.log",
+      "sha256": "623007517cc6203ca74224c28469029a2644d47fdb0ed8b123ad9cd586579910"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/QA_1795762760456666466_TWIN_S_INDEPENDENT_split_e0_to_e23.log",
+      "sha256": "8c6eb0af5a8640a43d0c3509064fcec913033295e0f9670fdc08e9499b9eecd2"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/QA_1795762760456666466_TWIN_S_INDEPENDENT_split_e23_to_e24.log",
+      "sha256": "74bc220b2c96c622f86fc4eceb0dc33ce5c205e19cbf011a5df730c0c1fa007d"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/SINGLE_ANCHOR_smoke.json",
+      "sha256": "3e2ba0cba731a4478f45b0463f41dca20b1e6bb4fe29b0b250517eeb235ac38a"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/jobs/SINGLE_ANCHOR_continuous.json",
+      "sha256": "68b19d864645587b674c902dd161b99662a9b0e7040f06a1d6a26008d98e757f"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/runs/SINGLE_ANCHOR_continuous/resume/latest.json",
+      "sha256": "70793fa6c4a2c3be5e38c11c5b512ac10bc79ba01e177883acb6cc5facd39113"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/runs/SINGLE_ANCHOR_continuous/resume/epoch_000022_d49de13c94334fe0a049cfff7a02b1d7.pt",
+      "sha256": "7358c1195a323f0cafe82ea853021d87b6c1ef8bd0c58cec18f81a2c31afa91d"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/runs/SINGLE_ANCHOR_continuous/eval_metadata.json",
+      "sha256": "5a68750fba265ac158d2cd5e4241c6d1b8442bc6c5149a661d62c5da91c612e1"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/TWIN_ANCHOR_smoke.json",
+      "sha256": "b55a447de2619337d5d74398f6729abd7268011309656d205cb5b76bc21566ea"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/jobs/TWIN_ANCHOR_continuous.json",
+      "sha256": "144b4a3d84b7a1e3a1aea464e6c9cf1b7225c2624af10d147f3f4e0d62d1bf95"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/runs/TWIN_ANCHOR_continuous/resume/latest.json",
+      "sha256": "b9d7c94ff746c3b2489f18e40cfad3027c332ef044510d43d5767f10228cdf96"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/runs/TWIN_ANCHOR_continuous/resume/epoch_000022_9292bef672994f29afe74caba11d9c2a.pt",
+      "sha256": "c26631bd7d93a1d9096db4125c1808a0bf2c83e149251521fbb758a9479c9c20"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/runs/TWIN_ANCHOR_continuous/eval_metadata.json",
+      "sha256": "f637a4426785a81b6574ca33378a56ee4a92aec3bcca24297d3defc0a1987057"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/SINGLE_S_INDEPENDENT_smoke.json",
+      "sha256": "6ba662be6453bf665b50a53da81dc3650467930ab85179f16a1063564d377544"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/jobs/SINGLE_S_INDEPENDENT_continuous.json",
+      "sha256": "45ade853e598d94892c4231317046583e6df9fac15027f96fe4ca0f0e1494ee6"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/runs/SINGLE_S_INDEPENDENT_continuous/resume/latest.json",
+      "sha256": "edfe2c6472ca19709260d48d50e6efd370b1b5ffc2fbdd7093848aaba59c13f7"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/runs/SINGLE_S_INDEPENDENT_continuous/resume/epoch_000024_bd158be8878947639ab9320ffa6b50a3.pt",
+      "sha256": "aff8795133c7207d8708becba181fc075ffdc02387e2ffe93172ccec42b8ce0e"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/runs/SINGLE_S_INDEPENDENT_continuous/eval_metadata.json",
+      "sha256": "48e3afb780119992ff172ffda5d705f3945244359c2e44f47ebb3548f20511aa"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/TWIN_S_INDEPENDENT_smoke.json",
+      "sha256": "3db2e9f0ea7191840d14d72aa67814c1eb4c9690a649a8442c33041475861c36"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/jobs/TWIN_S_INDEPENDENT_continuous.json",
+      "sha256": "cadf7ace087b8ea6d70dabbd2fa6130fe0315c39f81bdc7a7326c15c6401cffd"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/runs/TWIN_S_INDEPENDENT_continuous/resume/latest.json",
+      "sha256": "3ab43d804d01168409f4fbdaffc6e03dbbc475eac9a5d1306506771b21045250"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/runs/TWIN_S_INDEPENDENT_continuous/resume/epoch_000024_d2c0e6eec95c4255a6a4e5e969d89a91.pt",
+      "sha256": "0bcd8bbd507b8ecdcebcd71ec466774c63365923082eb947016f14d520ddbebe"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/runs/TWIN_S_INDEPENDENT_continuous/eval_metadata.json",
+      "sha256": "7416b7b8135951696ee234371538b8d079f451c6ea1cd92cdf1a194a72245398"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/jobs/TWIN_S_INDEPENDENT_split.json",
+      "sha256": "30afa9cea900004991d804173c4a383bffd7fe3ae9d4c4a432eb04eff2512d3a"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/runs/TWIN_S_INDEPENDENT_split/resume/latest.json",
+      "sha256": "1813c5c4b9570ad36d83ccd72eaf5f6fd69bed90c90ff7903223505959bbe840"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/runs/TWIN_S_INDEPENDENT_split/resume/epoch_000024_5b9a7682c73b4951aa5f5056959e5f11.pt",
+      "sha256": "6483b9ae2ece4d9866b07a4d18fb773c08ec97e72a3063d4690c2b4f832f77a8"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/runs/TWIN_S_INDEPENDENT_split/eval_metadata.json",
+      "sha256": "21610a15db147757956d578d2b182d18ecfa90fe63cbf85d1351ebfdc199fd2b"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/resumed_smoke.json",
+      "sha256": "ec7b2fa02b8ad1cbe5d3ec8246b034f40da61afd2fced3aaa0a7573b7483ec26"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/interruption_manifest.json",
+      "sha256": "1133b77c835e989f6f6b0da947a365938f32ec3e65b49da9747563c0faf4c17a"
+    },
+    {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/exact_resume_report.json",
+      "sha256": "b35384b37cd41438b1d3d15be6604db26f302f27073eb8c8758f62be5d6d3683"
+    }
+  ],
+  "source_sha256": "88ffa6316c1209c6825fdd416e7463628d1fbb79dfbfea719da9abcd018836b4",
+  "runtime": {
+    "python": "3.12.3",
+    "python_implementation": "CPython",
+    "platform": "linux",
+    "machine": "x86_64",
+    "numpy": "2.2.6",
+    "torch": "2.9.1+cu128",
+    "packages": {
+      "pandas": "2.3.3",
+      "scipy": "1.15.3",
+      "pandapower": "3.3.0",
+      "gym": null,
+      "gymnasium": "1.2.0",
+      "networkx": "3.4.2"
+    },
+    "device": "cuda",
+    "device_type": "cuda",
+    "threads": 1,
+    "torch_num_threads": 1,
+    "torch_num_interop_threads": 1,
+    "cuda": {
+      "runtime": "12.8",
+      "cudnn": 91002,
+      "device_count": 1,
+      "index": 0,
+      "name": "Tesla T4",
+      "capability": [
+        7,
+        5
+      ],
+      "total_memory": 15636037632
+    },
+    "power_flow": {
+      "torch": "2.9.1+cu128",
+      "device": "cuda:0",
+      "cuda_runtime": "12.8",
+      "complex_dtype": "complex128",
+      "real_dtype": "float64",
+      "cpu_fallback": false,
+      "gpu_name": "Tesla T4",
+      "capability": [
+        7,
+        5
+      ],
+      "total_memory": 15636037632,
+      "device_count": 1,
+      "gpu_uuid": "GPU-afc7eda1-f4a7-8900-de0d-04bd0093d0fd",
+      "versions": {
+        "numpy": "2.2.6",
+        "pandas": "2.3.3",
+        "scipy": "1.15.3",
+        "pandapower": "3.3.0"
+      },
+      "config": {
+        "schema": "CASE69_SEPTEMBER_FULLCUDA_PF_V1",
+        "backend": "torch_cuda_nonlinear_ac",
+        "case_scope": [
+          69
+        ],
+        "device": "cuda:0",
+        "gpu_uuid": "GPU-afc7eda1-f4a7-8900-de0d-04bd0093d0fd",
+        "complex_dtype": "complex128",
+        "real_dtype": "float64",
+        "tolerance_mva": 1e-08,
+        "solve_tolerance_mva": 1e-10,
+        "fpi_iterations": 64,
+        "newton_iterations": 25,
+        "cpu_fallback": false,
+        "initialization": "cold_no_load_every_call",
+        "source_hashes": {
+          "vvc_cuda_pf.py": "b4b937baf6807120691a66708736b719fd207403248918f6d53cf1e7974c7a06",
+          "vvc_cuda_env.py": "eaf279ec56241ad7dc52db683c35f32f8aaa6ed77436327b756bbda2ef3618cf"
+        }
+      },
+      "source_hashes": {
+        "vvc_cuda_pf.py": "b4b937baf6807120691a66708736b719fd207403248918f6d53cf1e7974c7a06",
+        "vvc_cuda_env.py": "eaf279ec56241ad7dc52db683c35f32f8aaa6ed77436327b756bbda2ef3618cf"
+      }
+    }
+  },
+  "covered_modes": {
+    "federation_mode": [
+      "none"
+    ],
+    "graph_mode": [
+      "original"
+    ],
+    "safety_mode": [
+      "independent_encoder",
+      "off"
+    ],
+    "entropy_mode": [
+      "shared"
+    ],
+    "reward_critic_mode": [
+      "single",
+      "twin"
+    ]
+  },
+  "mechanism_unit_tests": {
+    "status": "PASS",
+    "tests": 41,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cuda_mechanism_test_executed": false,
+    "test_sources": [
+      {
+        "path": "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/tests/test_backup.py",
+        "sha256": "041b33ec346b64a26b5a144237fb2b0d38db2b28bba1df143dfd3b5ae43feecb"
+      },
+      {
+        "path": "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/tests/test_capture.py",
+        "sha256": "54df0058ad23d53d6514575d293ee62d7b45bf5d363228e5247fa8e62cf215cc"
+      },
+      {
+        "path": "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/tests/test_round4_orchestration.py",
+        "sha256": "a0ac90f70c3b835ef4acdcce1a7696c3a1eead79f909a8a1bd634fd36205d4f9"
+      },
+      {
+        "path": "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/tests/test_twinq.py",
+        "sha256": "55cf1b4d77694dc5406814ebf1a45fc165d124b5d3a726667e0c134052f8889f"
+      }
+    ],
+    "junit": {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/mechanism_tests.xml",
+      "sha256": "1751b79730b5096f02ed1ed90d89a8dd23e937a7185865e4bc8c23b89f39b533"
+    }
+  },
+  "workers": 1,
+  "completed_ns": 1795763929812460316,
+  "budget_receipt": {
+    "path": "/kaggle/working/case69_round4_fullcuda_20261127/t4_second_acceptance/engineering/r4_preflight_1795762760456666466/budget_receipt.json",
+    "sha256": "2acfab0fd5f4d4da682a3570ee6f6acf084145c362820fb645179b7b761c5277"
+  },
+  "limitations": [
+    "This is bounded runtime/physics/resume acceptance, not evidence that a candidate improves science metrics.",
+    "The independent remote-backup gate is required separately before formal jobs complete."
+  ]
+}

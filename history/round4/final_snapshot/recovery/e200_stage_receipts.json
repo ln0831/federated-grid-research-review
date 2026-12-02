@@ -1,0 +1,22 @@
+{
+  "job_id": "R4_confirmation_SINGLE_ANCHOR_s1593924192",
+  "stage_receipts": {
+    "train": {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/runs/R4_confirmation_SINGLE_ANCHOR_s1593924192/run_result.json",
+      "sha256": "e7a76f30646d97900354463cba0101432b94eb2baa707ca05bfa6b7fb7d2b8c0",
+      "scientific_valid": true
+    },
+    "evaluate": {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_confirmation_SINGLE_ANCHOR_s1593924192/evaluation_summary.json",
+      "sha256": "6a6675461a4da23980cc26dc78060cc69d6f8682c3720f572eca8c010e78cb06",
+      "scientific_valid": true
+    },
+    "backup": {
+      "path": "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_confirmation_SINGLE_ANCHOR_s1593924192/backup_receipt.json",
+      "sha256": "d3b0f322bfdda8d791f2874f31b5ce95890527ffdacdcd87853bfc6012167575",
+      "scientific_valid": true
+    }
+  },
+  "observed_training_steps": 0,
+  "observed_optimizer_steps": 0
+}

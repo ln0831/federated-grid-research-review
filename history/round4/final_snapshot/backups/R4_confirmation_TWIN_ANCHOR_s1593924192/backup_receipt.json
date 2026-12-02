@@ -1,0 +1,413 @@
+{
+  "schema": "CASE69_ROUND4_PORTABLE_BACKUP_V1",
+  "status": "PASS",
+  "remote_verified": true,
+  "job_id": "R4_confirmation_TWIN_ANCHOR_s1593924192",
+  "original_root": "/kaggle/working/case69_round4_fullcuda_20261127",
+  "original_output_root": "/kaggle/working/case69_round4_fullcuda_20261127/runs/R4_confirmation_TWIN_ANCHOR_s1593924192",
+  "job": {
+    "schema": "CASE69_ROUND4_JOB_V1",
+    "job_id": "R4_confirmation_TWIN_ANCHOR_s1593924192",
+    "candidate_id": "TWIN_ANCHOR",
+    "candidate_config": {
+      "federation_mode": "none",
+      "federation_step": 0.1,
+      "proximal_mu": 0.001,
+      "graph_mode": "original",
+      "safety_mode": "off",
+      "fixed_lambda": 10.0,
+      "entropy_mode": "shared",
+      "cost_encoder_hidden_dim": 64
+    },
+    "candidate_config_sha256": "558ca78b93b52f7b4337d905117aaa99e7abad3a102a2d033d6efb8bda740014",
+    "reward_critic_mode": "twin",
+    "job_kind": "train",
+    "stage": "confirmation",
+    "seed_role": "confirmation",
+    "seed": 1593924192,
+    "context": true,
+    "bus": true,
+    "cost_sidecar": true,
+    "g": false,
+    "f": false,
+    "s": false,
+    "init_alpha": 0.05,
+    "epochs": 200,
+    "steps_per_epoch": 96,
+    "backend": "cuda",
+    "power_flow_backend": "cuda",
+    "python_executable": "/kaggle/temp/round4-venv/bin/python",
+    "root": "/kaggle/working/case69_round4_fullcuda_20261127",
+    "output_root": "/kaggle/working/case69_round4_fullcuda_20261127/runs/R4_confirmation_TWIN_ANCHOR_s1593924192",
+    "recipe_source": "/kaggle/temp/round4-source/september_original_retune/package/13_causal_followup_20261114/references/full111_completed_summary.json",
+    "gate_receipt": "/kaggle/working/case69_round4_fullcuda_20261127/gates/runtime.json",
+    "requires_gates": [
+      {
+        "path": "/kaggle/working/case69_round4_fullcuda_20261127/gates/runtime.json",
+        "status": "PASS"
+      }
+    ],
+    "backup_target": "github://ln0831/sac-rf-three-case-experiment-archive/case69-round4-20261127-fullcuda",
+    "backup_gate_receipt": "/kaggle/working/case69_round4_fullcuda_20261127/gates/backup.json",
+    "plan_lock_path": "/kaggle/working/case69_round4_fullcuda_20261127/plan_lock.json",
+    "plan_lock_sha256": "7cde02eb9585ea030318edf750109f896fee078ae76f0bff1975419ffd9c2633",
+    "evaluation_splits": [
+      "development",
+      "holdout"
+    ],
+    "evaluation_noise_k": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "primary_mode": "deterministic",
+    "evaluation_scene_manifest": "/kaggle/working/case69_round4_fullcuda_20261127/inputs/scene_registration.json",
+    "stage_final_test": true,
+    "training_budget_reservation_steps": 19200,
+    "control_budget": false,
+    "depends_on": [],
+    "job_lock_sha256": "e435d7e257bd39924690cd0bbc6083a4b09b4f9cb5d1886a38c4a65cb4f228a0"
+  },
+  "plan_sha256": "7cde02eb9585ea030318edf750109f896fee078ae76f0bff1975419ffd9c2633",
+  "destination": {
+    "repository": "ln0831/sac-rf-three-case-experiment-archive",
+    "tag": "case69-round4-20261127-fullcuda-R4_confirmation_TWIN_ANCHOR_s1593924192",
+    "release_id": 460128161,
+    "draft": true,
+    "target_branch": "abbc5f5491c9e956854d54cb18ff6924bc98e02f"
+  },
+  "scope": "FINAL_MODEL_AND_EVALUATION_BYTES",
+  "runtime_restore_tested": false,
+  "objects": [
+    {
+      "kind": "full_state",
+      "relative_path": "runs/R4_confirmation_TWIN_ANCHOR_s1593924192/resume/epoch_000190_760e971d61f9479098148e3e157dc6d6.pt",
+      "sha256": "9a9281751b51e4e93a82ec29492fb6e2f6d761dde98ccf191c3227c88d94efa3",
+      "size_bytes": 256390406,
+      "asset_name": "full_state_9a9281751b51e4e93a82ec29_epoch_000190_760e971d61f9479098148e3e157dc6d6.pt",
+      "manifest": {
+        "checkpoint": "resume/epoch_000190_760e971d61f9479098148e3e157dc6d6.pt",
+        "completed_epoch": 190,
+        "env_steps": 18240,
+        "identity": {
+          "execution_source_sha256": "b98dd03ce59f2a85a3369bc4d7daa8c2981f69250d7df515fed28e1ccf43c09c",
+          "helper_source_sha256": "7eb88f06e23d1bebfbbca2656198cb51cf3bfabdffc2460d5c1229b50d59b421",
+          "input_identity_sha256": "c5123860d28b97ad6e52bbb341ead8f787031c03cc0eab5ac9fc6b27ca56b762",
+          "job_content_sha256": "764c745c86e3e0869ebee03cc150d978a977eea8f2a1ea755d546d8b41bc7c2b",
+          "job_id": "R4_confirmation_TWIN_ANCHOR_s1593924192",
+          "job_sha256": "ccd44c6b90f92b6f7c431e460eee8ccf58185d4491b1fb5809aa6f2486cbe04d",
+          "parameter_sha256": "5ee8ddcc5c2df1822be3470e5eaf88d1ff395efbd10605c0f573c1e4425b82ff",
+          "reward_config_sha256": "cec7c4a9613a60455bef581cef3939046571bcf7071c0c477242bbd1d5dc47c1",
+          "runtime": {
+            "cuda": {
+              "capability": [
+                7,
+                5
+              ],
+              "cudnn": 91002,
+              "device_count": 1,
+              "index": 0,
+              "name": "Tesla T4",
+              "runtime": "12.8",
+              "total_memory": 15636037632
+            },
+            "device": "cuda",
+            "device_type": "cuda",
+            "machine": "x86_64",
+            "numpy": "2.2.6",
+            "packages": {
+              "gym": null,
+              "gymnasium": "1.2.0",
+              "networkx": "3.4.2",
+              "pandapower": "3.3.0",
+              "pandas": "2.3.3",
+              "scipy": "1.15.3"
+            },
+            "platform": "linux",
+            "power_flow": {
+              "capability": [
+                7,
+                5
+              ],
+              "complex_dtype": "complex128",
+              "config": {
+                "backend": "torch_cuda_nonlinear_ac",
+                "case_scope": [
+                  69
+                ],
+                "complex_dtype": "complex128",
+                "cpu_fallback": false,
+                "device": "cuda:0",
+                "fpi_iterations": 64,
+                "gpu_uuid": "GPU-8104ea1a-1e28-b33d-d34d-005b061bb197",
+                "initialization": "cold_no_load_every_call",
+                "newton_iterations": 25,
+                "real_dtype": "float64",
+                "schema": "CASE69_SEPTEMBER_FULLCUDA_PF_V1",
+                "solve_tolerance_mva": 1e-10,
+                "source_hashes": {
+                  "vvc_cuda_env.py": "eaf279ec56241ad7dc52db683c35f32f8aaa6ed77436327b756bbda2ef3618cf",
+                  "vvc_cuda_pf.py": "b4b937baf6807120691a66708736b719fd207403248918f6d53cf1e7974c7a06"
+                },
+                "tolerance_mva": 1e-08
+              },
+              "cpu_fallback": false,
+              "cuda_runtime": "12.8",
+              "device": "cuda:0",
+              "device_count": 1,
+              "gpu_name": "Tesla T4",
+              "gpu_uuid": "GPU-8104ea1a-1e28-b33d-d34d-005b061bb197",
+              "real_dtype": "float64",
+              "source_hashes": {
+                "vvc_cuda_env.py": "eaf279ec56241ad7dc52db683c35f32f8aaa6ed77436327b756bbda2ef3618cf",
+                "vvc_cuda_pf.py": "b4b937baf6807120691a66708736b719fd207403248918f6d53cf1e7974c7a06"
+              },
+              "torch": "2.9.1+cu128",
+              "total_memory": 15636037632,
+              "versions": {
+                "numpy": "2.2.6",
+                "pandapower": "3.3.0",
+                "pandas": "2.3.3",
+                "scipy": "1.15.3"
+              }
+            },
+            "python": "3.12.3",
+            "python_implementation": "CPython",
+            "threads": 1,
+            "torch": "2.9.1+cu128",
+            "torch_num_interop_threads": 1,
+            "torch_num_threads": 1
+          },
+          "source_sha256": "88ffa6316c1209c6825fdd416e7463628d1fbb79dfbfea719da9abcd018836b4",
+          "template_sha256": "862b759dc7a7952efae904295dc31366cfb4a920c285b47b2b759b893a30ac37"
+        },
+        "identity_sha256": "2f8ab20c92c712ec42899815bc4c3fabfb869a5078add0fc356b3a0d0d95e152",
+        "job_id": "R4_confirmation_TWIN_ANCHOR_s1593924192",
+        "schema": "SAC_RF_EPOCH_RESUME_V2",
+        "sha256": "9a9281751b51e4e93a82ec29492fb6e2f6d761dde98ccf191c3227c88d94efa3"
+      },
+      "status": "VERIFIED",
+      "verification": {
+        "asset_id": 799020876,
+        "asset_name": "full_state_9a9281751b51e4e93a82ec29_epoch_000190_760e971d61f9479098148e3e157dc6d6.pt",
+        "size_bytes": 256390406,
+        "sha256": "9a9281751b51e4e93a82ec29492fb6e2f6d761dde98ccf191c3227c88d94efa3",
+        "verification_method": "github_release_sha256_digest",
+        "download_url": "https://github.com/ln0831/sac-rf-three-case-experiment-archive/releases/download/untagged-85e45d6d03ea46df97e6/full_state_9a9281751b51e4e93a82ec29_epoch_000190_760e971d61f9479098148e3e157dc6d6.pt",
+        "verified_at": "2026-11-27T08:49:16.134055+00:00",
+        "restore_scope": "BYTES_ONLY_NOT_ENVIRONMENT_OR_OPTIMIZER_RESTORE"
+      },
+      "destination": {
+        "repository": "ln0831/sac-rf-three-case-experiment-archive",
+        "tag": "case69-round4-20261127-fullcuda-R4_confirmation_TWIN_ANCHOR_s1593924192",
+        "release_id": 460128161,
+        "draft": true,
+        "target_branch": "abbc5f5491c9e956854d54cb18ff6924bc98e02f"
+      }
+    },
+    {
+      "kind": "full_state",
+      "relative_path": "runs/R4_confirmation_TWIN_ANCHOR_s1593924192/resume/epoch_000200_ba79b2b6c8a1481aaf2cd5baf7f339f5.pt",
+      "sha256": "e7a325e187e192286a655674fa9b06d368025ca4adbfa58cba1c8d9fd277ae4c",
+      "size_bytes": 262170694,
+      "asset_name": "full_state_e7a325e187e192286a655674_epoch_000200_ba79b2b6c8a1481aaf2cd5baf7f339f5.pt",
+      "manifest": {
+        "checkpoint": "resume/epoch_000200_ba79b2b6c8a1481aaf2cd5baf7f339f5.pt",
+        "completed_epoch": 200,
+        "env_steps": 19200,
+        "identity": {
+          "execution_source_sha256": "2cbbdd715a6c0b41da24e9ed4cf9896002b0b4af78edf76599d45491a25ac2e4",
+          "helper_source_sha256": "7eb88f06e23d1bebfbbca2656198cb51cf3bfabdffc2460d5c1229b50d59b421",
+          "input_identity_sha256": "c5123860d28b97ad6e52bbb341ead8f787031c03cc0eab5ac9fc6b27ca56b762",
+          "job_content_sha256": "08b3488d82e0d95b7682bc783541ae128f780fc73f5e28a56b89b97d71313d95",
+          "job_id": "R4_confirmation_TWIN_ANCHOR_s1593924192",
+          "job_sha256": "ccd44c6b90f92b6f7c431e460eee8ccf58185d4491b1fb5809aa6f2486cbe04d",
+          "parameter_sha256": "5ee8ddcc5c2df1822be3470e5eaf88d1ff395efbd10605c0f573c1e4425b82ff",
+          "reward_config_sha256": "cec7c4a9613a60455bef581cef3939046571bcf7071c0c477242bbd1d5dc47c1",
+          "runtime": {
+            "cuda": {
+              "capability": [
+                7,
+                5
+              ],
+              "cudnn": 91002,
+              "device_count": 1,
+              "index": 0,
+              "name": "Tesla T4",
+              "runtime": "12.8",
+              "total_memory": 15636037632
+            },
+            "device": "cuda",
+            "device_type": "cuda",
+            "machine": "x86_64",
+            "numpy": "2.2.6",
+            "packages": {
+              "gym": null,
+              "gymnasium": "1.2.0",
+              "networkx": "3.4.2",
+              "pandapower": "3.3.0",
+              "pandas": "2.3.3",
+              "scipy": "1.15.3"
+            },
+            "platform": "linux",
+            "power_flow": {
+              "capability": [
+                7,
+                5
+              ],
+              "complex_dtype": "complex128",
+              "config": {
+                "backend": "torch_cuda_nonlinear_ac",
+                "case_scope": [
+                  69
+                ],
+                "complex_dtype": "complex128",
+                "cpu_fallback": false,
+                "device": "cuda:0",
+                "fpi_iterations": 64,
+                "gpu_uuid": "GPU-0472c56b-8952-434a-db35-8fa07610bc65",
+                "initialization": "cold_no_load_every_call",
+                "newton_iterations": 25,
+                "real_dtype": "float64",
+                "schema": "CASE69_SEPTEMBER_FULLCUDA_PF_V1",
+                "solve_tolerance_mva": 1e-10,
+                "source_hashes": {
+                  "vvc_cuda_env.py": "eaf279ec56241ad7dc52db683c35f32f8aaa6ed77436327b756bbda2ef3618cf",
+                  "vvc_cuda_pf.py": "b4b937baf6807120691a66708736b719fd207403248918f6d53cf1e7974c7a06"
+                },
+                "tolerance_mva": 1e-08
+              },
+              "cpu_fallback": false,
+              "cuda_runtime": "12.8",
+              "device": "cuda:0",
+              "device_count": 1,
+              "gpu_name": "Tesla T4",
+              "gpu_uuid": "GPU-0472c56b-8952-434a-db35-8fa07610bc65",
+              "real_dtype": "float64",
+              "source_hashes": {
+                "vvc_cuda_env.py": "eaf279ec56241ad7dc52db683c35f32f8aaa6ed77436327b756bbda2ef3618cf",
+                "vvc_cuda_pf.py": "b4b937baf6807120691a66708736b719fd207403248918f6d53cf1e7974c7a06"
+              },
+              "torch": "2.9.1+cu128",
+              "total_memory": 15636037632,
+              "versions": {
+                "numpy": "2.2.6",
+                "pandapower": "3.3.0",
+                "pandas": "2.3.3",
+                "scipy": "1.15.3"
+              }
+            },
+            "python": "3.12.3",
+            "python_implementation": "CPython",
+            "threads": 1,
+            "torch": "2.9.1+cu128",
+            "torch_num_interop_threads": 1,
+            "torch_num_threads": 1
+          },
+          "source_sha256": "88ffa6316c1209c6825fdd416e7463628d1fbb79dfbfea719da9abcd018836b4",
+          "template_sha256": "862b759dc7a7952efae904295dc31366cfb4a920c285b47b2b759b893a30ac37"
+        },
+        "identity_sha256": "d6fa524db9195e78105c8fbb0098234947cb884e479dd81b84618d6d780b3b23",
+        "job_id": "R4_confirmation_TWIN_ANCHOR_s1593924192",
+        "schema": "SAC_RF_EPOCH_RESUME_V2",
+        "sha256": "e7a325e187e192286a655674fa9b06d368025ca4adbfa58cba1c8d9fd277ae4c"
+      },
+      "status": "VERIFIED",
+      "verification": {
+        "asset_id": 799652638,
+        "asset_name": "full_state_e7a325e187e192286a655674_epoch_000200_ba79b2b6c8a1481aaf2cd5baf7f339f5.pt",
+        "size_bytes": 262170694,
+        "sha256": "e7a325e187e192286a655674fa9b06d368025ca4adbfa58cba1c8d9fd277ae4c",
+        "verification_method": "github_release_sha256_digest",
+        "download_url": "https://github.com/ln0831/sac-rf-three-case-experiment-archive/releases/download/untagged-85e45d6d03ea46df97e6/full_state_e7a325e187e192286a655674_epoch_000200_ba79b2b6c8a1481aaf2cd5baf7f339f5.pt",
+        "verified_at": "2026-11-27T08:49:16.134080+00:00",
+        "restore_scope": "BYTES_ONLY_NOT_ENVIRONMENT_OR_OPTIMIZER_RESTORE"
+      },
+      "destination": {
+        "repository": "ln0831/sac-rf-three-case-experiment-archive",
+        "tag": "case69-round4-20261127-fullcuda-R4_confirmation_TWIN_ANCHOR_s1593924192",
+        "release_id": 460128161,
+        "draft": true,
+        "target_branch": "abbc5f5491c9e956854d54cb18ff6924bc98e02f"
+      }
+    },
+    {
+      "kind": "policy",
+      "relative_path": "runs/R4_confirmation_TWIN_ANCHOR_s1593924192/checkpoints/checkpoint_epoch_200.pth",
+      "sha256": "fc48e3c6db0e8682de896161c34e4bb3849b1440ce8d6be10d8a4d48f30b42ae",
+      "size_bytes": 40052652,
+      "asset_name": "policy_fc48e3c6db0e8682de896161_checkpoint_epoch_200.pth",
+      "status": "VERIFIED",
+      "verification": {
+        "asset_id": 799701959,
+        "asset_name": "policy_fc48e3c6db0e8682de896161_checkpoint_epoch_200.pth",
+        "size_bytes": 40052652,
+        "sha256": "fc48e3c6db0e8682de896161c34e4bb3849b1440ce8d6be10d8a4d48f30b42ae",
+        "verification_method": "github_release_sha256_digest",
+        "download_url": "https://github.com/ln0831/sac-rf-three-case-experiment-archive/releases/download/untagged-85e45d6d03ea46df97e6/policy_fc48e3c6db0e8682de896161_checkpoint_epoch_200.pth",
+        "verified_at": "2026-11-27T08:49:08.247905+00:00",
+        "restore_scope": "BYTES_ONLY_NOT_ENVIRONMENT_OR_OPTIMIZER_RESTORE"
+      },
+      "destination": {
+        "repository": "ln0831/sac-rf-three-case-experiment-archive",
+        "tag": "case69-round4-20261127-fullcuda-R4_confirmation_TWIN_ANCHOR_s1593924192",
+        "release_id": 460128161,
+        "draft": true,
+        "target_branch": "abbc5f5491c9e956854d54cb18ff6924bc98e02f"
+      }
+    },
+    {
+      "kind": "final_metadata",
+      "relative_path": "backups/R4_confirmation_TWIN_ANCHOR_s1593924192/spool/final_evaluation_metadata.tar.gz",
+      "sha256": "338a2143b00c47fb8c069f844468d6e3d6b11e4fa52a2c48c0e3eb25d6bc67a2",
+      "size_bytes": 46286977,
+      "asset_name": "final_metadata_338a2143b00c47fb8c069f84_final_evaluation_metadata.tar.gz",
+      "status": "VERIFIED",
+      "verification": {
+        "asset_id": 799702382,
+        "asset_name": "final_metadata_338a2143b00c47fb8c069f84_final_evaluation_metadata.tar.gz",
+        "size_bytes": 46286977,
+        "sha256": "338a2143b00c47fb8c069f844468d6e3d6b11e4fa52a2c48c0e3eb25d6bc67a2",
+        "verification_method": "github_release_sha256_digest",
+        "download_url": "https://github.com/ln0831/sac-rf-three-case-experiment-archive/releases/download/untagged-85e45d6d03ea46df97e6/final_metadata_338a2143b00c47fb8c069f84_final_evaluation_metadata.tar.gz",
+        "verified_at": "2026-11-27T08:49:15.693447+00:00",
+        "restore_scope": "BYTES_ONLY_NOT_ENVIRONMENT_OR_OPTIMIZER_RESTORE"
+      },
+      "destination": {
+        "repository": "ln0831/sac-rf-three-case-experiment-archive",
+        "tag": "case69-round4-20261127-fullcuda-R4_confirmation_TWIN_ANCHOR_s1593924192",
+        "release_id": 460128161,
+        "draft": true,
+        "target_branch": "abbc5f5491c9e956854d54cb18ff6924bc98e02f"
+      }
+    }
+  ],
+  "restore_rule": "Reconstruct under a staging campaign root, then mount it at original_root. Do not rewrite absolute job/checkpoint identities. Resume with the original compatible runtime and source.",
+  "scientific_valid": true,
+  "remote_index": {
+    "kind": "restore_index",
+    "relative_path": "backups/R4_confirmation_TWIN_ANCHOR_s1593924192/indexes/RESTORE_INDEX_1e11508c0365cad78444b3fd1dde313aeea450d91c0a9bdfb6fc873b52c29235.json",
+    "sha256": "300a3f2b9b04adb41c59982fa4888496ad97fc273189d329b9b8a0001dcb5195",
+    "size_bytes": 17836,
+    "asset_name": "restore_index_300a3f2b9b04adb41c59982f_RESTORE_INDEX_1e11508c0365cad78444b3fd1dde313aeea450d91c0a9bdfb6fc873b52c29235.json",
+    "status": "VERIFIED",
+    "verification": {
+      "asset_id": 799702590,
+      "asset_name": "restore_index_300a3f2b9b04adb41c59982f_RESTORE_INDEX_1e11508c0365cad78444b3fd1dde313aeea450d91c0a9bdfb6fc873b52c29235.json",
+      "size_bytes": 17836,
+      "sha256": "300a3f2b9b04adb41c59982fa4888496ad97fc273189d329b9b8a0001dcb5195",
+      "verification_method": "github_release_sha256_digest",
+      "download_url": "https://github.com/ln0831/sac-rf-three-case-experiment-archive/releases/download/untagged-85e45d6d03ea46df97e6/restore_index_300a3f2b9b04adb41c59982f_RESTORE_INDEX_1e11508c0365cad78444b3fd1dde313aeea450d91c0a9bdfb6fc873b52c29235.json",
+      "verified_at": "2026-11-27T08:49:18.562123+00:00",
+      "restore_scope": "BYTES_ONLY_NOT_ENVIRONMENT_OR_OPTIMIZER_RESTORE"
+    },
+    "destination": {
+      "repository": "ln0831/sac-rf-three-case-experiment-archive",
+      "tag": "case69-round4-20261127-fullcuda-R4_confirmation_TWIN_ANCHOR_s1593924192",
+      "release_id": 460128161,
+      "draft": true,
+      "target_branch": "abbc5f5491c9e956854d54cb18ff6924bc98e02f"
+    }
+  },
+  "verified_unix": 1795769358.5622272
+}

@@ -1,0 +1,101 @@
+{
+  "algorithm_changed": false,
+  "claim_boundary": {
+    "can_claim_C_significantly_safer_than_A": "NO",
+    "can_claim_empirical_Jc_le_d": "YES",
+    "can_claim_formal_safety_guarantee": "NO",
+    "can_claim_lagrangian_active": "QUALIFIED",
+    "can_claim_safety_term_affected_actor_optimization": "QUALIFIED"
+  },
+  "completed_at_utc": "2026-08-24T05:50:43.999271+00:00",
+  "final_status": "P0_2_LAGRANGIAN_MECHANISM_PARTIALLY_CLOSED",
+  "formal_d_changed": false,
+  "formal_seeds_changed": false,
+  "manuscript_modified": false,
+  "new_rollout": false,
+  "new_training": false,
+  "p0_1": {
+    "A_mean_realized_Jc": 0.0036131751428816767,
+    "C_mean_realized_Jc": 0.0033953141556047656,
+    "C_minus_A_bootstrap_95ci": [
+      -0.000528449087,
+      0.000105191944
+    ],
+    "C_minus_A_paired_mean": -0.000217860987,
+    "C_robustly_safer_than_A": false,
+    "action_saturation": "NO_CONCERN",
+    "constraint_satisfaction": "SUPPORTED",
+    "cost_calibration": "GOOD",
+    "final_audit_path": "E:\\Codex\\case69_safe_rl_supplementary_p0_1_20260824\\manifests\\P0_1_FINAL_AUDIT.json",
+    "final_audit_sha256": "8e870295c5b1ec7fedf42facedf7a8ae03d75b9cc754fb010724b85cbe894c2a",
+    "formal_safety_guarantee": false,
+    "protocol_sha256": "48f9990112e1fed5513c6c2bf31e36a122a24c0b634783d0858d4f883965671e",
+    "severe_events": 0
+  },
+  "pooled": {
+    "R_safe": {
+      "maximum": 0.001404387186949139,
+      "mean": 0.00010031163883915693,
+      "median": 3.388007086798498e-05,
+      "minimum": 2.1755431339212854e-06,
+      "q10": 8.570919306331056e-06,
+      "q25": 1.888570613287325e-05,
+      "q75": 0.00011068559103233191,
+      "q90": 0.000300235988836133,
+      "std": 0.00015157776055356003
+    },
+    "base_loss_mean_magnitude": 2.312975855514737,
+    "direction": {
+      "Pearson_residual_delta_lambda": -0.5548522670019433,
+      "Spearman_residual_delta_lambda": -0.8770921357856175,
+      "near_zero_count": 0,
+      "negative_count": 632,
+      "negative_residual_directional_accuracy": 1.0,
+      "overall_directional_consistency": 1.0,
+      "positive_count": 0,
+      "positive_residual_directional_accuracy": null,
+      "sample_count": 632
+    },
+    "dual_updates_in_positive_mean_residual_epochs": 0,
+    "final_lambda": {
+      "maximum": 0.001867179642431438,
+      "mean": 0.0017272600525757298,
+      "median": 0.0017310990951955318,
+      "minimum": 0.0015998260350897908,
+      "q10": 0.0016400882392190396,
+      "q25": 0.0016850876563694328,
+      "q75": 0.0017575094825588167,
+      "q90": 0.0018136978498660028,
+      "std": 7.608723466250681e-05
+    },
+    "gradient_evidence": "NOT_AVAILABLE",
+    "initial_lambda": {
+      "maximum": 0.1,
+      "mean": 0.1,
+      "median": 0.1,
+      "minimum": 0.1,
+      "q10": 0.1,
+      "q25": 0.1,
+      "q75": 0.1,
+      "q90": 0.1,
+      "std": 0.0
+    },
+    "near_zero_mean_residual_epoch_count": 0,
+    "negative_mean_residual_epoch_count": 632,
+    "not_applicable_no_dual_update_epoch_count": 168,
+    "overall_lambda_maximum": 0.10000000149011612,
+    "overall_lambda_minimum": 0.0015998260350897908,
+    "positive_mean_residual_epoch_count": 0,
+    "safety_penalty_mean_magnitude": 0.00018581741191978893
+  },
+  "pooled_mechanism_classification": "LAGRANGIAN_WEAKLY_ACTIVE",
+  "protocol_sha256": "8f3875afc18fd1b0bf48419ac5371990d90a5e396c1c62bcca8e786d71909309",
+  "reviewer_closure": {
+    "actor_safety_term_concern": "PARTIAL",
+    "dual_direction_concern": "PARTIAL",
+    "lambda_activation_concern": "CLOSED",
+    "loose_constraint_interpretation": "CLOSED"
+  },
+  "seed_count": 8,
+  "status": "P0_2_ANALYSIS_COMPLETE"
+}

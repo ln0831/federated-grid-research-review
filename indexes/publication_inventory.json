@@ -1,0 +1,18 @@
+{
+  "as_of": "2026-12-02",
+  "public_repo": "ln0831/federated-grid-research-review",
+  "source_repositories_remain_private": true,
+  "primary_repository": "ln0831/sac-rf-three-case-experiment-archive",
+  "primary_frozen_commit": "627e3e4b8ac8003728f026e117a03b68ee014df1",
+  "tree_entries_checked": 13705,
+  "review_files": 110,
+  "source_ids": 120,
+  "E_sources": 25,
+  "M_sources": 83,
+  "F_sources": 12,
+  "R4_archive_members": 51,
+  "version_stages": 18,
+  "new_weights_downloaded": 0,
+  "training_runs_started": 0,
+  "source_identity_policy": "Source bytes copied without rewriting historical claims. Current review supersedes specified interpretations, not original data."
+}

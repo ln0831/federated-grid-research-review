@@ -1,0 +1,180 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>修订后的最小验证方案</title><style>body{font-family:"Microsoft YaHei",sans-serif;color:#172337;background:#f5f7fa;margin:0;line-height:1.8}main{max-width:1120px;margin:28px auto;padding:38px;background:white}h1,h2,h3{line-height:1.4;color:#163a5c}h2{border-bottom:1px solid #cbd8e4;padding-bottom:8px;margin-top:36px}table{border-collapse:collapse;width:100%;font-size:14px;margin:18px 0}td,th{border:1px solid #d9e2ec;padding:9px;vertical-align:top}th{background:#edf3f9;text-align:left}code,pre{font-family:Consolas,monospace}pre{background:#eef3f8;padding:16px;overflow:auto}a{color:#175e9b;overflow-wrap:anywhere}blockquote{border-left:4px solid #6a94b6;padding-left:18px;color:#425569}p,li{overflow-wrap:anywhere}@media print{body{background:white}main{margin:0;padding:0}thead{display:table-header-group}tr{break-inside:avoid}}</style><main><h1 id="v2">修订后的最小验证方案 v2</h1>
+<p>2026-12-02。用于下一阶段讨论，不代表已启动实验。它替代上一版有关 D0 校准、A 的 horizon 控制、H 时间信息、B 信息时序及资源估计的设计；原报告保留，不覆盖历史。</p>
+<h2 id="1">1. 固定目标、比较对象与评价身份</h2>
+<p>工程锚点 A0 是同期生成的 <code>SINGLE_ANCHOR</code>：Round4 的单 reward-Q 配方及原 Bus/Context、观测、动作参数化、分区、200×96步、温度、后端、检查点规则。它不是原生 S0。A3/A1/A2 使用同一 <code>SINGLE_S_INDEPENDENT</code> 容量与输入；A2对A1回答动作策略机制，A2对A0回答整套方法是否解决 base 问题，后者不能当作纯单因素因果比较。</p>
+<p>主目标：确定性执行的越限率和原 CVaR90 均值下降，全天深度不恶化，潮流失败不增加；网损和原 actual-ΔQ以 +2%为暂定工程上限，并列 +1%、+5%描述性敏感性。越限率约10%改善是候选目标量级，不是已证明可达的门槛。最差种子恶化超过10%可作扩算警戒，阈值须在运行前冻结。基准为零时使用预设绝对容差，不能计算相对改善率。它们都不是电网法规或统计等效界限。</p>
+<p>训练种子是独立单位；先汇总同种子场景/噪声，再同种子配对。旧 holdout 已被研究使用，新方向另冻结开发、扩展复查、压力场景身份。后端和设备固定；共享初始化、数据及行为随机流可核查，额外 Cost 随机流隔离。新策略导致的数据分布变化属于方法结果，不能用“相同种子”声称所有训练样本相同。失败、恢复与不合规运行全部留档。</p>
+<h2 id="2-g0g1">2. 在任何完整训练前通过工程检查 G0/G1</h2>
+<table>
+<thead>
+<tr>
+<th>检查</th>
+<th>需要通过的具体条件</th>
+<th>当前状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G0 云端可运行</td>
+<td>原有权重可访问；依赖及后端身份明确；模型与配置哈希匹配；同协议固定场景恢复/评价可对照</td>
+<td>未执行；备份索引不证明运行恢复成功</td>
+</tr>
+<tr>
+<td>G1 配方</td>
+<td>显式记录 target_type、n、data_control_horizon、cost_policy、cost_gamma、成本/预算单位、输入及容量；非法组合报错</td>
+<td>底层路径存在，接口未实现</td>
+</tr>
+<tr>
+<td>G1 可微动作</td>
+<td>训练用 <code>tanh(actor.forward(state)[0])</code>；Actor安全项保留梯度；target/dual按用途detach；不复用NumPy评价接口</td>
+<td>源码可行，动态梯度未检查</td>
+</tr>
+<tr>
+<td>G1 多区域语义</td>
+<td>target/dual全部区域使用同一π或μ规则；更新区域i时按原合同冻结其他actor；Cost critic/mixer同语义</td>
+<td>待验证</td>
+</tr>
+<tr>
+<td>G1 样本可用性</td>
+<td>A3/A1/A2统一三步可用性规则；记录索引、有效mask、跳过原因、Cost/dual/Actor实际更新数</td>
+<td>原日志有更新数差异；不能先假设一样</td>
+</tr>
+<tr>
+<td>G1 无效安全项对照</td>
+<td>λ=0或安全项关闭时，公共路径及随机流无意外改变；检查额外采样是否消耗行为RNG</td>
+<td>待验证</td>
+</tr>
+<tr>
+<td>G1 回报与终止</td>
+<td>构造可手算的短transition检查一步/三步target；96步终止和失败成本正确</td>
+<td>下一阶段少量工程检查，不是性能实验</td>
+</tr>
+</tbody>
+</table>
+<p>这些检查只要求小规模固定输入/少量更新，不应先跑完整200 epoch才能发现配置错误。本轮没有执行它们。未通过时停止该分支，保留记录。</p>
+<h2 id="3-d0">3. D0：只诊断已有对象，避免循环先决条件</h2>
+<p>先找同一次训练的 λ、dual Qc−d、梯度范数/夹角及Cost误差记录。每 epoch首次更新快照不等于全epoch均值；未保存的历史不能从终点模型恢复。若现有证据已经足够，不需要为了仪式额外采样。</p>
+<p>如需要云端新诊断，先2个已有训练种子×2个模型×5个开发场景，共20条确定性轨迹/1,920步；随机执行另计轨迹数和共同噪声副本。导出小CSV包含状态/场景/模型哈希、t、实际Q、原风险指标、Qc、λ及评价策略身份。</p>
+<table>
+<thead>
+<tr>
+<th>诊断对象</th>
+<th>合法的回报参照</th>
+<th>不能声称的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>旧名义Qπ(s,a)</td>
+<td>同状态同首动作a，后续随机π，注明n-step/离策略近似</td>
+<td>不是Qμ，也不因输入a=μ就自动改变后续策略</td>
+</tr>
+<tr>
+<td>旧模型全程μ的轨迹</td>
+<td>真实确定性部署风险；可报告沿途suffix实现回报</td>
+<td>不能直接据旧Qc与其之差认定确定性critic估计偏差</td>
+</tr>
+<tr>
+<td>新A2的Qμ</td>
+<td>A2训练后，同状态同首动作、后续μ、同γ/终止</td>
+<td>在A2之前不能要求它先校准通过</td>
+</tr>
+</tbody>
+</table>
+<p>条件MC若需要重启状态，先每条轨迹 t=0/24/48/72 四个探针：4,800次推进/后续规则/噪声副本，状态重建另计。完整逐状态suffix重跑为93,120次，而非1,920次。单个随机副本不能精确估计条件期望；预算不足就减少问题范围，保留不确定性。</p>
+<p>进入 A 的门槛是：问题现象有复算支撑、配置/梯度合同可检查，且安全梯度有作用或其强弱可测；不要求先证明 A 一定有效。若实际记录显示安全梯度长期可忽略，优先研究预算/尺度；只看 MC&lt;d 不足以作此判断。若日志缺失，先工程诊断，不凭空设定根因。</p>
+<h2 id="4-a">4. A：唯一优先的训练矩阵</h2>
+<p>μ定义为<code>tanh(高斯均值)</code>，不是变换后随机动作的精确数学期望。replay仍存原命令u和真实transition；环境物理映射F保持原样。</p>
+<pre><code class="language-text">共同随机行为：u ~ πθ；真实成本 c 来自原环境
+A1：y = c + γc(1-done) Qc_target(s', u'~πθ)
+A2：y = c + γc(1-done) Qc_target(s', μθ(s'))
+共同Critic回归：Qc(s,u_behavior) -&gt; y
+A1安全项/dual动作：π采样
+A2安全项/dual动作：μ
+dual状态分布：按原完整episode初始状态合同，预算单位与目标一致
+reward/entropy：原SAC路径；首轮γc保持原值，不研究γ改变
+</code></pre>
+<p>这是离策略、部分观测、多区域混合优化变体，不是精确CMDP安全保证。确定性安全路径不直接给log-std输出头梯度；探索分布和随机执行风险仍要作为辅助指标记录。</p>
+<table>
+<thead>
+<tr>
+<th>单元</th>
+<th>Cost目标/动作</th>
+<th>data_control_horizon</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A0</td>
+<td>同期SINGLE_ANCHOR，原sidecar合同，Actor安全关闭</td>
+<td>原配置</td>
+<td>工程base</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>原独立S；NSTEP_TD，n=3，π</td>
+<td>3</td>
+<td>原机制桥接</td>
+</tr>
+<tr>
+<td>A1</td>
+<td>独立S；1STEP_TD，n=1，π</td>
+<td><strong>仍为3</strong></td>
+<td>检验一步目标；不同时放宽数据可用性</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>独立S；1STEP_TD，n=1，μ</td>
+<td><strong>仍为3</strong></td>
+<td>对A1检验部署Cost语义</td>
+</tr>
+</tbody>
+</table>
+<p>A1/A2不用三步经验回报替代一步c；保留三步门控仅用于控制更新可用性。需要检查现有配置校验是否允许该组合，并使合同显式化。固定采样规则、更新计划；记录实际偏离，不能用未披露的补更新“凑齐次数”。</p>
+<p>阶段1：A3/A1×2开发种子，上限4×19,200=76,800训练步。若一步目标出现结构性错误、梯度失效或明显崩溃，暂停修正，不继续解释A2。</p>
+<p>阶段2：通过后增加A2/A0×相同2种子，再76,800步；完整开发上限153,600。A1数据复用，不算新独立训练。算法比较以200 epoch固定终点为主，不能看到结果后切换最佳检查点；若需要中间曲线，仅作诊断。</p>
+<p>开发若显示A2仅胜A1、不胜A0，判为“机制有变化，尚未解决base”；只起点成本下降而全天不改善，判为“目标代理改善，任务收益未成立”；主安全改善但网损/ΔQ超预算，报告取舍并停止默认扩算。</p>
+<p>扩展复查：方案冻结后才讨论A0/A1/A2×3新训练种子，共172,800步。3种子仍不足以证明普遍稳定性。报告绝对/相对差、逐种子方向、最差表现和所有失败，不把回合数当训练种子数。</p>
+<p>若原安全梯度确实无效，预算调整作为替代分支：同期A0/原S/仅改d的S×2种子，上限115,200步。新预算从开发锚点同策略同风险功能制定，不能从已读holdout倒推；不与A全矩阵默认相加。</p>
+<h2 id="5-h">5. H：有条件的时域消融</h2>
+<p>仅当A/D0仍支持“折扣与全天冲突”为主要剩余问题时考虑。复用已有phase与remaining_fraction，两臂不增加时间输入。引入独立cost_gamma并使replay回报、bootstrap、dual、校准、配置和checkpoint元数据一致，reward γ不变。</p>
+<p>候选目标：H0 <code>Σγ^t c_t/Zγ</code>，H1 <code>Σc_t/96</code>。预算各按开发锚点相应功能乘同κ制定，说明是相同相对收紧、不同约束功能，不是同一个可行集合。</p>
+<p>在正式对照前核验Cost目标/预算/λ/梯度/裁剪/Adam尺度。<code>λ_new=Zλ_old</code>只是代数关系，不是优化器等价。需要报告两臂初始及过程中的安全梯度量级；不得靠新方法结果选一个有利缩放。96步done必须阻断bootstrap，即使物理profile已环回0；失败不能靠提前done逃避成本。</p>
+<p>H0/H1×2种子额外76,800训练步，只在上述条件通过后安排。全天平均深度目标也不等于原CVaR90；后者是每回合96个 <code>z_t=Σe+10Σe²</code> 的最大10项均值。若只改善平均不改善尾部，先报告取舍，不同时叠加分布式critic和新reward。</p>
+<h2 id="6-b">6. B：先确认控制余量和信息代价</h2>
+<p>分开两种问题，保留各自身份：</p>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>决策信息</th>
+<th>能回答什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B-oracle诊断</td>
+<td>分支中已知下一profile真实值和模型</td>
+<td>已测状态、候选和预算内是否存在更好动作；不是全局最优上界</td>
+</tr>
+<tr>
+<td>B-causal控制器</td>
+<td>原决策时刻可用信息；预测器只读当前/历史数据</td>
+<td>在声明的信息与计算成本下能否闭环改进</td>
+</tr>
+</tbody>
+</table>
+<p>禁止让B-causal读取真实下一个profile，或先推进环境再给策略补观测。若引入全网状态估计/预测，声明额外传感通信条件，并以匹配信息的简单控制器作对照。模型准确性与预测误差不同，都要记录。</p>
+<p>工程准入：完整状态快照/恢复；同命令no-op结果与原路径一致；候选测试顺序不影响最终状态；一次实际执行只推进一步。覆盖profile、step、previous-Q、网络、统计、RNG和相关后端缓存；若使用纯副本接口，需证明与原transition一致。</p>
+<p>实际Q候选满足能力/ramp；feasible_interval情况下按 <code>u=2(q-L)/(U-L)-1</code> 回到原接口，退化区间单独处理。预测版本按预测映射选命令后仍经真实F执行，必须报告预期Q与执行Q误差。不得直接写Q来绕过原接口。</p>
+<p>先做有限候选B0：2已有开发种子×5场景×96=960状态，每状态最多3候选，2,880候选潮流。按任务允许信息生成简单droop/局部扰动候选，不预设QP必需。参考潮流、重建、导数、闭环推进全部另计；19坐标单边/中心差分另18,240/36,480次，不把它称免费Jacobian。</p>
+<p>同状态接受条件要明确：物理合法、潮流成功，越限计数及原z不增加且至少一项有明确下降，网损和实际动作增量在预设增量预算内；数值容差及零分母绝对阈值先冻结。这只是保守筛选规则，可能拒绝有跨时段收益的动作。Oracle用真实AC结果筛选；B-causal只能用当时合法模型/预测结果，真实下一状态结果只能事后评分，不能泄漏进接受决策。</p>
+<p>随后以各自状态轨迹独立运行原A0、简单B0，只有必要时加QP；按全天指标和独立base轨迹检查+1/2/5%效率限制。瞬时约束不保证全天CVaR或效率预算。记录强制能力投影、原actual-ΔQ、候选拒绝、潮流失败、额外计算、P50/P95/P99延迟及fallback次数。</p>
+<p>停止条件：有限候选无收益则暂停该候选实现，不能证明物理无解；oracle有收益而causal无收益则优先分析信息/预测；单状态有收益而闭环无收益则不进入蒸馏/residual训练；QP对简单候选没有净收益则保留简单方案。部署时限在试验前明确，当前没有时限依据，不宣称实时可用。</p>
+<h2 id="7-c">7. C：只在同策略低估证据成立后进入</h2>
+<p>要求低估发生在决策相关状态/动作，且与危险选择或dual行为相关；历史混合偏差不能满足这一要求。建议3套完整Cost估计链，用同容量β=0与冻结β&gt;0对照；共享组件的相关性须披露，std不视为统计置信界。</p>
+<p>Actor与dual统一使用mean+βstd；target是否保守另作因素。估计额外FP32参数/梯度/Adam/target状态26.68MiB，不含激活等，不等于总显存预测。两臂×2种子最多76,800训练步。若只改善Qc数值却不改善真实危险动作排序，或安全收益仅靠超预算动作/网损，停止。</p>
+<h2 id="8">8. 下一阶段的最小交付</h2>
+<p>先交付G0/G1结果、配置差异与动态诊断小CSV，以及A3/A1必要桥接的可执行合同；通过后按分阶段矩阵推进。每次记录源码提交、配置、模型、场景、epsilon和后端身份，训练步数与评价潮流分别记账。</p>
+<p>默认优先路径为 <strong>G0/G1 → 必要D0 → A3/A1 → A2/A0 → 扩展复查</strong>。B是独立备选，H/C有进入条件。所有预算为候选上限，不自动相加。本阶段到此仍是研究和讨论交付，原训练实现及实验状态保持原样。</p></main></html>

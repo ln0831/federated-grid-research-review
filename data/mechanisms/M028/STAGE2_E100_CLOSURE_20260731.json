@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "study": "Q1 V3.5 case69 personalized federation Stage-2 E100 calibration",
+  "closure_date": "2026-07-31",
+  "closed_at": "2026-07-31T17:05:01.7747659+08:00",
+  "operational_status": "closed",
+  "scientific_status": "inconclusive",
+  "continuation_decision": "no_further_runs",
+  "reason": "Completed calibration evidence did not show sufficient progress to justify completing the remaining matrix.",
+  "run_root": "E:\\Codex\\q1_v3_5_case69_personalized_debug_20260716\\runs\\stage2_e100_calibration_20260719_171759",
+  "planned_cells": 42,
+  "completed_cells": 34,
+  "incomplete_cells": 8,
+  "formal_failed_cells": 0,
+  "stale_status_value": "running",
+  "stale_active_task_ids": [
+    "e100_case69_seed102_reconfiguration_personalized_v2_debug_t100_f055_both",
+    "e100_case69_seed102_static_control_fedavg_a030_r10"
+  ],
+  "remaining_task_ids": [
+    "e100_case69_seed102_static_control_fedavg_a030_r10",
+    "e100_case69_seed102_reconfiguration_personalized_v2_debug_t050_f055_both",
+    "e100_case69_seed102_reconfiguration_personalized_v2_debug_t100_f055_both",
+    "e100_case69_seed102_reconfiguration_personalized_v2_debug_t050_f055_actor",
+    "e100_case69_seed102_reconfiguration_personalized_v2_debug_t200_f070_both",
+    "e100_case69_seed102_reconfiguration_control_none",
+    "e100_case69_seed102_reconfiguration_control_topo_a030_r10",
+    "e100_case69_seed102_reconfiguration_control_fedavg_a030_r10"
+  ],
+  "runner_process_present_at_closure": false,
+  "finalist_selected": false,
+  "terminal_verifier_executed": false,
+  "confirmation_seeds": [
+    103,
+    104,
+    105
+  ],
+  "confirmation_seed_cell_count": 0,
+  "confirmation_seeds_policy": "remain_unrun_and_excluded",
+  "evidence_policy": "Existing artifacts remain immutable and are retained only as exploratory evidence. This closure does not convert incomplete cells into success or formal failure.",
+  "prohibited_actions": [
+    "restart_or_resume_old_cells",
+    "run_remaining_old_cells",
+    "modify_old_status_attempt_marker_log_checkpoint_or_evaluation",
+    "select_stage2_finalist",
+    "run_confirmation_seeds_103_105",
+    "claim_formal_stage2_go_partial_go_or_no_go"
+  ],
+  "identity": {
+    "mechanism_sha256": "652ce6f906d6ee9fab751a9d0f3ac304b514a66cf44e6a1292baa4fa0ec5772b",
+    "protocol_sha256": "7b04644ad8591c97afbfe87a6c40ff95f006a67b46997a3f23abaebaa59583f3",
+    "orchestration_sha256": "7641f821867da42fabf55380c118d6d229696690d621e95af9885074b51af594",
+    "execution_lock_sha256": "4ad532920110bd61d814e0868021ec946f6374e028ece5a6cc6503d2a6b89ea8",
+    "verifier_sha256": "d5cd6b432acde6406d60f6dda29773203618c8c95f6f213d69a8874df796b8ab",
+    "e100_status_sha256": "404d4c6a6bf75de895c70fbbd98cd51836862abeb0bc1dec9fe2bf9a1356ab7f"
+  },
+  "successor_study": {
+    "name": "Q1 V3.5 case69 Dynamic Actor-Only Federation Diagnostic",
+    "relationship": "independent_follow_up",
+    "old_results_role": "exploratory_motivation_only",
+    "old_finalist_required": false
+  }
+}

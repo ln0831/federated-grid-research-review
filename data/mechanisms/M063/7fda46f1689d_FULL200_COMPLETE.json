@@ -1,0 +1,65 @@
+{
+  "status": "PASS_ALL_FIXED_TARGETS_REACHED",
+  "phase": "FULL200",
+  "time": 1792071826.6328373,
+  "cells": [
+    {
+      "key": "scientific/P1_D6",
+      "candidate": "P1_D6",
+      "purpose": "scientific",
+      "epoch": 200,
+      "terminal": true,
+      "locked": false
+    },
+    {
+      "key": "scientific/P1_D6_AG025",
+      "candidate": "P1_D6_AG025",
+      "purpose": "scientific",
+      "epoch": 200,
+      "terminal": true,
+      "locked": false
+    },
+    {
+      "key": "scientific/P1_D6_ALR05",
+      "candidate": "P1_D6_ALR05",
+      "purpose": "scientific",
+      "epoch": 200,
+      "terminal": true,
+      "locked": false
+    },
+    {
+      "key": "scientific/S1_ALR05",
+      "candidate": "S1_ALR05",
+      "purpose": "scientific",
+      "epoch": 200,
+      "terminal": true,
+      "locked": false
+    },
+    {
+      "key": "engineering_split_reference/P1_D6_AG025",
+      "candidate": "P1_D6_AG025",
+      "purpose": "engineering_split_reference",
+      "epoch": 31,
+      "terminal": false,
+      "locked": false
+    },
+    {
+      "key": "engineering_split_reference/P1_D6_ALR05",
+      "candidate": "P1_D6_ALR05",
+      "purpose": "engineering_split_reference",
+      "epoch": 31,
+      "terminal": false,
+      "locked": false
+    },
+    {
+      "key": "engineering_split_reference/S1_ALR05",
+      "candidate": "S1_ALR05",
+      "purpose": "engineering_split_reference",
+      "epoch": 31,
+      "terminal": false,
+      "locked": false
+    }
+  ],
+  "source_sha256": "5be4c1a14c3c4c4b31adaa42f2e94e83f2c2083bd156a9cf7d8e030f5b7f97c9",
+  "new_final_scenarios_evaluated": false
+}

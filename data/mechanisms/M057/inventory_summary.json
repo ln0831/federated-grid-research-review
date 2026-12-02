@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-10-15T21:31:25.073178+00:00",
+  "source_root_name": "case69_tuning_20261014",
+  "target_prefix": "experiments/case69_historical_20261015",
+  "max_individual_bytes": 104857600,
+  "selection_basis": "26 completed historical cells at epoch 200, all performance outcomes; no V5 or V6",
+  "file_count": 17003,
+  "total_bytes": 12660542593,
+  "unique_git_blob_count": 15699,
+  "unique_git_blob_bytes": 12646124895,
+  "by_category": {
+    "code": {
+      "files": 1082,
+      "bytes": 16345637
+    },
+    "configs": {
+      "files": 283,
+      "bytes": 1848181
+    },
+    "models": {
+      "files": 78,
+      "bytes": 6074994316
+    },
+    "records": {
+      "files": 12840,
+      "bytes": 6519496367
+    },
+    "results": {
+      "files": 2720,
+      "bytes": 47858092
+    }
+  },
+  "by_version": {
+    "confirmation": {
+      "files": 6500,
+      "bytes": 4205274794
+    },
+    "historical": {
+      "files": 21,
+      "bytes": 5291936
+    },
+    "v1": {
+      "files": 2325,
+      "bytes": 1678893162
+    },
+    "v3r2": {
+      "files": 3372,
+      "bytes": 2739939665
+    },
+    "v3r3": {
+      "files": 2122,
+      "bytes": 1798403731
+    },
+    "v4": {
+      "files": 2663,
+      "bytes": 2232739305
+    }
+  },
+  "by_version_category": {
+    "confirmation/code": {
+      "files": 218,
+      "bytes": 3306531
+    },
+    "confirmation/configs": {
+      "files": 57,
+      "bytes": 512681
+    },
+    "confirmation/models": {
+      "files": 24,
+      "bytes": 1783696728
+    },
+    "confirmation/records": {
+      "files": 4633,
+      "bytes": 2410944714
+    },
+    "confirmation/results": {
+      "files": 1568,
+      "bytes": 6814140
+    },
+    "historical/code": {
+      "files": 3,
+      "bytes": 36317
+    },
+    "historical/records": {
+      "files": 3,
+      "bytes": 9965
+    },
+    "historical/results": {
+      "files": 15,
+      "bytes": 5245654
+    },
+    "v1/code": {
+      "files": 194,
+      "bytes": 2950465
+    },
+    "v1/configs": {
+      "files": 73,
+      "bytes": 286686
+    },
+    "v1/models": {
+      "files": 18,
+      "bytes": 1405811766
+    },
+    "v1/records": {
+      "files": 1707,
+      "bytes": 268251147
+    },
+    "v1/results": {
+      "files": 333,
+      "bytes": 1593098
+    },
+    "v3r2/code": {
+      "files": 220,
+      "bytes": 3302669
+    },
+    "v3r2/configs": {
+      "files": 54,
+      "bytes": 399599
+    },
+    "v3r2/models": {
+      "files": 15,
+      "bytes": 1146187899
+    },
+    "v3r2/records": {
+      "files": 2765,
+      "bytes": 1571711359
+    },
+    "v3r2/results": {
+      "files": 318,
+      "bytes": 18338139
+    },
+    "v3r3/code": {
+      "files": 220,
+      "bytes": 3373136
+    },
+    "v3r3/configs": {
+      "files": 48,
+      "bytes": 290071
+    },
+    "v3r3/models": {
+      "files": 9,
+      "bytes": 771391193
+    },
+    "v3r3/records": {
+      "files": 1624,
+      "bytes": 1022222930
+    },
+    "v3r3/results": {
+      "files": 221,
+      "bytes": 1126401
+    },
+    "v4/code": {
+      "files": 227,
+      "bytes": 3376519
+    },
+    "v4/configs": {
+      "files": 51,
+      "bytes": 359144
+    },
+    "v4/models": {
+      "files": 12,
+      "bytes": 967906730
+    },
+    "v4/records": {
+      "files": 2108,
+      "bytes": 1246356252
+    },
+    "v4/results": {
+      "files": 265,
+      "bytes": 14740660
+    }
+  },
+  "full_scan_regular_and_other_entries": 39609,
+  "full_scan_logical_bytes": 23228985728,
+  "excluded_by_reason": {
+    "cache_or_ephemeral": {
+      "files": 360,
+      "bytes": 7700167
+    },
+    "collection_archive": {
+      "files": 1,
+      "bytes": 50422
+    },
+    "collection_or_extraction_duplicate": {
+      "files": 14679,
+      "bytes": 1166292796
+    },
+    "excluded_latest_v5_or_v6": {
+      "files": 2464,
+      "bytes": 2511927147
+    },
+    "internal_review_or_planning_note": {
+      "files": 141,
+      "bytes": 1050261
+    },
+    "manifest_workspace": {
+      "files": 9,
+      "bytes": 11305223
+    },
+    "outside_completed_historical_scope": {
+      "files": 4922,
+      "bytes": 2295213173
+    },
+    "over_100_MiB": {
+      "files": 30,
+      "bytes": 4574903946
+    }
+  },
+  "completed_cell_count": 26,
+  "incomplete_or_engineering_cell_count": 17,
+  "oversized_eligible_files": 20,
+  "oversized_eligible_bytes": 3105419164,
+  "secret_pattern_findings": 0,
+  "source_binding_checks": [
+    {
+      "run": "confirmation_20261015/runs/partitionA_seed654624",
+      "version": "confirmation",
+      "source_identity_sha256": "2959b15cd8882724b7a77674a7edaf0be952ae5ce85f0dbcf11c62e172f75f19",
+      "source_identity_file": "confirmation_20261015/runs/partitionA_seed654624/source_identity.json",
+      "kit_root": "confirmation_20261015/kit",
+      "verified_source_files": 125,
+      "all_recorded_source_hashes_match": true
+    },
+    {
+      "run": "confirmation_20261015/runs/partitionA_seed824148",
+      "version": "confirmation",
+      "source_identity_sha256": "2959b15cd8882724b7a77674a7edaf0be952ae5ce85f0dbcf11c62e172f75f19",
+      "source_identity_file": "confirmation_20261015/runs/partitionA_seed824148/source_identity.json",
+      "kit_root": "confirmation_20261015/kit",
+      "verified_source_files": 125,
+      "all_recorded_source_hashes_match": true
+    },
+    {
+      "run": "runs/dev_d3_seed689509_v1",
+      "version": "v1",
+      "source_identity_sha256": "d8312342608539db8ca6385c1e255616ca9d47e1502327907838829cdc819772",
+      "source_identity_file": "runs/dev_d3_seed689509_v1/source_identity.json",
+      "kit_root": "kit",
+      "verified_source_files": 119,
+      "all_recorded_source_hashes_match": true
+    },
+    {
+      "run": "runs/dev_d4_seed689509_v1",
+      "version": "v1",
+      "source_identity_sha256": "d8312342608539db8ca6385c1e255616ca9d47e1502327907838829cdc819772",
+      "source_identity_file": "runs/dev_d4_seed689509_v1/source_identity.json",
+      "kit_root": "kit",
+      "verified_source_files": 119,
+      "all_recorded_source_hashes_match": true
+    },
+    {
+      "run": "runs/dev_seed689509_v1",
+      "version": "v1",
+      "source_identity_sha256": "d8312342608539db8ca6385c1e255616ca9d47e1502327907838829cdc819772",
+      "source_identity_file": "runs/dev_seed689509_v1/source_identity.json",
+      "kit_root": "kit",
+      "verified_source_files": 119,
+      "all_recorded_source_hashes_match": true
+    },
+    {
+      "run": "v3r2/runs/dev_partitionA_seed689509_v3r2",
+      "version": "v3r2",
+      "source_identity_sha256": "6c69a8d36275687f0dcd9bb17aea40d04d4c1c7cb2382eca600052e39b5ae989",
+      "source_identity_file": "v3r2/runs/dev_partitionA_seed689509_v3r2/source_identity.json",
+      "kit_root": "v3r2/kit",
+      "verified_source_files": 125,
+      "all_recorded_source_hashes_match": true
+    },
+    {
+      "run": "v3r2/runs/queued_D5_partitionA_seed689509_v3r2",
+      "version": "v3r2",
+      "source_identity_sha256": "6c69a8d36275687f0dcd9bb17aea40d04d4c1c7cb2382eca600052e39b5ae989",
+      "source_identity_file": "v3r2/runs/queued_D5_partitionA_seed689509_v3r2/source_identity.json",
+      "kit_root": "v3r2/kit",
+      "verified_source_files": 125,
+      "all_recorded_source_hashes_match": true
+    },
+    {
+      "run": "v3r3/runs/dev_D6_refinement_seed689509_v3r3",
+      "version": "v3r3",
+      "source_identity_sha256": "13ff262a731c0c1ae13b70d4b642309a8249f1a2edd0d30d24aee21a9488fd7f",
+      "source_identity_file": "v3r3/runs/dev_D6_refinement_seed689509_v3r3/source_identity.json",
+      "kit_root": "v3r3/kit",
+      "verified_source_files": 126,
+      "all_recorded_source_hashes_match": true
+    },
+    {
+      "run": "v4_actor_adaptation_20261015/runs/screen_seed689509",
+      "version": "v4",
+      "source_identity_sha256": "5be4c1a14c3c4c4b31adaa42f2e94e83f2c2083bd156a9cf7d8e030f5b7f97c9",
+      "source_identity_file": "v4_actor_adaptation_20261015/runs/screen_seed689509/source_identity.json",
+      "kit_root": "v4_actor_adaptation_20261015/kit",
+      "verified_source_files": 126,
+      "all_recorded_source_hashes_match": true
+    }
+  ],
+  "milestone_checkpoint_count": 78
+}

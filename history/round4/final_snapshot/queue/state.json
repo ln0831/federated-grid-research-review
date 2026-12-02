@@ -1,0 +1,2690 @@
+{
+  "schema": "CASE69_ROUND4_QUEUE_V1",
+  "plan_sha256": "7cde02eb9585ea030318edf750109f896fee078ae76f0bff1975419ffd9c2633",
+  "created_unix": 1795713923.182886,
+  "jobs": {
+    "R4_development_SINGLE_ANCHOR_s133261260": {
+      "job_path": "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_SINGLE_ANCHOR_s133261260.json",
+      "job_sha256": "cb392f6f7570e5083f0172b1a5ea9b9bde82cb755e57dc50bdb5584c485c3723",
+      "stage": "development",
+      "status": "COMPLETED",
+      "step_index": 3,
+      "scientific_valid": true,
+      "steps": {
+        "train": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795713923.1975777,
+              "pid": 543,
+              "process_token": "175274",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_ANCHOR_s133261260/train/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_ANCHOR_s133261260/train/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_ANCHOR_s133261260/train/attempt_01/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_development_SINGLE_ANCHOR_s133261260",
+                "step": "train",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_pin_t4.py",
+                  "/kaggle/working/case69_round4_fullcuda_20261127",
+                  "GPU-06e740ae-9d03-8d6f-c064-be5f3fbaf9e9",
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_fullcuda_runner.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_SINGLE_ANCHOR_s133261260.json"
+                ],
+                "started_unix": 1795713923.2771873,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 545,
+                "finished_unix": 1795717108.3105707
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/runs/R4_development_SINGLE_ANCHOR_s133261260/run_result.json",
+                "sha256": "1b1221b38a3769118b6dabac946c31537048c3b0b0f3e055a78ae894de3c23e5",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "evaluate": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795717109.4225345,
+              "pid": 2458,
+              "process_token": "493897",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_ANCHOR_s133261260/evaluate/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_ANCHOR_s133261260/evaluate/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_ANCHOR_s133261260/evaluate/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_development_SINGLE_ANCHOR_s133261260",
+                "step": "evaluate",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/round4_evaluate.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_SINGLE_ANCHOR_s133261260.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_development_SINGLE_ANCHOR_s133261260"
+                ],
+                "started_unix": 1795717109.535774,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 2461,
+                "finished_unix": 1795717590.7105303
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_development_SINGLE_ANCHOR_s133261260/evaluation_summary.json",
+                "sha256": "e8de0d4621c4c83638ef3ac2da7050cec25eae2c3fa99504c4600be08d468f43",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "backup": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795717592.7204268,
+              "pid": 2532,
+              "process_token": "542227",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_ANCHOR_s133261260/backup/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_ANCHOR_s133261260/backup/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_ANCHOR_s133261260/backup/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_development_SINGLE_ANCHOR_s133261260",
+                "step": "backup",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_round4_backups.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_SINGLE_ANCHOR_s133261260.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_development_SINGLE_ANCHOR_s133261260"
+                ],
+                "started_unix": 1795717592.8100867,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 2533,
+                "finished_unix": 1795717854.145321
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_development_SINGLE_ANCHOR_s133261260/backup_receipt.json",
+                "sha256": "e0294efa91d5172fe9cb41ea08af90cf364d0969683e19a0026ba42e4eb91d6b",
+                "scientific_valid": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "R4_development_SINGLE_S_INDEPENDENT_s133261260": {
+      "job_path": "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_SINGLE_S_INDEPENDENT_s133261260.json",
+      "job_sha256": "898b5e8862fc8567ed5d3ea201495c9510e64de034e8b01f6aa189a0de5b5f56",
+      "stage": "development",
+      "status": "COMPLETED",
+      "step_index": 3,
+      "scientific_valid": true,
+      "steps": {
+        "train": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795713923.2106729,
+              "pid": 544,
+              "process_token": "175276",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_S_INDEPENDENT_s133261260/train/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_S_INDEPENDENT_s133261260/train/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_S_INDEPENDENT_s133261260/train/attempt_01/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_development_SINGLE_S_INDEPENDENT_s133261260",
+                "step": "train",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_pin_t4.py",
+                  "/kaggle/working/case69_round4_fullcuda_20261127",
+                  "GPU-8104ea1a-1e28-b33d-d34d-005b061bb197",
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_fullcuda_runner.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_SINGLE_S_INDEPENDENT_s133261260.json"
+                ],
+                "started_unix": 1795713923.2882767,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 546,
+                "finished_unix": 1795718199.0073001
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/runs/R4_development_SINGLE_S_INDEPENDENT_s133261260/run_result.json",
+                "sha256": "d69a350990f0b32a234a24d972f6b4ebfec987f0788a8658211f0438cd391c80",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "evaluate": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795718200.1982408,
+              "pid": 3899,
+              "process_token": "602974",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_S_INDEPENDENT_s133261260/evaluate/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_S_INDEPENDENT_s133261260/evaluate/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_S_INDEPENDENT_s133261260/evaluate/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_development_SINGLE_S_INDEPENDENT_s133261260",
+                "step": "evaluate",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/round4_evaluate.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_SINGLE_S_INDEPENDENT_s133261260.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_development_SINGLE_S_INDEPENDENT_s133261260"
+                ],
+                "started_unix": 1795718200.301739,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 3902,
+                "finished_unix": 1795718676.9191191
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_development_SINGLE_S_INDEPENDENT_s133261260/evaluation_summary.json",
+                "sha256": "2acf597d9784f70079d4c29fb992fd2214a951e7da9e771662f2bcf5fe70df24",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "backup": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795718677.5719137,
+              "pid": 4898,
+              "process_token": "650712",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_S_INDEPENDENT_s133261260/backup/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_S_INDEPENDENT_s133261260/backup/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_S_INDEPENDENT_s133261260/backup/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_development_SINGLE_S_INDEPENDENT_s133261260",
+                "step": "backup",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_round4_backups.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_SINGLE_S_INDEPENDENT_s133261260.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_development_SINGLE_S_INDEPENDENT_s133261260"
+                ],
+                "started_unix": 1795718677.7710185,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 4899,
+                "finished_unix": 1795718702.7826436
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_development_SINGLE_S_INDEPENDENT_s133261260/backup_receipt.json",
+                "sha256": "d15d5095584f3658af98c00bd872cb2eb69c5c85e863daa9b687d2eeb7a593bc",
+                "scientific_valid": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "R4_development_TWIN_ANCHOR_s133261260": {
+      "job_path": "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_TWIN_ANCHOR_s133261260.json",
+      "job_sha256": "6df9b9bf51224062919cb6a9d0ffc62d7d4afd3af7d03e2bee30ed312f82e021",
+      "stage": "development",
+      "status": "COMPLETED",
+      "step_index": 3,
+      "scientific_valid": true,
+      "steps": {
+        "train": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795717109.4388707,
+              "pid": 2459,
+              "process_token": "493898",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_ANCHOR_s133261260/train/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_ANCHOR_s133261260/train/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_ANCHOR_s133261260/train/attempt_01/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_development_TWIN_ANCHOR_s133261260",
+                "step": "train",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_pin_t4.py",
+                  "/kaggle/working/case69_round4_fullcuda_20261127",
+                  "GPU-06e740ae-9d03-8d6f-c064-be5f3fbaf9e9",
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_fullcuda_runner.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_TWIN_ANCHOR_s133261260.json"
+                ],
+                "started_unix": 1795717109.5214832,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 2460,
+                "finished_unix": 1795724367.598479
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/runs/R4_development_TWIN_ANCHOR_s133261260/run_result.json",
+                "sha256": "580764243da006f6a502df334b0afeb5f8180e0d5f3c8211afb5bba25097cd56",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "evaluate": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795724369.2837386,
+              "pid": 10384,
+              "process_token": "1219883",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_ANCHOR_s133261260/evaluate/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_ANCHOR_s133261260/evaluate/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_ANCHOR_s133261260/evaluate/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_development_TWIN_ANCHOR_s133261260",
+                "step": "evaluate",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/round4_evaluate.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_TWIN_ANCHOR_s133261260.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_development_TWIN_ANCHOR_s133261260"
+                ],
+                "started_unix": 1795724369.4538434,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 10385,
+                "finished_unix": 1795725240.483165
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_development_TWIN_ANCHOR_s133261260/evaluation_summary.json",
+                "sha256": "f72a50023c4c3d055307980df46b96bc073906403e8457064755ae1f3870bfe8",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "backup": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795725241.5404947,
+              "pid": 10437,
+              "process_token": "1307109",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_ANCHOR_s133261260/backup/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_ANCHOR_s133261260/backup/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_ANCHOR_s133261260/backup/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_development_TWIN_ANCHOR_s133261260",
+                "step": "backup",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_round4_backups.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_TWIN_ANCHOR_s133261260.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_development_TWIN_ANCHOR_s133261260"
+                ],
+                "started_unix": 1795725241.6904895,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 10438,
+                "finished_unix": 1795725347.5926423
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_development_TWIN_ANCHOR_s133261260/backup_receipt.json",
+                "sha256": "992aea2f2482a4586e10848858d8c23a6e71902214623bf77667753755a5a4a7",
+                "scientific_valid": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "R4_development_TWIN_S_INDEPENDENT_s133261260": {
+      "job_path": "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_TWIN_S_INDEPENDENT_s133261260.json",
+      "job_sha256": "2a69333c8a3a83787b7ce4c0694eca7b14e12f7055567ebee99155b6889c60b1",
+      "stage": "development",
+      "status": "COMPLETED",
+      "step_index": 3,
+      "scientific_valid": true,
+      "steps": {
+        "train": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795718200.2123244,
+              "pid": 3900,
+              "process_token": "602976",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_S_INDEPENDENT_s133261260/train/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_S_INDEPENDENT_s133261260/train/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_S_INDEPENDENT_s133261260/train/attempt_01/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_development_TWIN_S_INDEPENDENT_s133261260",
+                "step": "train",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_pin_t4.py",
+                  "/kaggle/working/case69_round4_fullcuda_20261127",
+                  "GPU-8104ea1a-1e28-b33d-d34d-005b061bb197",
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_fullcuda_runner.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_TWIN_S_INDEPENDENT_s133261260.json"
+                ],
+                "started_unix": 1795718200.292225,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 3901,
+                "finished_unix": 1795728349.2400699
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/runs/R4_development_TWIN_S_INDEPENDENT_s133261260/run_result.json",
+                "sha256": "c64809faa49875d65daea0215965ef1f3753338b529a94577e5b7410ffeff18d",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "evaluate": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795728350.0946622,
+              "pid": 12964,
+              "process_token": "1617964",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_S_INDEPENDENT_s133261260/evaluate/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_S_INDEPENDENT_s133261260/evaluate/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_S_INDEPENDENT_s133261260/evaluate/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_development_TWIN_S_INDEPENDENT_s133261260",
+                "step": "evaluate",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/round4_evaluate.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_TWIN_S_INDEPENDENT_s133261260.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_development_TWIN_S_INDEPENDENT_s133261260"
+                ],
+                "started_unix": 1795728350.207429,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 12965,
+                "finished_unix": 1795728792.5657096
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_development_TWIN_S_INDEPENDENT_s133261260/evaluation_summary.json",
+                "sha256": "4dd6f9edd2c9bbdeb339d974b15ec397e8b0de10b024645997eee8789b99201c",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "backup": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795728792.815622,
+              "pid": 14378,
+              "process_token": "1662236",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_S_INDEPENDENT_s133261260/backup/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_S_INDEPENDENT_s133261260/backup/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_S_INDEPENDENT_s133261260/backup/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_development_TWIN_S_INDEPENDENT_s133261260",
+                "step": "backup",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_round4_backups.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_TWIN_S_INDEPENDENT_s133261260.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_development_TWIN_S_INDEPENDENT_s133261260"
+                ],
+                "started_unix": 1795728792.8870804,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 14379,
+                "finished_unix": 1795728942.8424377
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_development_TWIN_S_INDEPENDENT_s133261260/backup_receipt.json",
+                "sha256": "07de687fdd9d4104156a97216ccfc9bfa2e58c34b33b37365422b77aea2d16be",
+                "scientific_valid": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "R4_development_SINGLE_ANCHOR_s447868312": {
+      "job_path": "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_SINGLE_ANCHOR_s447868312.json",
+      "job_sha256": "bf1628f42f11f657bdef3ed338c0a953dae9b35a6861a40017f84642e50746d1",
+      "stage": "development",
+      "status": "COMPLETED",
+      "step_index": 3,
+      "scientific_valid": true,
+      "steps": {
+        "train": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795718606.7785807,
+              "pid": 4660,
+              "process_token": "643633",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_ANCHOR_s447868312/train/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_ANCHOR_s447868312/train/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_ANCHOR_s447868312/train/attempt_01/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_development_SINGLE_ANCHOR_s447868312",
+                "step": "train",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_pin_t4.py",
+                  "/kaggle/working/case69_round4_fullcuda_20261127",
+                  "GPU-8104ea1a-1e28-b33d-d34d-005b061bb197",
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_fullcuda_runner.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_SINGLE_ANCHOR_s447868312.json"
+                ],
+                "started_unix": 1795718606.96265,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 4668,
+                "finished_unix": 1795726040.182489
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/runs/R4_development_SINGLE_ANCHOR_s447868312/run_result.json",
+                "sha256": "f43ef9c450f6f35a8b5bfb0d64e81f50448b353c8599c490f889b9621016fec4",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "evaluate": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795726040.5271475,
+              "pid": 11485,
+              "process_token": "1387008",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_ANCHOR_s447868312/evaluate/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_ANCHOR_s447868312/evaluate/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_ANCHOR_s447868312/evaluate/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_development_SINGLE_ANCHOR_s447868312",
+                "step": "evaluate",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/round4_evaluate.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_SINGLE_ANCHOR_s447868312.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_development_SINGLE_ANCHOR_s447868312"
+                ],
+                "started_unix": 1795726040.746815,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 11486,
+                "finished_unix": 1795726797.398482
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_development_SINGLE_ANCHOR_s447868312/evaluation_summary.json",
+                "sha256": "9724bc468cf879abaf424b5d1c2775a532a87b482263564d3be9b3a2d4791162",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "backup": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795726797.6075757,
+              "pid": 12765,
+              "process_token": "1462716",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_ANCHOR_s447868312/backup/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_ANCHOR_s447868312/backup/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_ANCHOR_s447868312/backup/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_development_SINGLE_ANCHOR_s447868312",
+                "step": "backup",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_round4_backups.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_SINGLE_ANCHOR_s447868312.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_development_SINGLE_ANCHOR_s447868312"
+                ],
+                "started_unix": 1795726797.811539,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 12766,
+                "finished_unix": 1795726855.990306
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_development_SINGLE_ANCHOR_s447868312/backup_receipt.json",
+                "sha256": "3fe483c3659b1ba886066a071fd2e36bb693fc08481ea0fc038ea4ba6105cf62",
+                "scientific_valid": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "R4_development_SINGLE_S_INDEPENDENT_s447868312": {
+      "job_path": "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_SINGLE_S_INDEPENDENT_s447868312.json",
+      "job_sha256": "d9572a646b702b90f77448e585b795371e038a6dfdc90f1e6a72b3eb7ba053a5",
+      "stage": "development",
+      "status": "COMPLETED",
+      "step_index": 3,
+      "scientific_valid": true,
+      "steps": {
+        "train": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795718606.805866,
+              "pid": 4661,
+              "process_token": "643635",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_S_INDEPENDENT_s447868312/train/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_S_INDEPENDENT_s447868312/train/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_S_INDEPENDENT_s447868312/train/attempt_01/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_development_SINGLE_S_INDEPENDENT_s447868312",
+                "step": "train",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_pin_t4.py",
+                  "/kaggle/working/case69_round4_fullcuda_20261127",
+                  "GPU-06e740ae-9d03-8d6f-c064-be5f3fbaf9e9",
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_fullcuda_runner.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_SINGLE_S_INDEPENDENT_s447868312.json"
+                ],
+                "started_unix": 1795718606.9864924,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 4669,
+                "finished_unix": 1795727884.8792791
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/runs/R4_development_SINGLE_S_INDEPENDENT_s447868312/run_result.json",
+                "sha256": "50903c98e77e35c471582710fc63cab7feab2b1ed299eb3e6c7a8ffde310f77e",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "evaluate": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795727886.7385635,
+              "pid": 12960,
+              "process_token": "1571629",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_S_INDEPENDENT_s447868312/evaluate/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_S_INDEPENDENT_s447868312/evaluate/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_S_INDEPENDENT_s447868312/evaluate/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_development_SINGLE_S_INDEPENDENT_s447868312",
+                "step": "evaluate",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/round4_evaluate.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_SINGLE_S_INDEPENDENT_s447868312.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_development_SINGLE_S_INDEPENDENT_s447868312"
+                ],
+                "started_unix": 1795727886.849704,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 12961,
+                "finished_unix": 1795728468.2906642
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_development_SINGLE_S_INDEPENDENT_s447868312/evaluation_summary.json",
+                "sha256": "e0a4a08868e2236ed6127ffd16f7b5fa9ee96f16ac49129cfa752907bc571ea6",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "backup": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795728469.8032131,
+              "pid": 13258,
+              "process_token": "1629935",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_S_INDEPENDENT_s447868312/backup/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_S_INDEPENDENT_s447868312/backup/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_SINGLE_S_INDEPENDENT_s447868312/backup/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_development_SINGLE_S_INDEPENDENT_s447868312",
+                "step": "backup",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_round4_backups.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_SINGLE_S_INDEPENDENT_s447868312.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_development_SINGLE_S_INDEPENDENT_s447868312"
+                ],
+                "started_unix": 1795728469.9224904,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 13265,
+                "finished_unix": 1795728562.5235631
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_development_SINGLE_S_INDEPENDENT_s447868312/backup_receipt.json",
+                "sha256": "310f9123fab4390305ab30734669ae033dff8cd50d94a4feab421b2271bf6e3c",
+                "scientific_valid": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "R4_development_TWIN_ANCHOR_s447868312": {
+      "job_path": "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_TWIN_ANCHOR_s447868312.json",
+      "job_sha256": "779920745943904537056b4507bfbcae580e39f5e98316f61dc26c8db0206058",
+      "stage": "development",
+      "status": "COMPLETED",
+      "step_index": 3,
+      "scientific_valid": true,
+      "steps": {
+        "train": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795719596.1544948,
+              "pid": 5317,
+              "process_token": "742570",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_ANCHOR_s447868312/train/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_ANCHOR_s447868312/train/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_ANCHOR_s447868312/train/attempt_01/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_development_TWIN_ANCHOR_s447868312",
+                "step": "train",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_pin_t4.py",
+                  "/kaggle/working/case69_round4_fullcuda_20261127",
+                  "GPU-8104ea1a-1e28-b33d-d34d-005b061bb197",
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_fullcuda_runner.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_TWIN_ANCHOR_s447868312.json"
+                ],
+                "started_unix": 1795719596.3747754,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 5319,
+                "finished_unix": 1795728023.0415416
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/runs/R4_development_TWIN_ANCHOR_s447868312/run_result.json",
+                "sha256": "aa2f7b0313cafb365b93e45e5ae1bc873fe803bf76ff00ff74f35b9283dddc10",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "evaluate": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795728024.659608,
+              "pid": 12962,
+              "process_token": "1585421",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_ANCHOR_s447868312/evaluate/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_ANCHOR_s447868312/evaluate/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_ANCHOR_s447868312/evaluate/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_development_TWIN_ANCHOR_s447868312",
+                "step": "evaluate",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/round4_evaluate.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_TWIN_ANCHOR_s447868312.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_development_TWIN_ANCHOR_s447868312"
+                ],
+                "started_unix": 1795728024.7647588,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 12963,
+                "finished_unix": 1795728581.5283766
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_development_TWIN_ANCHOR_s447868312/evaluation_summary.json",
+                "sha256": "16a1cee995ac25e551fe322eac87a0c1831ae5cf17728783bbd82f06e0100788",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "backup": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795728582.6689265,
+              "pid": 13692,
+              "process_token": "1641221",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_ANCHOR_s447868312/backup/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_ANCHOR_s447868312/backup/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_ANCHOR_s447868312/backup/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_development_TWIN_ANCHOR_s447868312",
+                "step": "backup",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_round4_backups.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_TWIN_ANCHOR_s447868312.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_development_TWIN_ANCHOR_s447868312"
+                ],
+                "started_unix": 1795728582.7665854,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 13693,
+                "finished_unix": 1795728772.14339
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_development_TWIN_ANCHOR_s447868312/backup_receipt.json",
+                "sha256": "6315db5f496c9ca3be8a597e9d8388f9c8229a920c08f9145c950119e4435c45",
+                "scientific_valid": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "R4_development_TWIN_S_INDEPENDENT_s447868312": {
+      "job_path": "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_TWIN_S_INDEPENDENT_s447868312.json",
+      "job_sha256": "a6b2cbb36331ab13ce83c3383fa0b764a6b32aa9f29efe39d7c23322b8a5c0ee",
+      "stage": "development",
+      "status": "COMPLETED",
+      "step_index": 3,
+      "scientific_valid": true,
+      "steps": {
+        "train": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795719596.1855307,
+              "pid": 5318,
+              "process_token": "742573",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_S_INDEPENDENT_s447868312/train/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_S_INDEPENDENT_s447868312/train/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_S_INDEPENDENT_s447868312/train/attempt_01/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_development_TWIN_S_INDEPENDENT_s447868312",
+                "step": "train",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_pin_t4.py",
+                  "/kaggle/working/case69_round4_fullcuda_20261127",
+                  "GPU-06e740ae-9d03-8d6f-c064-be5f3fbaf9e9",
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_fullcuda_runner.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_TWIN_S_INDEPENDENT_s447868312.json"
+                ],
+                "started_unix": 1795719596.3904865,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 5320,
+                "finished_unix": 1795729229.4573994
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/runs/R4_development_TWIN_S_INDEPENDENT_s447868312/run_result.json",
+                "sha256": "e30b54869108e9e4d8ee8454c08be36d4afb6b06dd7df688a5934038844b6cf5",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "evaluate": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795729231.073793,
+              "pid": 15272,
+              "process_token": "1706062",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_S_INDEPENDENT_s447868312/evaluate/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_S_INDEPENDENT_s447868312/evaluate/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_S_INDEPENDENT_s447868312/evaluate/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_development_TWIN_S_INDEPENDENT_s447868312",
+                "step": "evaluate",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/round4_evaluate.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_TWIN_S_INDEPENDENT_s447868312.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_development_TWIN_S_INDEPENDENT_s447868312"
+                ],
+                "started_unix": 1795729231.140025,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 15273,
+                "finished_unix": 1795729531.705088
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_development_TWIN_S_INDEPENDENT_s447868312/evaluation_summary.json",
+                "sha256": "d7c3ab6af8af27409bb6a8d1b4543a2f88ca1b4015b9c2286ee223703c685de7",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "backup": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795729532.5344808,
+              "pid": 15274,
+              "process_token": "1736208",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_S_INDEPENDENT_s447868312/backup/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_S_INDEPENDENT_s447868312/backup/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_development_TWIN_S_INDEPENDENT_s447868312/backup/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_development_TWIN_S_INDEPENDENT_s447868312",
+                "step": "backup",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_round4_backups.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/development/jobs/R4_development_TWIN_S_INDEPENDENT_s447868312.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_development_TWIN_S_INDEPENDENT_s447868312"
+                ],
+                "started_unix": 1795729532.6002614,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 15275,
+                "finished_unix": 1795729614.7182949
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_development_TWIN_S_INDEPENDENT_s447868312/backup_receipt.json",
+                "sha256": "f9435607742d83b4b24cfa1f52a5e1151fd15e1cd6b1960157e562a7da82fd2b",
+                "scientific_valid": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "R4_confirmation_SINGLE_ANCHOR_s286378712": {
+      "job_path": "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_ANCHOR_s286378712.json",
+      "job_sha256": "c604a4b1e4d6c8fa684c19b2dc63498e1e38ef831196c122115450e84a1682be",
+      "stage": "confirmation",
+      "status": "COMPLETED",
+      "step_index": 3,
+      "scientific_valid": true,
+      "steps": {
+        "train": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795729627.0445974,
+              "pid": 15639,
+              "process_token": "1745659",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s286378712/train/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s286378712/train/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s286378712/train/attempt_01/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_SINGLE_ANCHOR_s286378712",
+                "step": "train",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_pin_t4.py",
+                  "/kaggle/working/case69_round4_fullcuda_20261127",
+                  "GPU-8104ea1a-1e28-b33d-d34d-005b061bb197",
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_fullcuda_runner.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_ANCHOR_s286378712.json"
+                ],
+                "started_unix": 1795729627.1264684,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 15643,
+                "finished_unix": 1795740085.9235551
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/runs/R4_confirmation_SINGLE_ANCHOR_s286378712/run_result.json",
+                "sha256": "0b0e5f6c0482295a90e86c9a0da79b571e8fff56c08ff9b4cf586fbffacdb629",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "evaluate": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795740086.1665595,
+              "pid": 26638,
+              "process_token": "2791573",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s286378712/evaluate/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s286378712/evaluate/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s286378712/evaluate/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_SINGLE_ANCHOR_s286378712",
+                "step": "evaluate",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/round4_evaluate.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_ANCHOR_s286378712.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_confirmation_SINGLE_ANCHOR_s286378712"
+                ],
+                "started_unix": 1795740086.4710948,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 26639,
+                "finished_unix": 1795745493.7548466
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_confirmation_SINGLE_ANCHOR_s286378712/evaluation_summary.json",
+                "sha256": "51eaab2ed9d406407800855b4e4d5b7c18dcf9006976e5ed0616a6396fcadffb",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "backup": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795745494.4545307,
+              "pid": 30435,
+              "process_token": "3332402",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s286378712/backup/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s286378712/backup/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s286378712/backup/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_SINGLE_ANCHOR_s286378712",
+                "step": "backup",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_round4_backups.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_ANCHOR_s286378712.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_confirmation_SINGLE_ANCHOR_s286378712"
+                ],
+                "started_unix": 1795745494.7165844,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 30436,
+                "finished_unix": 1795745531.7868297
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_confirmation_SINGLE_ANCHOR_s286378712/backup_receipt.json",
+                "sha256": "3595a9e1ecf5d21b807ab69fae4d764eb12d47e4da8eb1f3972c19abc79878c6",
+                "scientific_valid": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "R4_confirmation_SINGLE_S_INDEPENDENT_s286378712": {
+      "job_path": "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_S_INDEPENDENT_s286378712.json",
+      "job_sha256": "6e30ec797c94be9ce7ce4b6518ec12c12622b7b2b5da8c6b6ec0fa6e84f760d1",
+      "stage": "confirmation",
+      "status": "COMPLETED",
+      "step_index": 3,
+      "scientific_valid": true,
+      "steps": {
+        "train": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795729627.0597348,
+              "pid": 15640,
+              "process_token": "1745661",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s286378712/train/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s286378712/train/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s286378712/train/attempt_01/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_SINGLE_S_INDEPENDENT_s286378712",
+                "step": "train",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_pin_t4.py",
+                  "/kaggle/working/case69_round4_fullcuda_20261127",
+                  "GPU-06e740ae-9d03-8d6f-c064-be5f3fbaf9e9",
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_fullcuda_runner.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_S_INDEPENDENT_s286378712.json"
+                ],
+                "started_unix": 1795729627.1765006,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 15646,
+                "finished_unix": 1795743769.5455472
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/runs/R4_confirmation_SINGLE_S_INDEPENDENT_s286378712/run_result.json",
+                "sha256": "a0507f42ddc543a9d584c38cd7faaf78088035a95b890e697bdb6e8e934b3de0",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "evaluate": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795743771.0709116,
+              "pid": 29363,
+              "process_token": "3160063",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s286378712/evaluate/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s286378712/evaluate/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s286378712/evaluate/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_SINGLE_S_INDEPENDENT_s286378712",
+                "step": "evaluate",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/round4_evaluate.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_S_INDEPENDENT_s286378712.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_confirmation_SINGLE_S_INDEPENDENT_s286378712"
+                ],
+                "started_unix": 1795743771.3236055,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 29364,
+                "finished_unix": 1795749123.419477
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_confirmation_SINGLE_S_INDEPENDENT_s286378712/evaluation_summary.json",
+                "sha256": "92d46bc33516d1f3e81603edb48a45a06e98198d14d488a79d09147988037a44",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "backup": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795749123.7313232,
+              "pid": 32384,
+              "process_token": "3695329",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s286378712/backup/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s286378712/backup/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s286378712/backup/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_SINGLE_S_INDEPENDENT_s286378712",
+                "step": "backup",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_round4_backups.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_S_INDEPENDENT_s286378712.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_confirmation_SINGLE_S_INDEPENDENT_s286378712"
+                ],
+                "started_unix": 1795749123.9627535,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 32385,
+                "finished_unix": 1795749158.7324448
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_confirmation_SINGLE_S_INDEPENDENT_s286378712/backup_receipt.json",
+                "sha256": "8be9bc946c566c282cefab3d5a285751bbb63edd21872ba5dfeae49bc1df2f67",
+                "scientific_valid": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "R4_confirmation_TWIN_ANCHOR_s286378712": {
+      "job_path": "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_ANCHOR_s286378712.json",
+      "job_sha256": "bd458eca4a0c0366f08cd10d4dda10496f899539bbd58ab02b21bfc0cd48dbbc",
+      "stage": "confirmation",
+      "status": "COMPLETED",
+      "step_index": 3,
+      "scientific_valid": true,
+      "steps": {
+        "train": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795729627.0794926,
+              "pid": 15641,
+              "process_token": "1745663",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s286378712/train/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s286378712/train/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s286378712/train/attempt_01/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_TWIN_ANCHOR_s286378712",
+                "step": "train",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_pin_t4.py",
+                  "/kaggle/working/case69_round4_fullcuda_20261127",
+                  "GPU-8104ea1a-1e28-b33d-d34d-005b061bb197",
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_fullcuda_runner.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_ANCHOR_s286378712.json"
+                ],
+                "started_unix": 1795729627.1764994,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 15645,
+                "finished_unix": 1795742245.6107814
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/runs/R4_confirmation_TWIN_ANCHOR_s286378712/run_result.json",
+                "sha256": "35e93971c45684dabea8deda4fba2d862717cff12999e85045274386a16634ae",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "evaluate": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795742245.9416606,
+              "pid": 27516,
+              "process_token": "3007550",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s286378712/evaluate/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s286378712/evaluate/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s286378712/evaluate/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_TWIN_ANCHOR_s286378712",
+                "step": "evaluate",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/round4_evaluate.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_ANCHOR_s286378712.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_confirmation_TWIN_ANCHOR_s286378712"
+                ],
+                "started_unix": 1795742246.199572,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 27517,
+                "finished_unix": 1795747691.0064988
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_confirmation_TWIN_ANCHOR_s286378712/evaluation_summary.json",
+                "sha256": "db9b042eb2930e73e851ef1545415419daa68244575f9f24a6f2ecf8a93cf797",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "backup": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795747692.0145347,
+              "pid": 31949,
+              "process_token": "3552157",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s286378712/backup/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s286378712/backup/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s286378712/backup/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_TWIN_ANCHOR_s286378712",
+                "step": "backup",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_round4_backups.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_ANCHOR_s286378712.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_confirmation_TWIN_ANCHOR_s286378712"
+                ],
+                "started_unix": 1795747692.3742332,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 31950,
+                "finished_unix": 1795747730.371458
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_confirmation_TWIN_ANCHOR_s286378712/backup_receipt.json",
+                "sha256": "7b6ac55e4b085a21a1b22ce89444663dd4ee1a045da88ea20ef5f1576cfb92ca",
+                "scientific_valid": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "R4_confirmation_TWIN_S_INDEPENDENT_s286378712": {
+      "job_path": "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_S_INDEPENDENT_s286378712.json",
+      "job_sha256": "1aff658456c9167bd24e4a6b5c67735c48256195e1caf0788a0fac90aac3f83e",
+      "stage": "confirmation",
+      "status": "COMPLETED",
+      "step_index": 3,
+      "scientific_valid": true,
+      "steps": {
+        "train": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795729627.0998652,
+              "pid": 15642,
+              "process_token": "1745665",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s286378712/train/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s286378712/train/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s286378712/train/attempt_01/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_TWIN_S_INDEPENDENT_s286378712",
+                "step": "train",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_pin_t4.py",
+                  "/kaggle/working/case69_round4_fullcuda_20261127",
+                  "GPU-06e740ae-9d03-8d6f-c064-be5f3fbaf9e9",
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_fullcuda_runner.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_S_INDEPENDENT_s286378712.json"
+                ],
+                "started_unix": 1795729627.2154794,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 15649,
+                "finished_unix": 1795746093.742438
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/runs/R4_confirmation_TWIN_S_INDEPENDENT_s286378712/run_result.json",
+                "sha256": "f16b39bbee72e1e96a46b3971c8de6ad56209e86fab6f0985fe7fce82c786c3e",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "evaluate": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795746095.3605585,
+              "pid": 30813,
+              "process_token": "3392492",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s286378712/evaluate/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s286378712/evaluate/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s286378712/evaluate/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_TWIN_S_INDEPENDENT_s286378712",
+                "step": "evaluate",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/round4_evaluate.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_S_INDEPENDENT_s286378712.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_confirmation_TWIN_S_INDEPENDENT_s286378712"
+                ],
+                "started_unix": 1795746095.6461074,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 30814,
+                "finished_unix": 1795750639.0654657
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_confirmation_TWIN_S_INDEPENDENT_s286378712/evaluation_summary.json",
+                "sha256": "396a8ad0ed4385cdf2d5b14f7c87141589b75e99418cf7695c7fb61cc19e1248",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "backup": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795750639.2365458,
+              "pid": 34434,
+              "process_token": "3846880",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s286378712/backup/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s286378712/backup/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s286378712/backup/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_TWIN_S_INDEPENDENT_s286378712",
+                "step": "backup",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_round4_backups.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_S_INDEPENDENT_s286378712.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_confirmation_TWIN_S_INDEPENDENT_s286378712"
+                ],
+                "started_unix": 1795750639.3895407,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 34435,
+                "finished_unix": 1795750668.7277968
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_confirmation_TWIN_S_INDEPENDENT_s286378712/backup_receipt.json",
+                "sha256": "def54e7ead441e3bf50544a6d5e0f0e29e88b166afd9b5f7fb45b035b50e0098",
+                "scientific_valid": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "R4_confirmation_SINGLE_ANCHOR_s801319249": {
+      "job_path": "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_ANCHOR_s801319249.json",
+      "job_sha256": "27e1640766249f46b0fa8fd0bf70ad7baaf4b9f2a25ce2954bd5581a15671811",
+      "stage": "confirmation",
+      "status": "COMPLETED",
+      "step_index": 3,
+      "scientific_valid": true,
+      "steps": {
+        "train": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795729627.128758,
+              "pid": 15644,
+              "process_token": "1745668",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s801319249/train/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s801319249/train/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s801319249/train/attempt_01/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_SINGLE_ANCHOR_s801319249",
+                "step": "train",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_pin_t4.py",
+                  "/kaggle/working/case69_round4_fullcuda_20261127",
+                  "GPU-06e740ae-9d03-8d6f-c064-be5f3fbaf9e9",
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_fullcuda_runner.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_ANCHOR_s801319249.json"
+                ],
+                "started_unix": 1795729627.3366706,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 15655,
+                "finished_unix": 1795739995.9004745
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/runs/R4_confirmation_SINGLE_ANCHOR_s801319249/run_result.json",
+                "sha256": "4aac5c1022bac2413565c4308288a40950ce73a8e4a4e324250332d20d48e1ac",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "evaluate": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795739996.215487,
+              "pid": 26435,
+              "process_token": "2782577",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s801319249/evaluate/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s801319249/evaluate/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s801319249/evaluate/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_SINGLE_ANCHOR_s801319249",
+                "step": "evaluate",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/round4_evaluate.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_ANCHOR_s801319249.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_confirmation_SINGLE_ANCHOR_s801319249"
+                ],
+                "started_unix": 1795739996.5415456,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 26436,
+                "finished_unix": 1795745366.8884068
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_confirmation_SINGLE_ANCHOR_s801319249/evaluation_summary.json",
+                "sha256": "23f1da79b49ea18c53fd946d49105f4b2e3e86532b755e1bee23bf85e922dc64",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "backup": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795745368.0125895,
+              "pid": 30074,
+              "process_token": "3319758",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s801319249/backup/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s801319249/backup/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s801319249/backup/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_SINGLE_ANCHOR_s801319249",
+                "step": "backup",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_round4_backups.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_ANCHOR_s801319249.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_confirmation_SINGLE_ANCHOR_s801319249"
+                ],
+                "started_unix": 1795745368.3495872,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 30077,
+                "finished_unix": 1795745406.6674476
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_confirmation_SINGLE_ANCHOR_s801319249/backup_receipt.json",
+                "sha256": "b53711b0a17860ce1785517c5b595f0518e1f7a9594f1b67f184b16ff2df0817",
+                "scientific_valid": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "R4_confirmation_SINGLE_S_INDEPENDENT_s801319249": {
+      "job_path": "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_S_INDEPENDENT_s801319249.json",
+      "job_sha256": "e65fb4438fc128b29b77919a0dcf8959ecf6c5986cc9a1aad538908eab00e1d7",
+      "stage": "confirmation",
+      "status": "COMPLETED",
+      "step_index": 3,
+      "scientific_valid": true,
+      "steps": {
+        "train": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795729627.173541,
+              "pid": 15648,
+              "process_token": "1745673",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s801319249/train/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s801319249/train/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s801319249/train/attempt_01/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_SINGLE_S_INDEPENDENT_s801319249",
+                "step": "train",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_pin_t4.py",
+                  "/kaggle/working/case69_round4_fullcuda_20261127",
+                  "GPU-8104ea1a-1e28-b33d-d34d-005b061bb197",
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_fullcuda_runner.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_S_INDEPENDENT_s801319249.json"
+                ],
+                "started_unix": 1795729627.3591385,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 15656,
+                "finished_unix": 1795743818.5360699
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/runs/R4_confirmation_SINGLE_S_INDEPENDENT_s801319249/run_result.json",
+                "sha256": "eb598e455cf5c8aaebbd39e15eec66ff04f34391c8a9f024e196a5d13a57a946",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "evaluate": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795743819.9227667,
+              "pid": 29365,
+              "process_token": "3164948",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s801319249/evaluate/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s801319249/evaluate/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s801319249/evaluate/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_SINGLE_S_INDEPENDENT_s801319249",
+                "step": "evaluate",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/round4_evaluate.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_S_INDEPENDENT_s801319249.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_confirmation_SINGLE_S_INDEPENDENT_s801319249"
+                ],
+                "started_unix": 1795743820.1878128,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 29366,
+                "finished_unix": 1795749150.2774916
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_confirmation_SINGLE_S_INDEPENDENT_s801319249/evaluation_summary.json",
+                "sha256": "47a5e41db0822cea765ad486165299f445c608ccced8f5789c51f9ad55bea13e",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "backup": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795749152.3369558,
+              "pid": 32454,
+              "process_token": "3698189",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s801319249/backup/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s801319249/backup/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s801319249/backup/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_SINGLE_S_INDEPENDENT_s801319249",
+                "step": "backup",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_round4_backups.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_S_INDEPENDENT_s801319249.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_confirmation_SINGLE_S_INDEPENDENT_s801319249"
+                ],
+                "started_unix": 1795749152.535944,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 32455,
+                "finished_unix": 1795749184.794748
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_confirmation_SINGLE_S_INDEPENDENT_s801319249/backup_receipt.json",
+                "sha256": "5a060ed4e1141e9c57f3d55fd7a6909a5002d885b66fa0e7f9e5e9cf64d442e7",
+                "scientific_valid": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "R4_confirmation_TWIN_ANCHOR_s801319249": {
+      "job_path": "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_ANCHOR_s801319249.json",
+      "job_sha256": "c73eb9228574f972912d2600fde1591c7433ad085bfc284dd751674b3e021c4b",
+      "stage": "confirmation",
+      "status": "COMPLETED",
+      "step_index": 3,
+      "scientific_valid": true,
+      "steps": {
+        "train": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795729627.2225857,
+              "pid": 15651,
+              "process_token": "1745678",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s801319249/train/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s801319249/train/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s801319249/train/attempt_01/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_TWIN_ANCHOR_s801319249",
+                "step": "train",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_pin_t4.py",
+                  "/kaggle/working/case69_round4_fullcuda_20261127",
+                  "GPU-06e740ae-9d03-8d6f-c064-be5f3fbaf9e9",
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_fullcuda_runner.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_ANCHOR_s801319249.json"
+                ],
+                "started_unix": 1795729627.4424996,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 15658,
+                "finished_unix": 1795742092.9070761
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/runs/R4_confirmation_TWIN_ANCHOR_s801319249/run_result.json",
+                "sha256": "1136886f9e6f6d70728dde76dfc5f564a8ce40deba0c73fbfcaf69d39291668e",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "evaluate": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795742093.4494967,
+              "pid": 27187,
+              "process_token": "2992301",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s801319249/evaluate/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s801319249/evaluate/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s801319249/evaluate/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_TWIN_ANCHOR_s801319249",
+                "step": "evaluate",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/round4_evaluate.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_ANCHOR_s801319249.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_confirmation_TWIN_ANCHOR_s801319249"
+                ],
+                "started_unix": 1795742093.6959257,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 27190,
+                "finished_unix": 1795747534.1794648
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_confirmation_TWIN_ANCHOR_s801319249/evaluation_summary.json",
+                "sha256": "195712db82c1c58f2a9cb1d6a328ddb9a35faa3785299cb0321102fafdca07a7",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "backup": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795747534.943581,
+              "pid": 31428,
+              "process_token": "3536451",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s801319249/backup/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s801319249/backup/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s801319249/backup/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_TWIN_ANCHOR_s801319249",
+                "step": "backup",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_round4_backups.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_ANCHOR_s801319249.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_confirmation_TWIN_ANCHOR_s801319249"
+                ],
+                "started_unix": 1795747535.2647843,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 31429,
+                "finished_unix": 1795747573.7374477
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_confirmation_TWIN_ANCHOR_s801319249/backup_receipt.json",
+                "sha256": "05f50c8eac4bfd2f581144c304814873289d45f4ae38f64559e223ecdc3d4ba7",
+                "scientific_valid": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "R4_confirmation_TWIN_S_INDEPENDENT_s801319249": {
+      "job_path": "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_S_INDEPENDENT_s801319249.json",
+      "job_sha256": "5011835a0ab1d774e1be21e6c87d5a8c3163d2f83c4c1a66cf1c25426aa69e64",
+      "stage": "confirmation",
+      "status": "COMPLETED",
+      "step_index": 3,
+      "scientific_valid": true,
+      "steps": {
+        "train": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795729627.2765074,
+              "pid": 15653,
+              "process_token": "1745683",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s801319249/train/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s801319249/train/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s801319249/train/attempt_01/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_TWIN_S_INDEPENDENT_s801319249",
+                "step": "train",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_pin_t4.py",
+                  "/kaggle/working/case69_round4_fullcuda_20261127",
+                  "GPU-8104ea1a-1e28-b33d-d34d-005b061bb197",
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_fullcuda_runner.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_S_INDEPENDENT_s801319249.json"
+                ],
+                "started_unix": 1795729627.4975436,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 15660,
+                "finished_unix": 1795746089.0305085
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/runs/R4_confirmation_TWIN_S_INDEPENDENT_s801319249/run_result.json",
+                "sha256": "b21583b72013875393fc3b9e3a341f17a423aa64b87406a47e3567e9e7e42762",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "evaluate": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795746089.1988356,
+              "pid": 30811,
+              "process_token": "3391876",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s801319249/evaluate/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s801319249/evaluate/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s801319249/evaluate/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_TWIN_S_INDEPENDENT_s801319249",
+                "step": "evaluate",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/round4_evaluate.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_S_INDEPENDENT_s801319249.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_confirmation_TWIN_S_INDEPENDENT_s801319249"
+                ],
+                "started_unix": 1795746089.4585958,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 30812,
+                "finished_unix": 1795750626.616461
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_confirmation_TWIN_S_INDEPENDENT_s801319249/evaluation_summary.json",
+                "sha256": "b971c8a28e2510605f92b7398ce0105302cda202d472d91be633c7553b195d4e",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "backup": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795750626.9665198,
+              "pid": 34389,
+              "process_token": "3845652",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s801319249/backup/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s801319249/backup/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s801319249/backup/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_TWIN_S_INDEPENDENT_s801319249",
+                "step": "backup",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_round4_backups.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_S_INDEPENDENT_s801319249.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_confirmation_TWIN_S_INDEPENDENT_s801319249"
+                ],
+                "started_unix": 1795750627.0982096,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 34390,
+                "finished_unix": 1795750659.96742
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_confirmation_TWIN_S_INDEPENDENT_s801319249/backup_receipt.json",
+                "sha256": "90b51a4a01fd6a1c269835d3fdc5823767bdf7c9b152ae448e0f7bb1c3d9ddf5",
+                "scientific_valid": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "R4_confirmation_SINGLE_ANCHOR_s1593924192": {
+      "job_path": "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_ANCHOR_s1593924192.json",
+      "job_sha256": "f9b4398ff9f6c33e8bc1fcc86efdd3b6550e3e4f2170d128134976faeed90c4f",
+      "stage": "confirmation",
+      "status": "COMPLETED",
+      "step_index": 3,
+      "scientific_valid": true,
+      "steps": {
+        "train": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795745406.7683177,
+              "pid": 30267,
+              "process_token": "3323633",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s1593924192/train/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s1593924192/train/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s1593924192/train/attempt_01/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "exit_code": null,
+                "status": "PROCESS_LOST_WITHOUT_EXIT_RECEIPT",
+                "finished_unix": 1795763986.050414
+              }
+            },
+            {
+              "attempt": 2,
+              "started_unix": 1795763986.0556173,
+              "pid": 721,
+              "process_token": "202580",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s1593924192/train/attempt_02/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s1593924192/train/attempt_02/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s1593924192/train/attempt_02/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_SINGLE_ANCHOR_s1593924192",
+                "step": "train",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_resume_gpu.py",
+                  "GPU-0472c56b-8952-434a-db35-8fa07610bc65",
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_t4_resume.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_ANCHOR_s1593924192.json",
+                  "--resume"
+                ],
+                "started_unix": 1795763986.1580977,
+                "status": "FAILED",
+                "exit_code": 1,
+                "child_pid": 725,
+                "finished_unix": 1795764008.2820308
+              }
+            },
+            {
+              "attempt": 3,
+              "started_unix": 1795766629.4713905,
+              "pid": 1202,
+              "process_token": "466922",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s1593924192/train/attempt_03/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s1593924192/train/attempt_03/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s1593924192/train/attempt_03/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_SINGLE_ANCHOR_s1593924192",
+                "step": "train",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_resume_gpu.py",
+                  "GPU-0472c56b-8952-434a-db35-8fa07610bc65",
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_t4_resume.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_ANCHOR_s1593924192.json",
+                  "--resume"
+                ],
+                "started_unix": 1795766629.5821817,
+                "status": "FAILED",
+                "exit_code": 1,
+                "child_pid": 1205,
+                "finished_unix": 1795766652.140742
+              }
+            }
+          ],
+          "attempt_limit": 3,
+          "endpoint_receipt": {
+            "path": "/kaggle/working/case69_round4_fullcuda_20261127/runs/R4_confirmation_SINGLE_ANCHOR_s1593924192/run_result.json",
+            "sha256": "e7a76f30646d97900354463cba0101432b94eb2baa707ca05bfa6b7fb7d2b8c0",
+            "scientific_valid": true
+          }
+        },
+        "evaluate": {
+          "status": "COMPLETED",
+          "attempts": [],
+          "endpoint_receipt": {
+            "path": "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_confirmation_SINGLE_ANCHOR_s1593924192/evaluation_summary.json",
+            "sha256": "6a6675461a4da23980cc26dc78060cc69d6f8682c3720f572eca8c010e78cb06",
+            "scientific_valid": true
+          }
+        },
+        "backup": {
+          "status": "COMPLETED",
+          "attempts": [],
+          "endpoint_receipt": {
+            "path": "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_confirmation_SINGLE_ANCHOR_s1593924192/backup_receipt.json",
+            "sha256": "d3b0f322bfdda8d791f2874f31b5ce95890527ffdacdcd87853bfc6012167575",
+            "scientific_valid": true
+          }
+        }
+      },
+      "repair_retries": [
+        {
+          "step": "train",
+          "reason": "User-approved technical retry after verified zero-step receipt failures",
+          "registered_unix": 1795766629.3486564
+        }
+      ],
+      "post_training_completion": {
+        "reason": "An already committed e200 state was finalized and evaluated with zero optimizer calls.",
+        "evidence": "/kaggle/working/case69_round4_fullcuda_20261127/recovery/e200_stage_receipts.json",
+        "evidence_sha256": "088dfaae234c05fce44307c8b8659808e58188c63d4547d525258f9b70b55684",
+        "previous_failed_attempts_preserved": true
+      }
+    },
+    "R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192": {
+      "job_path": "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192.json",
+      "job_sha256": "c9217102fe40cfdd4ec80d2358adfaada519c635e6f28243b634d2da66c5c69d",
+      "stage": "confirmation",
+      "status": "COMPLETED",
+      "step_index": 3,
+      "scientific_valid": true,
+      "steps": {
+        "train": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795745533.268639,
+              "pid": 30654,
+              "process_token": "3336282",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/train/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/train/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/train/attempt_01/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "exit_code": null,
+                "status": "PROCESS_LOST_WITHOUT_EXIT_RECEIPT",
+                "finished_unix": 1795763986.0504591
+              }
+            },
+            {
+              "attempt": 2,
+              "started_unix": 1795763986.073634,
+              "pid": 722,
+              "process_token": "202582",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/train/attempt_02/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/train/attempt_02/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/train/attempt_02/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192",
+                "step": "train",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_resume_gpu.py",
+                  "GPU-afc7eda1-f4a7-8900-de0d-04bd0093d0fd",
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_t4_resume.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192.json",
+                  "--resume"
+                ],
+                "started_unix": 1795763986.180098,
+                "status": "FAILED",
+                "exit_code": 1,
+                "child_pid": 726,
+                "finished_unix": 1795764007.7533405
+              }
+            },
+            {
+              "attempt": 3,
+              "started_unix": 1795766629.4976892,
+              "pid": 1203,
+              "process_token": "466925",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/train/attempt_03/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/train/attempt_03/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/train/attempt_03/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192",
+                "step": "train",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_resume_gpu.py",
+                  "GPU-afc7eda1-f4a7-8900-de0d-04bd0093d0fd",
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_t4_resume.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192.json",
+                  "--resume"
+                ],
+                "started_unix": 1795766629.6070888,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 1207,
+                "finished_unix": 1795767028.178811
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/runs/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/run_result.json",
+                "sha256": "686ebcbdb30d6965199a936b7b0266a39b75f83c5a91a1187346b6f732348771",
+                "scientific_valid": true
+              }
+            }
+          ],
+          "attempt_limit": 3
+        },
+        "evaluate": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795767028.5173707,
+              "pid": 1324,
+              "process_token": "506827",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/evaluate/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/evaluate/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/evaluate/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192",
+                "step": "evaluate",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/round4_evaluate.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192"
+                ],
+                "started_unix": 1795767028.6321974,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 1325,
+                "finished_unix": 1795769368.443865
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/evaluation_summary.json",
+                "sha256": "078229707156b8a077ed0b8b9ec6f112b47ac44f0badeea20df30265ad570535",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "backup": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795769370.1928434,
+              "pid": 2333,
+              "process_token": "740994",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/backup/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/backup/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/backup/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192",
+                "step": "backup",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_round4_backups.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192"
+                ],
+                "started_unix": 1795769370.2713406,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 2334,
+                "finished_unix": 1795769383.7628644
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/backup_receipt.json",
+                "sha256": "69c5db5cc0dbbeea4764dc1523b57fc6a49213dd367d85753a491f08cf334bc7",
+                "scientific_valid": true
+              }
+            }
+          ]
+        }
+      },
+      "repair_retries": [
+        {
+          "step": "train",
+          "reason": "User-approved technical retry after verified zero-step receipt failures",
+          "registered_unix": 1795766629.348661
+        }
+      ]
+    },
+    "R4_confirmation_TWIN_ANCHOR_s1593924192": {
+      "job_path": "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_ANCHOR_s1593924192.json",
+      "job_sha256": "ccd44c6b90f92b6f7c431e460eee8ccf58185d4491b1fb5809aa6f2486cbe04d",
+      "stage": "confirmation",
+      "status": "COMPLETED",
+      "step_index": 3,
+      "scientific_valid": true,
+      "steps": {
+        "train": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795747575.7835102,
+              "pid": 31716,
+              "process_token": "3540535",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s1593924192/train/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s1593924192/train/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s1593924192/train/attempt_01/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "exit_code": null,
+                "status": "PROCESS_LOST_WITHOUT_EXIT_RECEIPT",
+                "finished_unix": 1795763986.0504968
+              }
+            },
+            {
+              "attempt": 2,
+              "started_unix": 1795763986.0972598,
+              "pid": 723,
+              "process_token": "202585",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s1593924192/train/attempt_02/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s1593924192/train/attempt_02/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s1593924192/train/attempt_02/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_TWIN_ANCHOR_s1593924192",
+                "step": "train",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_resume_gpu.py",
+                  "GPU-0472c56b-8952-434a-db35-8fa07610bc65",
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_t4_resume.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_ANCHOR_s1593924192.json",
+                  "--resume"
+                ],
+                "started_unix": 1795763986.2271519,
+                "status": "FAILED",
+                "exit_code": 1,
+                "child_pid": 728,
+                "finished_unix": 1795764009.169611
+              }
+            },
+            {
+              "attempt": 3,
+              "started_unix": 1795766629.5251966,
+              "pid": 1204,
+              "process_token": "466928",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s1593924192/train/attempt_03/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s1593924192/train/attempt_03/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s1593924192/train/attempt_03/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_TWIN_ANCHOR_s1593924192",
+                "step": "train",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_resume_gpu.py",
+                  "GPU-0472c56b-8952-434a-db35-8fa07610bc65",
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_t4_resume.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_ANCHOR_s1593924192.json",
+                  "--resume"
+                ],
+                "started_unix": 1795766629.6683338,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 1210,
+                "finished_unix": 1795766981.2008903
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/runs/R4_confirmation_TWIN_ANCHOR_s1593924192/run_result.json",
+                "sha256": "bc48c515119208b8475bc8359cf01e451bfa5ea2f75ea363df68e267897197d3",
+                "scientific_valid": true
+              }
+            }
+          ],
+          "attempt_limit": 3
+        },
+        "evaluate": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795766983.8969164,
+              "pid": 1312,
+              "process_token": "502365",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s1593924192/evaluate/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s1593924192/evaluate/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s1593924192/evaluate/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_TWIN_ANCHOR_s1593924192",
+                "step": "evaluate",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/round4_evaluate.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_ANCHOR_s1593924192.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_confirmation_TWIN_ANCHOR_s1593924192"
+                ],
+                "started_unix": 1795766984.012534,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 1313,
+                "finished_unix": 1795769338.8318942
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_confirmation_TWIN_ANCHOR_s1593924192/evaluation_summary.json",
+                "sha256": "ed0c908436d11817ede7e77ef8d5aca9a05e786ee033219f022439d985adbfc1",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "backup": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795769339.8178585,
+              "pid": 2110,
+              "process_token": "737957",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s1593924192/backup/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s1593924192/backup/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s1593924192/backup/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_TWIN_ANCHOR_s1593924192",
+                "step": "backup",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_round4_backups.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_ANCHOR_s1593924192.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_confirmation_TWIN_ANCHOR_s1593924192"
+                ],
+                "started_unix": 1795769339.956468,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 2111,
+                "finished_unix": 1795769358.601942
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_confirmation_TWIN_ANCHOR_s1593924192/backup_receipt.json",
+                "sha256": "c49b0820c61246033c393bbfa839fb9264448e25d8a92793864800e6914650ac",
+                "scientific_valid": true
+              }
+            }
+          ]
+        }
+      },
+      "repair_retries": [
+        {
+          "step": "train",
+          "reason": "User-approved technical retry after verified zero-step receipt failures",
+          "registered_unix": 1795766629.3486629
+        }
+      ]
+    },
+    "R4_confirmation_TWIN_S_INDEPENDENT_s1593924192": {
+      "job_path": "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192.json",
+      "job_sha256": "ef1b006549354f22b8c146381e48be55794d7b3a45d43cf6714d16cf6925666d",
+      "stage": "confirmation",
+      "status": "COMPLETED",
+      "step_index": 3,
+      "scientific_valid": true,
+      "steps": {
+        "train": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795747730.7615383,
+              "pid": 32165,
+              "process_token": "3556033",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/train/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/train/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/train/attempt_01/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "exit_code": null,
+                "status": "PROCESS_LOST_WITHOUT_EXIT_RECEIPT",
+                "finished_unix": 1795763986.0505335
+              }
+            },
+            {
+              "attempt": 2,
+              "started_unix": 1795763986.1358216,
+              "pid": 724,
+              "process_token": "202590",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/train/attempt_02/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/train/attempt_02/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/train/attempt_02/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_TWIN_S_INDEPENDENT_s1593924192",
+                "step": "train",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_resume_gpu.py",
+                  "GPU-afc7eda1-f4a7-8900-de0d-04bd0093d0fd",
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_t4_resume.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192.json",
+                  "--resume"
+                ],
+                "started_unix": 1795763986.3002622,
+                "status": "FAILED",
+                "exit_code": 1,
+                "child_pid": 731,
+                "finished_unix": 1795764008.9698875
+              }
+            },
+            {
+              "attempt": 3,
+              "started_unix": 1795766629.5654004,
+              "pid": 1206,
+              "process_token": "466933",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/train/attempt_03/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/train/attempt_03/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/train/attempt_03/process.log",
+              "conservative_training_steps_reserved": 19200,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_TWIN_S_INDEPENDENT_s1593924192",
+                "step": "train",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_resume_gpu.py",
+                  "GPU-afc7eda1-f4a7-8900-de0d-04bd0093d0fd",
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_t4_resume.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192.json",
+                  "--resume"
+                ],
+                "started_unix": 1795766629.7075536,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 1211,
+                "finished_unix": 1795768678.8831575
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/runs/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/run_result.json",
+                "sha256": "e60dbb6c83dccea5554ef600b98d680433304129959aeef33aeebcdfa8180f56",
+                "scientific_valid": true
+              }
+            }
+          ],
+          "attempt_limit": 3
+        },
+        "evaluate": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795768680.3003662,
+              "pid": 1922,
+              "process_token": "672005",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/evaluate/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/evaluate/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/evaluate/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_TWIN_S_INDEPENDENT_s1593924192",
+                "step": "evaluate",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/round4_evaluate.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192"
+                ],
+                "started_unix": 1795768680.4315898,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 1923,
+                "finished_unix": 1795769902.79408
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/evaluations/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/evaluation_summary.json",
+                "sha256": "779cd82c1222ac9360658233dc61d6e4e2cf0710412f620edd173d38ddb89251",
+                "scientific_valid": true
+              }
+            }
+          ]
+        },
+        "backup": {
+          "status": "COMPLETED",
+          "attempts": [
+            {
+              "attempt": 1,
+              "started_unix": 1795769904.245071,
+              "pid": 2454,
+              "process_token": "794399",
+              "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/backup/attempt_01/exit.json",
+              "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/backup/attempt_01/command.json",
+              "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/backup/attempt_01/process.log",
+              "conservative_training_steps_reserved": 0,
+              "result": {
+                "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+                "job_id": "R4_confirmation_TWIN_S_INDEPENDENT_s1593924192",
+                "step": "backup",
+                "argv": [
+                  "/kaggle/temp/round4-venv/bin/python",
+                  "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_round4_backups.py",
+                  "--job",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192.json",
+                  "--output",
+                  "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192"
+                ],
+                "started_unix": 1795769904.318272,
+                "status": "EXITED",
+                "exit_code": 0,
+                "child_pid": 2455,
+                "finished_unix": 1795769918.4073179
+              },
+              "validated_receipt": {
+                "path": "/kaggle/working/case69_round4_fullcuda_20261127/backups/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/backup_receipt.json",
+                "sha256": "87f25dac9aa93bbdfc01c866da4454c8e41ef15f737f1e7ac9b368e2e3ccd7d5",
+                "scientific_valid": true
+              }
+            }
+          ]
+        }
+      },
+      "repair_retries": [
+        {
+          "step": "train",
+          "reason": "User-approved technical retry after verified zero-step receipt failures",
+          "registered_unix": 1795766629.3486638
+        }
+      ]
+    }
+  },
+  "training_attempts_reserved": 28,
+  "extra_training_attempts_reserved": 8,
+  "updated_unix": 1795769925.2587385
+}

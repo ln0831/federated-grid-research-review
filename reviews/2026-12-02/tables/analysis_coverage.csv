@@ -1,0 +1,15 @@
+﻿study,training_stage,endpoint_rows,unique_training_identities,seeds,cases,source_ids,warning
+FED_R1,historical,32,32,118402;148859;294027;294259;431590;578234;824602;91683,69,E002,Do not add overlapping R2 sensitivity/confirmation identities; endpoint rows are not new models.
+GNN_R4,historical,32,32,10866;118175;143848;195623;38842;677444;896538;926058,69,E003,Do not add overlapping R2 sensitivity/confirmation identities; endpoint rows are not new models.
+MULTIFEEDER_REACTIVE,historical,32,32,125202;414691;505280;515749;607350;794195;869162;926657,141;33,E004,Do not add overlapping R2 sensitivity/confirmation identities; endpoint rows are not new models.
+SAFE_R1,historical,24,24,177643;268073;273952;551693;596069;606991;664995;783186,69,E005,Do not add overlapping R2 sensitivity/confirmation identities; endpoint rows are not new models.
+BINDING_P03R1,historical,24,24,154732;267518;345404;417400;663550;77437;818581;973612,69,E006,Do not add overlapping R2 sensitivity/confirmation identities; endpoint rows are not new models.
+SAC_RF_36,historical,36,36,654624;689509;824148,141;33;69,E007,Do not add overlapping R2 sensitivity/confirmation identities; endpoint rows are not new models.
+R2_structure,development,56,28,1212476030;1419205540;1586347201;816692909;937521047,69,E008,Do not add overlapping R2 sensitivity/confirmation identities; endpoint rows are not new models.
+R2_gfs,development,32,16,1212476030;1419205540,69,E009,Do not add overlapping R2 sensitivity/confirmation identities; endpoint rows are not new models.
+R2_confirmation,confirmation,18,9,303162312;831457289;848982413,69,E010,Do not add overlapping R2 sensitivity/confirmation identities; endpoint rows are not new models.
+R2_sensitivity,confirmation,99,9,303162312;831457289;848982413,69,E011;E012,Do not add overlapping R2 sensitivity/confirmation identities; endpoint rows are not new models.
+R3,development,66,22,1212476030;1419205540,69,E013,Do not add overlapping R2 sensitivity/confirmation identities; endpoint rows are not new models.
+R3,confirmation,168,12,1714891088;248411317;411136128,69,E014,Do not add overlapping R2 sensitivity/confirmation identities; endpoint rows are not new models.
+R4,development,24,8,133261260;447868312,69,E016,Do not add overlapping R2 sensitivity/confirmation identities; endpoint rows are not new models.
+R4,confirmation,168,12,1593924192;286378712;801319249,69,E017,Do not add overlapping R2 sensitivity/confirmation identities; endpoint rows are not new models.

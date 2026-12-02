@@ -1,0 +1,72 @@
+{
+  "fixed_recipe_equal": true,
+  "fixed_recipe_source_ids": [
+    "M009",
+    "M010"
+  ],
+  "inherited_mechanisms": [
+    {
+      "item": "runtime/r3_learning.py",
+      "comparison": "identical inherited bytes",
+      "source_ids": [
+        "M011",
+        "M012"
+      ]
+    },
+    {
+      "item": "runtime/r3_graph.py",
+      "comparison": "identical inherited bytes",
+      "source_ids": [
+        "M013",
+        "M014"
+      ]
+    }
+  ],
+  "r4_physics": {
+    "source_id": "M015",
+    "status": "PASS",
+    "trajectory_count": 3,
+    "steps_per_trajectory": 96,
+    "stress_cases": 5,
+    "max_absolute_errors": {
+      "vm_pu": 8.419931418757187e-12,
+      "bus_pq": 2.637534635141492e-10,
+      "line_loss_pq": 4.324318680914985e-12,
+      "slack_pq": 2.637534635141492e-10,
+      "observations": 1.4901161193847656e-08,
+      "rewards": 1.502675345266269e-10,
+      "safety_cost": 1.0373563986976198e-12,
+      "safety_metrics": 2.3244339786288037e-10,
+      "executed_sgen_pq": 0.0,
+      "load_pq": 0.0,
+      "slack_voltage": 0.0,
+      "actions": 0.0
+    },
+    "limits": {
+      "vm_pu": 1e-07,
+      "bus_pq": 1e-07,
+      "line_loss_pq": 1e-07,
+      "slack_pq": 1e-07,
+      "observations": 3e-06,
+      "rewards": 2e-06,
+      "safety_cost": 1e-08,
+      "safety_metrics": 2e-06,
+      "executed_sgen_pq": 0.0,
+      "load_pq": 0.0,
+      "slack_voltage": 0.0,
+      "actions": 0.0
+    },
+    "interpretation": "Good agreement on checked physical trajectories; not proof of identical CPU/GPU training outcomes."
+  },
+  "gamma09_weights": {
+    "0": 1.0,
+    "10": 0.3486784401000001,
+    "24": 0.07976644307687256,
+    "48": 0.00636268544113595,
+    "72": 0.0005075287860564165,
+    "95": 4.498196224760375e-05
+  },
+  "complete_source_equivalence_claimed": false,
+  "new_training_steps": 0,
+  "checkpoint_payloads_read": 0
+}

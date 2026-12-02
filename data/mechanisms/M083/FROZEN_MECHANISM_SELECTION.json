@@ -1,0 +1,35 @@
+{
+  "schema": "CASE69_GPU_FROZEN_SELECTION_V1",
+  "source_plan": "/root/rivermind-data/september_single_gpu_fullcuda_20261108/runs/replicate_mixed22/plan.json",
+  "source_plan_sha256": "21f5920b12e3355459ca0475c11b475e7d07ea0518d51c7bbbe9f6b3b5a27c65",
+  "source_report": "/root/rivermind-data/september_single_gpu_fullcuda_20261108/runs/replicate_mixed22/summary/REPORT.json",
+  "source_report_sha256": "75d2d57177e0ebb5d1160b421c38b61f4391d780510324b5332dc68d6987b402",
+  "full_candidate_id": "full_alpha002",
+  "s0_candidate_id": "s0_current",
+  "full_parameters": {
+    "retune_alpha_min": 0.001,
+    "actor_lr_floor_ratio": 0.2,
+    "critic_lr_floor_ratio": 0.2,
+    "retune_execution_state": true,
+    "retune_action_parameterization": "feasible_interval",
+    "hidden_dim": 256,
+    "batch_size": 64,
+    "init_alpha": 0.02,
+    "development_constraint_budget": 0.0011929982555374692,
+    "initial_lambda": 10.0,
+    "lambda_lr": 0.0003
+  },
+  "s0_parameters": {
+    "retune_alpha_min": 0.001,
+    "actor_lr_floor_ratio": 0.2,
+    "critic_lr_floor_ratio": 0.2,
+    "retune_execution_state": true,
+    "retune_action_parameterization": "feasible_interval",
+    "hidden_dim": 256,
+    "batch_size": 64,
+    "init_alpha": 0.05
+  },
+  "strictly_improves_selected_s0": false,
+  "purpose": "Freeze exact recipes for mechanism testing. Selection is not a declaration of superiority.",
+  "final_test_accessed": false
+}

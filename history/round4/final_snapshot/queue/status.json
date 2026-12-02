@@ -1,0 +1,13 @@
+{
+  "schema": "CASE69_ROUND4_QUEUE_STATUS_V1",
+  "updated_unix": 1795769925.2670043,
+  "counts": {
+    "COMPLETED": 20
+  },
+  "registered_in_queue": 20,
+  "training_attempts_reserved": 28,
+  "conservative_formal_steps_reserved": 537600,
+  "extra_training_attempts_reserved": 8,
+  "completion_scope": "current_registered_batch of the fixed 2x2 factorial; confirmation may not yet be registered",
+  "all_enqueued_models_remotely_backed_up": true
+}

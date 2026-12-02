@@ -1,0 +1,162 @@
+{
+  "schema": "CASE69_ROUND3_PLAN_V1",
+  "experiment_id": "CASE69_MODULE_SCREENING_20261115",
+  "parent_commit": "fc780e7b48ade44db091107a023b7e12586cf99b",
+  "repository": "ln0831/sac-rf-three-case-experiment-archive",
+  "branch": "work/case69-round3-module-screening-20261115",
+  "development_seeds": [
+    1212476030,
+    1419205540
+  ],
+  "confirmation_seed_rule": "sha256('case69-round3-20261115-confirm-{i}')[:8] modulo (2**31-1000), excluding all previous Round2 training seeds",
+  "fixed_recipe": {
+    "case": 69,
+    "action_protocol": "reactive_only_vvc",
+    "pv_active_power": "EXOGENOUS",
+    "num_agents": 4,
+    "action_dimensions": [
+      8,
+      3,
+      3,
+      5
+    ],
+    "contiguous_partition": true,
+    "topology": "static",
+    "reward": "R0",
+    "gamma": 0.9,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.0003,
+    "actor_lr_floor_ratio": 0.2,
+    "critic_lr_floor_ratio": 0.2,
+    "init_alpha_values": [
+      0.05
+    ],
+    "auto_alpha": true,
+    "retune_alpha_min": 0.001,
+    "entropy_ratio": 0.9,
+    "hidden_dim": 256,
+    "batch_size": 64,
+    "tau": 0.005,
+    "start_steps": 2000,
+    "update_after": 2000,
+    "update_every": 50,
+    "update_times": 50,
+    "retune_action_parameterization": "feasible_interval",
+    "retune_execution_state": true,
+    "scheduler_horizon_epochs": 200,
+    "full_state_every_epochs": 10,
+    "validation_epochs": [
+      80,
+      140,
+      200
+    ],
+    "final_test": false
+  },
+  "training_budget": {
+    "research_models_max": 32,
+    "same_backend_control_models": 2,
+    "formal_fresh_models_max": 34,
+    "development_models": 16,
+    "combination_models_max": 4,
+    "confirmation_models_max": 12,
+    "epochs": 200,
+    "steps_per_epoch": 96,
+    "planned_formal_steps_max": 652800,
+    "extra_training_attempts_max": 8,
+    "conservative_formal_attempt_steps_max": 806400,
+    "engineering_steps_max": 80000,
+    "extend_to_400": false
+  },
+  "execution": {
+    "default_workers": 1,
+    "concurrency_probe_workers": [
+      1,
+      2,
+      4
+    ],
+    "threads_per_worker": 1,
+    "same_campaign_backend": true,
+    "automatic_resource_purchase": false,
+    "status_interval_seconds": 1800,
+    "automatic_step_attempts_max": 2,
+    "notes": "Increase workers only after measuring real throughput, CPU quota, RAM, GPU VRAM and storage. All steps share one worker slot."
+  },
+  "evaluation": {
+    "primary_mode": "deterministic",
+    "deployment_assumption": "deterministic Q-only controller; stochastic evaluation is reported separately, not hidden",
+    "noise_k": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "noise_repeats": 3,
+    "deterministic_repeats": 1,
+    "development_scenes": 5,
+    "holdout_scenes": 5,
+    "horizon": 96,
+    "statistical_unit": "training seed; average scenes/noise within seed first",
+    "stress_after_selection": [
+      {
+        "id": "load_high",
+        "load_multiplier": 1.1,
+        "pv_multiplier": 1.0
+      },
+      {
+        "id": "pv_high",
+        "load_multiplier": 1.0,
+        "pv_multiplier": 1.1
+      },
+      {
+        "id": "load_high_pv_low",
+        "load_multiplier": 1.1,
+        "pv_multiplier": 0.9
+      },
+      {
+        "id": "load_low_pv_high",
+        "load_multiplier": 0.9,
+        "pv_multiplier": 1.1
+      }
+    ],
+    "holdout_scope": "new synthetic profiles from the same fixed topology/generator; not real-world or new-topology generalization"
+  },
+  "selection_policy": {
+    "epoch": 200,
+    "primary_mode": "deterministic",
+    "metrics": [
+      "bus_time_violation_frequency",
+      "cvar90_voltage_cost",
+      "active_loss_mw_mean_normal_pf",
+      "executed_q_mvar_device_delta_l1_sum"
+    ],
+    "method": "four-metric Pareto + paired seed directions + explicit trade-offs",
+    "minimum_development_seeds": 2,
+    "confirmation_candidates_max": 3,
+    "all_metrics_must_improve": false,
+    "automatic_significance_claims": false,
+    "holdout_reselection": false,
+    "rules": [
+      "Keep failed candidates and all seed results visible.",
+      "A candidate needs complete two-seed endpoints to be considered.",
+      "Choose a safety-oriented, an efficiency-oriented or a complementary route from development data; document selection.",
+      "Random execution and stress results remain visible even when deterministic execution is the primary mode."
+    ]
+  },
+  "backup": {
+    "remote_verified_required": true,
+    "policy": "after each model; full resumable state plus policy and metrics; keep latest two local complete states; delete only after remote receipt verification",
+    "local_only_is_complete": false
+  },
+  "required_physics": [
+    "reactive_only_vvc",
+    "PV_P_EXOGENOUS",
+    "fixed_contiguous_case69_four_regions",
+    "action_dims_8_3_3_5",
+    "feasible_interval",
+    "96_step_complete_episodes"
+  ],
+  "historical_reference": {
+    "round2_anchor": "C1B1_A005_G0F0S0_COST1",
+    "round2_full": "C1B1_A005_G1F1S1_COST1",
+    "use": "historical context; same-backend fresh anchor is primary for new comparisons"
+  }
+}

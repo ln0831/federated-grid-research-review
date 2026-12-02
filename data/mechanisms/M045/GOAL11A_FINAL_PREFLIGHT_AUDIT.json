@@ -1,0 +1,52 @@
+{
+  "confirmation_authorization_created": false,
+  "dispatch": {
+    "arms": [
+      "A",
+      "B",
+      "P",
+      "L",
+      "C-L",
+      "C-M",
+      "C-S"
+    ],
+    "paired_seed_count": 8,
+    "resolved_cells": 56,
+    "status": "PASS",
+    "unique_output_roots": 56
+  },
+  "engineering_smoke": {
+    "B": "PASS",
+    "C-M/J": "PASS",
+    "formal": false
+  },
+  "active_relevant_training_processes": 0,
+  "code_worktree_clean": true,
+  "formal_confirmation_root_exists": false,
+  "formal_confirmation_training_started": false,
+  "goal": "GOAL11A_R2_CONFIRMATION_EXECUTABLE_BRIDGE",
+  "identity": {
+    "analysis_plan_sha256": "945feb6f3f8cef7fd49cc1a16f92457600697fde5ba64bcbc24c207908f49934",
+    "branch": "codex/safe-rl-r2-confirmation-executable",
+    "confirmation_matrix_sha256": "531feb7cda24a9414e31a3924da3943e4b58152890ef90048bf1c33c54644974",
+    "frozen_budget_registry_sha256": "78f43d3fdac2ee480e04d5a1cdc551174be2fccb697ade1756f506bc3c175514",
+    "method_matrix_sha256": "5b698cc8c66785a60c3d1b1c70c0d34a9535d8ea699cf92babfdc91c38d723b4",
+    "new_commit": "dad2b39c84fca3316e11798e7bbefe33a15076ad",
+    "new_tag": "safe-rl-episode-constraint-r2-confirmation-executable-2026-09-06",
+    "new_tag_present": true,
+    "pairing_registry_sha256": "03e124b60c459c86178945b7c7fedaa08cad240ccb6a1417a1342377a721b620",
+    "parent_commit": "4601b8585c58dbbbb2a43dc9a25312adfbf2f792",
+    "parent_commit_unchanged": true,
+    "parent_tag": "safe-rl-episode-constraint-r2-executable-calibration-2026-09-06",
+    "protocol_sha256": "2eddadd01f84b6735ffee29b7ca6a0c64977ee623e9b0c7f034a9ced3037ebbf",
+    "source_sha256": "0654ce8892615e4392193c149c9b69544cf3b9e305ca6abc7ee3b8ffe398c895"
+  },
+  "next_action": "STOP_AND_WAIT_FOR_SEPARATE_CONFIRMATION_AUTHORIZATION",
+  "old_goal11_blocked_evidence_preserved": true,
+  "scientific_semantics_change_count": 0,
+  "status": "R2_CONFIRMATION_EXECUTABLE_READY_NOT_AUTHORIZED",
+  "zero_step": {
+    "cells": 56,
+    "status": "PASS"
+  }
+}

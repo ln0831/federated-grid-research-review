@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>README</title><style>body{max-width:1120px;margin:44px auto;padding:0 28px;font:18px/1.8 "Times New Roman",SimSun,serif;color:#22313c;background:#fcfcf9}h1,h2,h3{font-family:"Microsoft YaHei",sans-serif;line-height:1.4}h1{font-size:30px}h2{font-size:24px;border-bottom:1px solid #ccd5d6;padding-bottom:8px;margin-top:38px}h3{font-size:20px}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65;display:block;overflow-x:auto}td,th{padding:9px 12px;border:1px solid #d6dddd;vertical-align:top}th{background:#eaf0ee}tr:nth-child(even){background:#f4f7f5}a{color:#146476}img{max-width:100%;height:auto}pre{white-space:pre-wrap;word-break:break-word;padding:18px;background:#eef2f2;font-size:14px}code{font-family:Consolas,monospace}p,li{overflow-wrap:anywhere}nav{font:14px "Microsoft YaHei",sans-serif;color:#52666b}@media print{body{margin:0;max-width:none;font-size:11pt}table{font-size:9pt}h2,h3{break-after:avoid}img,tr{break-inside:avoid}}</style></head><body><nav><a href="README.html">本轮研究索引</a> · 2026-12-02 · 未执行新实验</nav><h1>本轮研究交付</h1>
+<p>这是 2026-12-02 原项目复盘之后的方向研究，旧报告保留在上一级目录。本轮没有修改原训练实现、训练模型、推理、仿真或潮流，也没有下载权重或克隆仓库。</p>
+<p>推荐阅读顺序：</p>
+<ol>
+<li><a href="优化方向研究报告.html">优化方向研究报告</a>：新增事实、三个候选、优先级和边界。</li>
+<li><a href="最小验证方案.html">最小验证方案</a>：算法语义、门控、控制组、资源和失败条件；属于待讨论设计。</li>
+<li><a href="文献与项目核查.html">文献与项目核查</a>：8 篇直接相关论文、4 个本轮 GitHub 项目及原项目复用边界。</li>
+<li><a href="对抗审查记录.html">对抗审查记录</a>：两轮自我对抗审查，22 项问题与修正；未使用独立审稿人。</li>
+<li><a href="关键数据与来源.html">关键数据与来源</a>：精确数值、逐种子方向、最差变化和证据位置。</li>
+</ol>
+<p>每份 Markdown 均有同名 HTML，均使用本地图片，不依赖在线脚本。</p>
+<h2>复算与核查脚本</h2>
+<p><code>scripts/analyze_objective_policy.py</code> 只读既有 CSV/JSON：得到 16 个候选—执行方式均值、216 个种子—指标配对、72 个汇总行和 2 张图。独立训练 n 仍为每个比较 3，216 行不是 216 次训练。<code>scripts/local_mechanism_audit.py</code> 只读已有源码和小证据包，核查额外源码 Git blob。<code>scripts/remote_project_audit.py</code> 通过 GitHub API 读取明确列出的小型文本，保存哈希/行号；不会下载模型。</p>
+<pre><code class="language-powershell">python E:/Codex/projects/federated-grid-reassessment-20261202/optimization-design-20261202/scripts/analyze_objective_policy.py
+python E:/Codex/projects/federated-grid-reassessment-20261202/optimization-design-20261202/scripts/local_mechanism_audit.py
+python E:/Codex/projects/federated-grid-reassessment-20261202/optimization-design-20261202/scripts/remote_project_audit.py
+python E:/Codex/projects/federated-grid-reassessment-20261202/optimization-design-20261202/scripts/build_and_validate.py
+</code></pre>
+<p>后两个审计脚本需要 GitHub 只读访问；当前环境已有 gh 登录。本轮记录中的完整提交可复核，脚本再次运行则会重新记录当前分支 HEAD，应保留本轮回执再比较，不将未来 HEAD 当本轮身份。</p>
+<h2>原始来源与可追溯性</h2>
+<ul>
+<li>原始 CSV 及成员 SHA-256：<a href="evidence/numeric_checks.json">numeric_checks.json</a>。</li>
+<li>原实现语义、行号、额外 Git blob 验证：<a href="evidence/local_mechanism_audit.json">local_mechanism_audit.json</a>。</li>
+<li>外部项目提交、许可证及相关源码行：<a href="evidence/remote_project_audit.json">remote_project_audit.json</a>。</li>
+<li>本轮交付/数据检查：<a href="evidence/delivery_validation.json">delivery_validation.json</a>。</li>
+<li><a href="../原项目评估报告.html">上一轮原项目评估</a>和<a href="../tables/github_source_matches.csv">上一轮源码匹配表</a>。</li>
+</ul>
+<p>限制：本轮没有补齐所有 epoch 的 λ/梯度曲线，没有运行新的动作反事实；未把拟议实验写成已完成，也未把所选代码的可访问性等同于论文复现成功。</p></body></html>

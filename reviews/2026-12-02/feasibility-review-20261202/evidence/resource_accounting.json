@@ -1,0 +1,58 @@
+{
+  "run_member": "runs/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/run_result.json",
+  "parameter_counts": {
+    "actors": 639782,
+    "bus_encoders": 6752,
+    "cost_critics": 661956,
+    "cost_mixer": 37411,
+    "critics": 636936,
+    "lagrangian_constraint": 1,
+    "mixer": 38180,
+    "target_bus_encoders": 6752,
+    "target_cost_critics": 661956,
+    "target_cost_mixer": 37411,
+    "target_critics": 636936,
+    "target_mixer": 38180
+  },
+  "optimizer_counts": {
+    "actor_0": 17200,
+    "actor_1": 17200,
+    "actor_2": 17200,
+    "actor_3": 17200,
+    "alpha": 17200,
+    "cost_critic_0": 16910,
+    "cost_critic_1": 16910,
+    "cost_critic_2": 16910,
+    "cost_critic_3": 16910,
+    "cost_mixer": 16910,
+    "critic_0": 17200,
+    "critic_1": 17200,
+    "critic_2": 17200,
+    "critic_3": 17200,
+    "encoder_0": 17200,
+    "lambda": 17200,
+    "mixer": 17200
+  },
+  "effective_subset": {
+    "gamma": null,
+    "cost_n_step_horizon": 3,
+    "cost_data_control_horizon": 3,
+    "cost_time_context_enabled": false,
+    "retune_execution_state": true,
+    "lambda_lr": 0.0003,
+    "initial_lambda": 10.0,
+    "development_constraint_budget": 0.0011929982555374692
+  },
+  "extra_cost_trainable_parameters_for_three_chains": 1398734,
+  "extra_target_parameters": 1398734,
+  "extra_fp32_parameter_gradient_adam_target_bytes": 27974680,
+  "extra_fp32_state_mib_excluding_activations_replay": 26.678733825683594,
+  "timing_scope": {
+    "elapsed_scope": "current_process",
+    "active_elapsed_seconds": 383.35691908399986,
+    "resumed": true,
+    "training_start_epoch": 0,
+    "new_environment_steps": 19200
+  },
+  "interpretation": "Parameter-state accounting only, not a measured peak-memory or wall-clock forecast."
+}

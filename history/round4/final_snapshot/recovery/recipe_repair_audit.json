@@ -1,0 +1,162 @@
+{
+  "status": "PRETRAINING_FAILURES_VERIFIED_REPAIR_PREPARED",
+  "extra_training_attempts_reserved": 4,
+  "observed_new_formal_steps": 0,
+  "jobs": [
+    {
+      "job_id": "R4_confirmation_SINGLE_ANCHOR_s1593924192",
+      "committed_epoch": 200,
+      "committed_steps": 19200,
+      "checkpoint_sha256": "2bf07f5fcd3cb3384311af66c224410caee0ab1780baa388b85a56ec6ad38f8c",
+      "new_formal_steps": 0,
+      "stop_point": "recipe receipt check in recorder construction before state restore or training loop",
+      "attempt": {
+        "attempt": 2,
+        "started_unix": 1795763986.0556173,
+        "pid": 721,
+        "process_token": "202580",
+        "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s1593924192/train/attempt_02/exit.json",
+        "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s1593924192/train/attempt_02/command.json",
+        "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_ANCHOR_s1593924192/train/attempt_02/process.log",
+        "conservative_training_steps_reserved": 19200,
+        "result": {
+          "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+          "job_id": "R4_confirmation_SINGLE_ANCHOR_s1593924192",
+          "step": "train",
+          "argv": [
+            "/kaggle/temp/round4-venv/bin/python",
+            "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_resume_gpu.py",
+            "GPU-0472c56b-8952-434a-db35-8fa07610bc65",
+            "/kaggle/temp/round4-venv/bin/python",
+            "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_t4_resume.py",
+            "--job",
+            "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_ANCHOR_s1593924192.json",
+            "--resume"
+          ],
+          "started_unix": 1795763986.1580977,
+          "status": "FAILED",
+          "exit_code": 1,
+          "child_pid": 725,
+          "finished_unix": 1795764008.2820308
+        }
+      }
+    },
+    {
+      "job_id": "R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192",
+      "committed_epoch": 190,
+      "committed_steps": 18240,
+      "checkpoint_sha256": "045abe36d87b275d88f8e66593b6d1ffc2c00007ffc1992d2b99737d71cd435a",
+      "new_formal_steps": 0,
+      "stop_point": "recipe receipt check in recorder construction before state restore or training loop",
+      "attempt": {
+        "attempt": 2,
+        "started_unix": 1795763986.073634,
+        "pid": 722,
+        "process_token": "202582",
+        "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/train/attempt_02/exit.json",
+        "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/train/attempt_02/command.json",
+        "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/train/attempt_02/process.log",
+        "conservative_training_steps_reserved": 19200,
+        "result": {
+          "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+          "job_id": "R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192",
+          "step": "train",
+          "argv": [
+            "/kaggle/temp/round4-venv/bin/python",
+            "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_resume_gpu.py",
+            "GPU-afc7eda1-f4a7-8900-de0d-04bd0093d0fd",
+            "/kaggle/temp/round4-venv/bin/python",
+            "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_t4_resume.py",
+            "--job",
+            "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192.json",
+            "--resume"
+          ],
+          "started_unix": 1795763986.180098,
+          "status": "FAILED",
+          "exit_code": 1,
+          "child_pid": 726,
+          "finished_unix": 1795764007.7533405
+        }
+      }
+    },
+    {
+      "job_id": "R4_confirmation_TWIN_ANCHOR_s1593924192",
+      "committed_epoch": 190,
+      "committed_steps": 18240,
+      "checkpoint_sha256": "9a9281751b51e4e93a82ec29492fb6e2f6d761dde98ccf191c3227c88d94efa3",
+      "new_formal_steps": 0,
+      "stop_point": "recipe receipt check in recorder construction before state restore or training loop",
+      "attempt": {
+        "attempt": 2,
+        "started_unix": 1795763986.0972598,
+        "pid": 723,
+        "process_token": "202585",
+        "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s1593924192/train/attempt_02/exit.json",
+        "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s1593924192/train/attempt_02/command.json",
+        "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_ANCHOR_s1593924192/train/attempt_02/process.log",
+        "conservative_training_steps_reserved": 19200,
+        "result": {
+          "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+          "job_id": "R4_confirmation_TWIN_ANCHOR_s1593924192",
+          "step": "train",
+          "argv": [
+            "/kaggle/temp/round4-venv/bin/python",
+            "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_resume_gpu.py",
+            "GPU-0472c56b-8952-434a-db35-8fa07610bc65",
+            "/kaggle/temp/round4-venv/bin/python",
+            "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_t4_resume.py",
+            "--job",
+            "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_ANCHOR_s1593924192.json",
+            "--resume"
+          ],
+          "started_unix": 1795763986.2271519,
+          "status": "FAILED",
+          "exit_code": 1,
+          "child_pid": 728,
+          "finished_unix": 1795764009.169611
+        }
+      }
+    },
+    {
+      "job_id": "R4_confirmation_TWIN_S_INDEPENDENT_s1593924192",
+      "committed_epoch": 150,
+      "committed_steps": 14400,
+      "checkpoint_sha256": "6f6b45db9df2256fe5ef239af046fb1a49c61614d24c73b773eb655da6666707",
+      "new_formal_steps": 0,
+      "stop_point": "recipe receipt check in recorder construction before state restore or training loop",
+      "attempt": {
+        "attempt": 2,
+        "started_unix": 1795763986.1358216,
+        "pid": 724,
+        "process_token": "202590",
+        "result_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/train/attempt_02/exit.json",
+        "command_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/train/attempt_02/command.json",
+        "log_path": "/kaggle/working/case69_round4_fullcuda_20261127/queue/attempts/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192/train/attempt_02/process.log",
+        "conservative_training_steps_reserved": 19200,
+        "result": {
+          "schema": "CASE69_ROUND4_PROCESS_EXIT_V1",
+          "job_id": "R4_confirmation_TWIN_S_INDEPENDENT_s1593924192",
+          "step": "train",
+          "argv": [
+            "/kaggle/temp/round4-venv/bin/python",
+            "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_resume_gpu.py",
+            "GPU-afc7eda1-f4a7-8900-de0d-04bd0093d0fd",
+            "/kaggle/temp/round4-venv/bin/python",
+            "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126/kaggle_t4_resume.py",
+            "--job",
+            "/kaggle/working/case69_round4_fullcuda_20261127/confirmation/jobs/R4_confirmation_TWIN_S_INDEPENDENT_s1593924192.json",
+            "--resume"
+          ],
+          "started_unix": 1795763986.3002622,
+          "status": "FAILED",
+          "exit_code": 1,
+          "child_pid": 731,
+          "finished_unix": 1795764008.9698875
+        }
+      }
+    }
+  ],
+  "worker_sha256": "8986fe781f4e081ad2558d3c39586703896c011beca1e33c5ab5b82be61b7e0a",
+  "prior_worker_sha256": "41f4b9daf2ab218bae14de7d11fe787b2ab155507bb1711e8b4eebebf19f5f78",
+  "fullstate_retry_validation_sha256": "dfb84f0f6de50834a381c7d1f4a2a34d6fb89a76c4f99e34af43c77e7dfaeabe"
+}

@@ -1,0 +1,782 @@
+[
+  {
+    "cell": "runs/dev_d3_seed689509_v1/cells/case69_P1_D3_seed689509/attempt_001",
+    "version": "v1",
+    "method": "P1_D3",
+    "seed": "689509",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "24bc139fb9cd72f81ca37d9c6e06abd476f5274d2a54f4a6cdbac9a3036169c6",
+    "checkpoints": [
+      "runs/dev_d3_seed689509_v1/cells/case69_P1_D3_seed689509/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "runs/dev_d3_seed689509_v1/cells/case69_P1_D3_seed689509/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "runs/dev_d3_seed689509_v1/cells/case69_P1_D3_seed689509/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "P1_D3",
+      "seed": "689509",
+      "cell": "runs/dev_d3_seed689509_v1/cells/case69_P1_D3_seed689509/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.021369485294117647",
+      "mean_violation_magnitude_pu_normal_pf": "6.010315835202542e-05",
+      "active_loss_mw_mean_normal_pf": "0.21578821106754392",
+      "executed_q_mvar_device_delta_l1_sum": "208.08199288142896",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "d8312342608539db8ca6385c1e255616ca9d47e1502327907838829cdc819772",
+      "profile_sha256": "8980e13c25a6ca5bf6b40def80ba93f4b9108f26e8d1b4cd7538d294fcbb6b18"
+    }
+  },
+  {
+    "cell": "runs/dev_d4_seed689509_v1/cells/case69_P1_D4_seed689509/attempt_001",
+    "version": "v1",
+    "method": "P1_D4",
+    "seed": "689509",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "6474e6adeb4a344c5b495b403880848e5d3ab4e4834d087bf2d2392b0e9d2609",
+    "checkpoints": [
+      "runs/dev_d4_seed689509_v1/cells/case69_P1_D4_seed689509/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "runs/dev_d4_seed689509_v1/cells/case69_P1_D4_seed689509/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "runs/dev_d4_seed689509_v1/cells/case69_P1_D4_seed689509/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "P1_D4",
+      "seed": "689509",
+      "cell": "runs/dev_d4_seed689509_v1/cells/case69_P1_D4_seed689509/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.02366727941176471",
+      "mean_violation_magnitude_pu_normal_pf": "6.981852649100982e-05",
+      "active_loss_mw_mean_normal_pf": "0.21925798722096884",
+      "executed_q_mvar_device_delta_l1_sum": "201.02431391152558",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "d8312342608539db8ca6385c1e255616ca9d47e1502327907838829cdc819772",
+      "profile_sha256": "aacccb25ef035aeeb05ff51c86a1f7ca1c939659a600490d8741d2eac6050b40"
+    }
+  },
+  {
+    "cell": "runs/dev_seed689509_v1/cells/case69_P1_D0_seed689509/attempt_001",
+    "version": "v1",
+    "method": "P1_D0",
+    "seed": "689509",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "7387f34223cc35013183324d34a05e3a1282fc5abd5a81973a271ad8ca15001a",
+    "checkpoints": [
+      "runs/dev_seed689509_v1/cells/case69_P1_D0_seed689509/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "runs/dev_seed689509_v1/cells/case69_P1_D0_seed689509/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "runs/dev_seed689509_v1/cells/case69_P1_D0_seed689509/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "P1_D0",
+      "seed": "689509",
+      "cell": "runs/dev_seed689509_v1/cells/case69_P1_D0_seed689509/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.015870098039215685",
+      "mean_violation_magnitude_pu_normal_pf": "5.227859967173805e-05",
+      "active_loss_mw_mean_normal_pf": "0.2156166933252645",
+      "executed_q_mvar_device_delta_l1_sum": "197.18880066681157",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "d8312342608539db8ca6385c1e255616ca9d47e1502327907838829cdc819772",
+      "profile_sha256": "823985b4ed951154b394bfd60519b3212cc754b3051b3c218b68c75f88472e44"
+    }
+  },
+  {
+    "cell": "runs/dev_seed689509_v1/cells/case69_P1_D1_seed689509/attempt_001",
+    "version": "v1",
+    "method": "P1_D1",
+    "seed": "689509",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "42428e708ffc92599b7544dbe4ad4b19c311fcda0758e5b1047edda3f4565452",
+    "checkpoints": [
+      "runs/dev_seed689509_v1/cells/case69_P1_D1_seed689509/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "runs/dev_seed689509_v1/cells/case69_P1_D1_seed689509/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "runs/dev_seed689509_v1/cells/case69_P1_D1_seed689509/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "P1_D1",
+      "seed": "689509",
+      "cell": "runs/dev_seed689509_v1/cells/case69_P1_D1_seed689509/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.024433210784313725",
+      "mean_violation_magnitude_pu_normal_pf": "7.185554384391574e-05",
+      "active_loss_mw_mean_normal_pf": "0.22405577802324475",
+      "executed_q_mvar_device_delta_l1_sum": "212.9638196248146",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "d8312342608539db8ca6385c1e255616ca9d47e1502327907838829cdc819772",
+      "profile_sha256": "f35ee2f229eb19e1b35601319b5e5721189747f723277adab4d107fe5025f9d9"
+    }
+  },
+  {
+    "cell": "runs/dev_seed689509_v1/cells/case69_S0_seed689509/attempt_001",
+    "version": "v1",
+    "method": "S0",
+    "seed": "689509",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "67d04e99b8cd78d3b6e3a624f2363330dd9d161ef743ebb0c8854595197b5dbb",
+    "checkpoints": [
+      "runs/dev_seed689509_v1/cells/case69_S0_seed689509/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "runs/dev_seed689509_v1/cells/case69_S0_seed689509/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "runs/dev_seed689509_v1/cells/case69_S0_seed689509/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "S0",
+      "seed": "689509",
+      "cell": "runs/dev_seed689509_v1/cells/case69_S0_seed689509/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.03111213235294118",
+      "mean_violation_magnitude_pu_normal_pf": "0.00010284099460459951",
+      "active_loss_mw_mean_normal_pf": "0.22415910859855984",
+      "executed_q_mvar_device_delta_l1_sum": "113.41885966278387",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "d8312342608539db8ca6385c1e255616ca9d47e1502327907838829cdc819772",
+      "profile_sha256": "38ff6a33c2848bece1a79a7e8e6625d10b56b796b3c2d710508e99f756748486"
+    }
+  },
+  {
+    "cell": "runs/dev_seed689509_v1/cells/case69_S1_seed689509/attempt_001",
+    "version": "v1",
+    "method": "S1",
+    "seed": "689509",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "979143c9c6039b027f161ef13f533e2a681e97fc18579e464bf9d4168eab8263",
+    "checkpoints": [
+      "runs/dev_seed689509_v1/cells/case69_S1_seed689509/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "runs/dev_seed689509_v1/cells/case69_S1_seed689509/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "runs/dev_seed689509_v1/cells/case69_S1_seed689509/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "S1",
+      "seed": "689509",
+      "cell": "runs/dev_seed689509_v1/cells/case69_S1_seed689509/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.012974877450980393",
+      "mean_violation_magnitude_pu_normal_pf": "3.175859285530287e-05",
+      "active_loss_mw_mean_normal_pf": "0.24161615983311507",
+      "executed_q_mvar_device_delta_l1_sum": "144.97469706603772",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "d8312342608539db8ca6385c1e255616ca9d47e1502327907838829cdc819772",
+      "profile_sha256": "d794f0c4000f86ac0bc3471ab0f3e8d5ce9582cb4d640fe02ec93fd4b6c41f04"
+    }
+  },
+  {
+    "cell": "v3r2/runs/dev_partitionA_seed689509_v3r2/cells/case69_P1_D0_seed689509/attempt_001",
+    "version": "v3r2",
+    "method": "P1_D0",
+    "seed": "689509",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "0e8f9e227d8d265672b168284b3598c0e27dfbd04e91057704d681ed230a3c9d",
+    "checkpoints": [
+      "v3r2/runs/dev_partitionA_seed689509_v3r2/cells/case69_P1_D0_seed689509/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "v3r2/runs/dev_partitionA_seed689509_v3r2/cells/case69_P1_D0_seed689509/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "v3r2/runs/dev_partitionA_seed689509_v3r2/cells/case69_P1_D0_seed689509/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "P1_D0",
+      "seed": "689509",
+      "cell": "v3r2/runs/dev_partitionA_seed689509_v3r2/cells/case69_P1_D0_seed689509/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.02841605392156863",
+      "mean_violation_magnitude_pu_normal_pf": "0.00010617726702441725",
+      "active_loss_mw_mean_normal_pf": "0.23360316726611968",
+      "executed_q_mvar_device_delta_l1_sum": "247.15737407877504",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "6c69a8d36275687f0dcd9bb17aea40d04d4c1c7cb2382eca600052e39b5ae989",
+      "profile_sha256": "cee674fc60f678bb159fd37fbba0fad5de54160301367f38b1c61562c07b3020"
+    }
+  },
+  {
+    "cell": "v3r2/runs/dev_partitionA_seed689509_v3r2/cells/case69_P1_D6_seed689509/attempt_001",
+    "version": "v3r2",
+    "method": "P1_D6",
+    "seed": "689509",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "992e79c948577ced50443115c652bb92d393c75fda30f38c23e22ae634cc731c",
+    "checkpoints": [
+      "v3r2/runs/dev_partitionA_seed689509_v3r2/cells/case69_P1_D6_seed689509/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "v3r2/runs/dev_partitionA_seed689509_v3r2/cells/case69_P1_D6_seed689509/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "v3r2/runs/dev_partitionA_seed689509_v3r2/cells/case69_P1_D6_seed689509/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "P1_D6",
+      "seed": "689509",
+      "cell": "v3r2/runs/dev_partitionA_seed689509_v3r2/cells/case69_P1_D6_seed689509/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.020741421568627454",
+      "mean_violation_magnitude_pu_normal_pf": "6.475691199584736e-05",
+      "active_loss_mw_mean_normal_pf": "0.22509066073737452",
+      "executed_q_mvar_device_delta_l1_sum": "167.31276424689958",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "6c69a8d36275687f0dcd9bb17aea40d04d4c1c7cb2382eca600052e39b5ae989",
+      "profile_sha256": "a44aa91eec890e080cb0f664d040b2ea13b2224ea40197416b3528a7336b2444"
+    }
+  },
+  {
+    "cell": "v3r2/runs/dev_partitionA_seed689509_v3r2/cells/case69_S0_seed689509/attempt_001",
+    "version": "v3r2",
+    "method": "S0",
+    "seed": "689509",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "47a60f5f43ffa6f51c19fcef6019fc0cd68767d638c6e7234361ccf3fe35a585",
+    "checkpoints": [
+      "v3r2/runs/dev_partitionA_seed689509_v3r2/cells/case69_S0_seed689509/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "v3r2/runs/dev_partitionA_seed689509_v3r2/cells/case69_S0_seed689509/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "v3r2/runs/dev_partitionA_seed689509_v3r2/cells/case69_S0_seed689509/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "S0",
+      "seed": "689509",
+      "cell": "v3r2/runs/dev_partitionA_seed689509_v3r2/cells/case69_S0_seed689509/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.017738970588235294",
+      "mean_violation_magnitude_pu_normal_pf": "4.1841373938160596e-05",
+      "active_loss_mw_mean_normal_pf": "0.2338492416842933",
+      "executed_q_mvar_device_delta_l1_sum": "93.53831601259267",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "6c69a8d36275687f0dcd9bb17aea40d04d4c1c7cb2382eca600052e39b5ae989",
+      "profile_sha256": "299e5617ed9fc3a4ef176a2d7b68eac7f01743455dd4c7747cd2e0051eb22cff"
+    }
+  },
+  {
+    "cell": "v3r2/runs/dev_partitionA_seed689509_v3r2/cells/case69_S1_seed689509/attempt_001",
+    "version": "v3r2",
+    "method": "S1",
+    "seed": "689509",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "7d3f26499bee4b84159693a55a973ca7f28033aae4d3e0b58b861e50f6b702f1",
+    "checkpoints": [
+      "v3r2/runs/dev_partitionA_seed689509_v3r2/cells/case69_S1_seed689509/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "v3r2/runs/dev_partitionA_seed689509_v3r2/cells/case69_S1_seed689509/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "v3r2/runs/dev_partitionA_seed689509_v3r2/cells/case69_S1_seed689509/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "S1",
+      "seed": "689509",
+      "cell": "v3r2/runs/dev_partitionA_seed689509_v3r2/cells/case69_S1_seed689509/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.009436274509803923",
+      "mean_violation_magnitude_pu_normal_pf": "1.674924633224659e-05",
+      "active_loss_mw_mean_normal_pf": "0.24820782751630355",
+      "executed_q_mvar_device_delta_l1_sum": "116.90206683460903",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "6c69a8d36275687f0dcd9bb17aea40d04d4c1c7cb2382eca600052e39b5ae989",
+      "profile_sha256": "d8c5ec6088e02562548db6b0e483fcf475e936c5045d3b040d71871245a10c0f"
+    }
+  },
+  {
+    "cell": "v3r2/runs/queued_D5_partitionA_seed689509_v3r2/cells/case69_P1_D5_seed689509/attempt_001",
+    "version": "v3r2",
+    "method": "P1_D5",
+    "seed": "689509",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "2e7200b808c3035a3094819ab4cf25f8d300b9eca7e14381f6f2bdf4641ffc35",
+    "checkpoints": [
+      "v3r2/runs/queued_D5_partitionA_seed689509_v3r2/cells/case69_P1_D5_seed689509/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "v3r2/runs/queued_D5_partitionA_seed689509_v3r2/cells/case69_P1_D5_seed689509/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "v3r2/runs/queued_D5_partitionA_seed689509_v3r2/cells/case69_P1_D5_seed689509/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "P1_D5",
+      "seed": "689509",
+      "cell": "v3r2/runs/queued_D5_partitionA_seed689509_v3r2/cells/case69_P1_D5_seed689509/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.024065563725490194",
+      "mean_violation_magnitude_pu_normal_pf": "8.453438856272178e-05",
+      "active_loss_mw_mean_normal_pf": "0.24120460295013876",
+      "executed_q_mvar_device_delta_l1_sum": "281.7336616053015",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "6c69a8d36275687f0dcd9bb17aea40d04d4c1c7cb2382eca600052e39b5ae989",
+      "profile_sha256": "940cdf793756a213e51754798587a93ebec66389b1f22f39a4b08b9dcce3691c"
+    }
+  },
+  {
+    "cell": "v3r3/runs/dev_D6_refinement_seed689509_v3r3/cells/case69_P1_D6_AFLOOR03_seed689509/attempt_001",
+    "version": "v3r3",
+    "method": "P1_D6_AFLOOR03",
+    "seed": "689509",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "8a0546ad254352be1d0ba1ee5eacd7e2f0f97db8eefd516e92b5a1a7167a5b2c",
+    "checkpoints": [
+      "v3r3/runs/dev_D6_refinement_seed689509_v3r3/cells/case69_P1_D6_AFLOOR03_seed689509/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "v3r3/runs/dev_D6_refinement_seed689509_v3r3/cells/case69_P1_D6_AFLOOR03_seed689509/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "v3r3/runs/dev_D6_refinement_seed689509_v3r3/cells/case69_P1_D6_AFLOOR03_seed689509/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "P1_D6_AFLOOR03",
+      "seed": "689509",
+      "cell": "v3r3/runs/dev_D6_refinement_seed689509_v3r3/cells/case69_P1_D6_AFLOOR03_seed689509/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.017677696078431376",
+      "mean_violation_magnitude_pu_normal_pf": "3.807683069225443e-05",
+      "active_loss_mw_mean_normal_pf": "0.2358838103164011",
+      "executed_q_mvar_device_delta_l1_sum": "224.8331342780853",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "13ff262a731c0c1ae13b70d4b642309a8249f1a2edd0d30d24aee21a9488fd7f",
+      "profile_sha256": "49234f69b4d485ca452f65555c9283690cef5d58f6747d7793d8d996a283c845"
+    }
+  },
+  {
+    "cell": "v3r3/runs/dev_D6_refinement_seed689509_v3r3/cells/case69_P1_D6_RCLR05_seed689509/attempt_001",
+    "version": "v3r3",
+    "method": "P1_D6_RCLR05",
+    "seed": "689509",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "6fe8d2862f13c84bf45cf14259af6db4b169fe3d43965b353ffe52f2de849067",
+    "checkpoints": [
+      "v3r3/runs/dev_D6_refinement_seed689509_v3r3/cells/case69_P1_D6_RCLR05_seed689509/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "v3r3/runs/dev_D6_refinement_seed689509_v3r3/cells/case69_P1_D6_RCLR05_seed689509/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "v3r3/runs/dev_D6_refinement_seed689509_v3r3/cells/case69_P1_D6_RCLR05_seed689509/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "P1_D6_RCLR05",
+      "seed": "689509",
+      "cell": "v3r3/runs/dev_D6_refinement_seed689509_v3r3/cells/case69_P1_D6_RCLR05_seed689509/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.02424938725490196",
+      "mean_violation_magnitude_pu_normal_pf": "8.049192565156122e-05",
+      "active_loss_mw_mean_normal_pf": "0.22896398737353313",
+      "executed_q_mvar_device_delta_l1_sum": "238.05297604044253",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "13ff262a731c0c1ae13b70d4b642309a8249f1a2edd0d30d24aee21a9488fd7f",
+      "profile_sha256": "466f0a70b3222d64e82decf6cf050c467ba7dbd0274f11be463623894bbe14eb"
+    }
+  },
+  {
+    "cell": "v3r3/runs/dev_D6_refinement_seed689509_v3r3/cells/case69_P1_D6_seed689509/attempt_001",
+    "version": "v3r3",
+    "method": "P1_D6",
+    "seed": "689509",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "bbd8a7851ea511fa66c9157c80d18931e71f8c1008cc1b2b069ce7cae4439aef",
+    "checkpoints": [
+      "v3r3/runs/dev_D6_refinement_seed689509_v3r3/cells/case69_P1_D6_seed689509/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "v3r3/runs/dev_D6_refinement_seed689509_v3r3/cells/case69_P1_D6_seed689509/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "v3r3/runs/dev_D6_refinement_seed689509_v3r3/cells/case69_P1_D6_seed689509/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "P1_D6",
+      "seed": "689509",
+      "cell": "v3r3/runs/dev_D6_refinement_seed689509_v3r3/cells/case69_P1_D6_seed689509/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.020741421568627454",
+      "mean_violation_magnitude_pu_normal_pf": "6.475691199584736e-05",
+      "active_loss_mw_mean_normal_pf": "0.22509066073737452",
+      "executed_q_mvar_device_delta_l1_sum": "167.31276424689958",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "13ff262a731c0c1ae13b70d4b642309a8249f1a2edd0d30d24aee21a9488fd7f",
+      "profile_sha256": "38c9ac8d6fdc5420188ea7577c5929be759b0fec033f6c91ce6a093375b39257"
+    }
+  },
+  {
+    "cell": "confirmation_20261015/runs/partitionA_seed654624/cells/case69_P1_D0_seed654624/attempt_001",
+    "version": "confirmation",
+    "method": "P1_D0",
+    "seed": "654624",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "1263ca97914edb9243b15b00aa8a3ddd590165ccf2999364f689c80a333c60b1",
+    "checkpoints": [
+      "confirmation_20261015/runs/partitionA_seed654624/cells/case69_P1_D0_seed654624/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "confirmation_20261015/runs/partitionA_seed654624/cells/case69_P1_D0_seed654624/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "confirmation_20261015/runs/partitionA_seed654624/cells/case69_P1_D0_seed654624/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "P1_D0",
+      "seed": "654624",
+      "cell": "confirmation_20261015/runs/partitionA_seed654624/cells/case69_P1_D0_seed654624/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.02303921568627451",
+      "mean_violation_magnitude_pu_normal_pf": "6.894060431581534e-05",
+      "active_loss_mw_mean_normal_pf": "0.22242379046776714",
+      "executed_q_mvar_device_delta_l1_sum": "198.2888280402103",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "2959b15cd8882724b7a77674a7edaf0be952ae5ce85f0dbcf11c62e172f75f19",
+      "profile_sha256": "c97c8d512a42332426a80e8495e4bd204b3c07e84ac3595141ee69bc514f115e"
+    }
+  },
+  {
+    "cell": "confirmation_20261015/runs/partitionA_seed654624/cells/case69_P1_D6_seed654624/attempt_001",
+    "version": "confirmation",
+    "method": "P1_D6",
+    "seed": "654624",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "2f5ad7f68bcdff6c7525c6a3b1f086cfdb904fbe0d22a8500155192febea3a11",
+    "checkpoints": [
+      "confirmation_20261015/runs/partitionA_seed654624/cells/case69_P1_D6_seed654624/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "confirmation_20261015/runs/partitionA_seed654624/cells/case69_P1_D6_seed654624/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "confirmation_20261015/runs/partitionA_seed654624/cells/case69_P1_D6_seed654624/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "P1_D6",
+      "seed": "654624",
+      "cell": "confirmation_20261015/runs/partitionA_seed654624/cells/case69_P1_D6_seed654624/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.01536458333333333",
+      "mean_violation_magnitude_pu_normal_pf": "3.408072109086348e-05",
+      "active_loss_mw_mean_normal_pf": "0.2314673778541761",
+      "executed_q_mvar_device_delta_l1_sum": "155.37054560943798",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "2959b15cd8882724b7a77674a7edaf0be952ae5ce85f0dbcf11c62e172f75f19",
+      "profile_sha256": "d034e67a8c27e0ff41e5be4b8fc666553b66978efac96f16cc26ed5d351dcba8"
+    }
+  },
+  {
+    "cell": "confirmation_20261015/runs/partitionA_seed654624/cells/case69_S0_seed654624/attempt_001",
+    "version": "confirmation",
+    "method": "S0",
+    "seed": "654624",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "cb0049dd97734a09473381bf4881d43fb08bf23b14f48a0c3a627761578cf668",
+    "checkpoints": [
+      "confirmation_20261015/runs/partitionA_seed654624/cells/case69_S0_seed654624/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "confirmation_20261015/runs/partitionA_seed654624/cells/case69_S0_seed654624/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "confirmation_20261015/runs/partitionA_seed654624/cells/case69_S0_seed654624/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "S0",
+      "seed": "654624",
+      "cell": "confirmation_20261015/runs/partitionA_seed654624/cells/case69_S0_seed654624/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.027435661764705882",
+      "mean_violation_magnitude_pu_normal_pf": "0.00010790397400862377",
+      "active_loss_mw_mean_normal_pf": "0.22681540357920066",
+      "executed_q_mvar_device_delta_l1_sum": "131.33828405194038",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "2959b15cd8882724b7a77674a7edaf0be952ae5ce85f0dbcf11c62e172f75f19",
+      "profile_sha256": "cc5b469be9f5e738b4a86c5437ac1fc7d00d7e1b382691478ca78015ac878c74"
+    }
+  },
+  {
+    "cell": "confirmation_20261015/runs/partitionA_seed654624/cells/case69_S1_seed654624/attempt_001",
+    "version": "confirmation",
+    "method": "S1",
+    "seed": "654624",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "4e53310758585a6f1c6cdf779319bb79d1d4815ed22e620f558200ef4a47697a",
+    "checkpoints": [
+      "confirmation_20261015/runs/partitionA_seed654624/cells/case69_S1_seed654624/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "confirmation_20261015/runs/partitionA_seed654624/cells/case69_S1_seed654624/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "confirmation_20261015/runs/partitionA_seed654624/cells/case69_S1_seed654624/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "S1",
+      "seed": "654624",
+      "cell": "confirmation_20261015/runs/partitionA_seed654624/cells/case69_S1_seed654624/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.019745710784313725",
+      "mean_violation_magnitude_pu_normal_pf": "6.82816437693357e-05",
+      "active_loss_mw_mean_normal_pf": "0.23261063849729666",
+      "executed_q_mvar_device_delta_l1_sum": "156.13669005274215",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "2959b15cd8882724b7a77674a7edaf0be952ae5ce85f0dbcf11c62e172f75f19",
+      "profile_sha256": "e82bcf98eab660bb92a5f8146e08062c20eb859cdbdee695317e7ed1bcd699d1"
+    }
+  },
+  {
+    "cell": "confirmation_20261015/runs/partitionA_seed824148/cells/case69_P1_D0_seed824148/attempt_001",
+    "version": "confirmation",
+    "method": "P1_D0",
+    "seed": "824148",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "42478c745f33983d726fa21770d148fb48acbdd87549475778cdbc7506b5047b",
+    "checkpoints": [
+      "confirmation_20261015/runs/partitionA_seed824148/cells/case69_P1_D0_seed824148/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "confirmation_20261015/runs/partitionA_seed824148/cells/case69_P1_D0_seed824148/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "confirmation_20261015/runs/partitionA_seed824148/cells/case69_P1_D0_seed824148/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "P1_D0",
+      "seed": "824148",
+      "cell": "confirmation_20261015/runs/partitionA_seed824148/cells/case69_P1_D0_seed824148/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.018918504901960786",
+      "mean_violation_magnitude_pu_normal_pf": "6.0906428399032146e-05",
+      "active_loss_mw_mean_normal_pf": "0.216064996118235",
+      "executed_q_mvar_device_delta_l1_sum": "136.09037470191726",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "2959b15cd8882724b7a77674a7edaf0be952ae5ce85f0dbcf11c62e172f75f19",
+      "profile_sha256": "c29f3c8db69a5bce287839a2e18595fee405dc494269e7d822bc9f4f85e8cb2c"
+    }
+  },
+  {
+    "cell": "confirmation_20261015/runs/partitionA_seed824148/cells/case69_P1_D6_seed824148/attempt_001",
+    "version": "confirmation",
+    "method": "P1_D6",
+    "seed": "824148",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "3004098c1a09da6ff5e6702e76c0721075365bb177c44e353bc5ec7d3f0b6a70",
+    "checkpoints": [
+      "confirmation_20261015/runs/partitionA_seed824148/cells/case69_P1_D6_seed824148/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "confirmation_20261015/runs/partitionA_seed824148/cells/case69_P1_D6_seed824148/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "confirmation_20261015/runs/partitionA_seed824148/cells/case69_P1_D6_seed824148/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "P1_D6",
+      "seed": "824148",
+      "cell": "confirmation_20261015/runs/partitionA_seed824148/cells/case69_P1_D6_seed824148/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.015778186274509803",
+      "mean_violation_magnitude_pu_normal_pf": "3.8261799007188475e-05",
+      "active_loss_mw_mean_normal_pf": "0.21871641645180517",
+      "executed_q_mvar_device_delta_l1_sum": "115.84778142993582",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "2959b15cd8882724b7a77674a7edaf0be952ae5ce85f0dbcf11c62e172f75f19",
+      "profile_sha256": "02743c9361a16b299585e9fa8a4e1d793bd65b57d5ff76f28e6d66ef62e8219a"
+    }
+  },
+  {
+    "cell": "confirmation_20261015/runs/partitionA_seed824148/cells/case69_S0_seed824148/attempt_001",
+    "version": "confirmation",
+    "method": "S0",
+    "seed": "824148",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "5182f1f463119aebf212c010a5063659c13ba1fcd958fb1e3558591c5e3f2b05",
+    "checkpoints": [
+      "confirmation_20261015/runs/partitionA_seed824148/cells/case69_S0_seed824148/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "confirmation_20261015/runs/partitionA_seed824148/cells/case69_S0_seed824148/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "confirmation_20261015/runs/partitionA_seed824148/cells/case69_S0_seed824148/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "S0",
+      "seed": "824148",
+      "cell": "confirmation_20261015/runs/partitionA_seed824148/cells/case69_S0_seed824148/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.027068014705882354",
+      "mean_violation_magnitude_pu_normal_pf": "0.0001032397489824242",
+      "active_loss_mw_mean_normal_pf": "0.2154291261893146",
+      "executed_q_mvar_device_delta_l1_sum": "87.64957410008735",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "2959b15cd8882724b7a77674a7edaf0be952ae5ce85f0dbcf11c62e172f75f19",
+      "profile_sha256": "2777ebdecba681976727eb1ea98994c5f1a3294edf44198554728cce070299a5"
+    }
+  },
+  {
+    "cell": "confirmation_20261015/runs/partitionA_seed824148/cells/case69_S1_seed824148/attempt_001",
+    "version": "confirmation",
+    "method": "S1",
+    "seed": "824148",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "ceb109606c44eb3db6104b6235a1ce83261ad06a0b34c417e21279618296e5b0",
+    "checkpoints": [
+      "confirmation_20261015/runs/partitionA_seed824148/cells/case69_S1_seed824148/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "confirmation_20261015/runs/partitionA_seed824148/cells/case69_S1_seed824148/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "confirmation_20261015/runs/partitionA_seed824148/cells/case69_S1_seed824148/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "S1",
+      "seed": "824148",
+      "cell": "confirmation_20261015/runs/partitionA_seed824148/cells/case69_S1_seed824148/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.011580882352941175",
+      "mean_violation_magnitude_pu_normal_pf": "2.9538531250489496e-05",
+      "active_loss_mw_mean_normal_pf": "0.2350478866337619",
+      "executed_q_mvar_device_delta_l1_sum": "111.55154226537884",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "2959b15cd8882724b7a77674a7edaf0be952ae5ce85f0dbcf11c62e172f75f19",
+      "profile_sha256": "55120cc5e595c9cfe903ca7686b9e21b32eb6f060e30be2ff45339280ba2ef79"
+    }
+  },
+  {
+    "cell": "v4_actor_adaptation_20261015/runs/screen_seed689509/cells/case69_P1_D6_AG025_seed689509/attempt_001",
+    "version": "v4",
+    "method": "P1_D6_AG025",
+    "seed": "689509",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "80e2c0b51d531eac8eacac8a8080b89eb55dc41aafcf19f77bb97e9dd97c78ec",
+    "checkpoints": [
+      "v4_actor_adaptation_20261015/runs/screen_seed689509/cells/case69_P1_D6_AG025_seed689509/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "v4_actor_adaptation_20261015/runs/screen_seed689509/cells/case69_P1_D6_AG025_seed689509/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "v4_actor_adaptation_20261015/runs/screen_seed689509/cells/case69_P1_D6_AG025_seed689509/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "P1_D6_AG025",
+      "seed": "689509",
+      "cell": "v4_actor_adaptation_20261015/runs/screen_seed689509/cells/case69_P1_D6_AG025_seed689509/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.023590686274509803",
+      "mean_violation_magnitude_pu_normal_pf": "6.995806691666196e-05",
+      "active_loss_mw_mean_normal_pf": "0.22806128052097593",
+      "executed_q_mvar_device_delta_l1_sum": "180.10949245600378",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "5be4c1a14c3c4c4b31adaa42f2e94e83f2c2083bd156a9cf7d8e030f5b7f97c9",
+      "profile_sha256": "9ab649f2eeb4a5d8be4d30abcd97fc748b35558d58a942d353c6fb00757f8fb2"
+    }
+  },
+  {
+    "cell": "v4_actor_adaptation_20261015/runs/screen_seed689509/cells/case69_P1_D6_ALR05_seed689509/attempt_001",
+    "version": "v4",
+    "method": "P1_D6_ALR05",
+    "seed": "689509",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "43530c2c294204855e28b0bca65cda622c8387b8abb12359456cca0eb00013ca",
+    "checkpoints": [
+      "v4_actor_adaptation_20261015/runs/screen_seed689509/cells/case69_P1_D6_ALR05_seed689509/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "v4_actor_adaptation_20261015/runs/screen_seed689509/cells/case69_P1_D6_ALR05_seed689509/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "v4_actor_adaptation_20261015/runs/screen_seed689509/cells/case69_P1_D6_ALR05_seed689509/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "P1_D6_ALR05",
+      "seed": "689509",
+      "cell": "v4_actor_adaptation_20261015/runs/screen_seed689509/cells/case69_P1_D6_ALR05_seed689509/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.02190563725490196",
+      "mean_violation_magnitude_pu_normal_pf": "5.7784477224231704e-05",
+      "active_loss_mw_mean_normal_pf": "0.23131939222028927",
+      "executed_q_mvar_device_delta_l1_sum": "153.7562850767057",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "5be4c1a14c3c4c4b31adaa42f2e94e83f2c2083bd156a9cf7d8e030f5b7f97c9",
+      "profile_sha256": "67e8d53e4b8ac72a95b2a35b074c2cd3bf89c36fd3453d81e3d5e98a3fb58b0f"
+    }
+  },
+  {
+    "cell": "v4_actor_adaptation_20261015/runs/screen_seed689509/cells/case69_P1_D6_seed689509/attempt_001",
+    "version": "v4",
+    "method": "P1_D6",
+    "seed": "689509",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "0c6c592bb16d3b154120b12d2833755e3f15d46130314066b529826e163e9655",
+    "checkpoints": [
+      "v4_actor_adaptation_20261015/runs/screen_seed689509/cells/case69_P1_D6_seed689509/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "v4_actor_adaptation_20261015/runs/screen_seed689509/cells/case69_P1_D6_seed689509/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "v4_actor_adaptation_20261015/runs/screen_seed689509/cells/case69_P1_D6_seed689509/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "P1_D6",
+      "seed": "689509",
+      "cell": "v4_actor_adaptation_20261015/runs/screen_seed689509/cells/case69_P1_D6_seed689509/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.020741421568627454",
+      "mean_violation_magnitude_pu_normal_pf": "6.475691199584736e-05",
+      "active_loss_mw_mean_normal_pf": "0.22509066073737452",
+      "executed_q_mvar_device_delta_l1_sum": "167.31276424689958",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "5be4c1a14c3c4c4b31adaa42f2e94e83f2c2083bd156a9cf7d8e030f5b7f97c9",
+      "profile_sha256": "0acccc17caa69492917bb1d7bdc217c59246436248af83d8ce5fdff0d9575438"
+    }
+  },
+  {
+    "cell": "v4_actor_adaptation_20261015/runs/screen_seed689509/cells/case69_S1_ALR05_seed689509/attempt_001",
+    "version": "v4",
+    "method": "S1_ALR05",
+    "seed": "689509",
+    "completed_epochs": 200,
+    "env_steps": 19200,
+    "epoch_scalar_files": 200,
+    "completion_receipt_sha256": "5ca345bbe3c2641c3fa0c516c259b681d6bdbcf5ed530588dd13d2459adf4f10",
+    "checkpoints": [
+      "v4_actor_adaptation_20261015/runs/screen_seed689509/cells/case69_S1_ALR05_seed689509/attempt_001/checkpoints/checkpoint_epoch_100.pth",
+      "v4_actor_adaptation_20261015/runs/screen_seed689509/cells/case69_S1_ALR05_seed689509/attempt_001/checkpoints/checkpoint_epoch_150.pth",
+      "v4_actor_adaptation_20261015/runs/screen_seed689509/cells/case69_S1_ALR05_seed689509/attempt_001/checkpoints/checkpoint_epoch_200.pth"
+    ],
+    "endpoint_metrics": {
+      "candidate": "S1_ALR05",
+      "seed": "689509",
+      "cell": "v4_actor_adaptation_20261015/runs/screen_seed689509/cells/case69_S1_ALR05_seed689509/attempt_001",
+      "completed_epochs": "200",
+      "env_steps": "19200",
+      "bus_time_violation_frequency": "0.00902267156862745",
+      "mean_violation_magnitude_pu_normal_pf": "1.582037774515138e-05",
+      "active_loss_mw_mean_normal_pf": "0.24969037040385214",
+      "executed_q_mvar_device_delta_l1_sum": "131.99899755052377",
+      "pf_failure_count": "0.0",
+      "severe_bus_time_violation_frequency": "0.0",
+      "source_sha256": "5be4c1a14c3c4c4b31adaa42f2e94e83f2c2083bd156a9cf7d8e030f5b7f97c9",
+      "profile_sha256": "fa03bd6af2d920bf30ce799fb856b564a73525d893c48317391cce2f5a4d016c"
+    }
+  }
+]

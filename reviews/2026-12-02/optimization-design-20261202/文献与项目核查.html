@@ -1,0 +1,152 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>文献与项目核查</title><style>body{max-width:1120px;margin:44px auto;padding:0 28px;font:18px/1.8 "Times New Roman",SimSun,serif;color:#22313c;background:#fcfcf9}h1,h2,h3{font-family:"Microsoft YaHei",sans-serif;line-height:1.4}h1{font-size:30px}h2{font-size:24px;border-bottom:1px solid #ccd5d6;padding-bottom:8px;margin-top:38px}h3{font-size:20px}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65;display:block;overflow-x:auto}td,th{padding:9px 12px;border:1px solid #d6dddd;vertical-align:top}th{background:#eaf0ee}tr:nth-child(even){background:#f4f7f5}a{color:#146476}img{max-width:100%;height:auto}pre{white-space:pre-wrap;word-break:break-word;padding:18px;background:#eef2f2;font-size:14px}code{font-family:Consolas,monospace}p,li{overflow-wrap:anywhere}nav{font:14px "Microsoft YaHei",sans-serif;color:#52666b}@media print{body{margin:0;max-width:none;font-size:11pt}table{font-size:9pt}h2,h3{break-after:avoid}img,tr{break-inside:avoid}}</style></head><body><nav><a href="README.html">本轮研究索引</a> · 2026-12-02 · 未执行新实验</nav><h1>文献与项目核查：哪些可以借鉴，哪些不能直接搬用</h1>
+<p>检索/核查日期：2026-12-02。围绕已观察到的失效问题选择资料，不以论文数量代替证据。论文页和关键方法段落在云端阅读；GitHub 仅使用只读 API 查看小型源码、提交和许可证，没有下载项目、数据集或权重。以下“读到方法段”不表示逐行复现了全部论文和附录。</p>
+<h2>1. 文献证据矩阵</h2>
+<table>
+<thead>
+<tr>
+<th>ID / 原始来源</th>
+<th>本轮阅读深度</th>
+<th>与本项目的关联</th>
+<th>可迁移内容</th>
+<th>必须保留的限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L01 <a href="https://proceedings.mlr.press/v202/che23a.html">Che, Vasan &amp; Mahmood, ICML 2023：Correcting discount-factor mismatch in on-policy policy gradient methods</a></td>
+<td>会议摘要与问题说明</td>
+<td>反驳“起点折扣贡献就是 Actor 梯度贡献”</td>
+<td>检查 value、状态分布与优化目标是否匹配的分析框架</td>
+<td>针对 on-policy；不直接把其修正用于当前 off-policy SAC，不作为 γ=1 的效果证据</td>
+</tr>
+<tr>
+<td>L02 <a href="https://proceedings.iclr.cc/paper_files/paper/2024/file/2f8b56543953d60f262fb2c4b85c50b3-Paper-Conference.pdf">Wu et al., ICLR 2024：Off-Policy Primal-Dual Safe Reinforcement Learning / CAL</a></td>
+<td>全文可访问；读方法 3.1–3.3、算法及局限相关段落</td>
+<td>Cost 估计误差可能误导 dual；与旧校准有关</td>
+<td>ensemble 的保守估计及其受控消融</td>
+<td>本项目误差并非全是低估；保守性可能损害 reward；不能把启发式 UCB 当统计安全证书</td>
+</tr>
+<tr>
+<td>L03 <a href="https://arxiv.org/html/2405.08443v2">Qu, Ma &amp; Wu, IJCAI 2024：Safety Constrained Multi-Agent Reinforcement Learning for Active Voltage Control / MA-DELC</a></td>
+<td>方法 3–4 节及算法，作者公开全文</td>
+<td>最接近“电压控制 + Cost critic + dual”的前例</td>
+<td>区分策略改善的长期 Cost 与 dual 估计问题；明确比较 Cost 定义</td>
+<td>其额外估计器是一阶即时 Cost，不能与本项目起点折扣预算直接互换；不是三步 TD 的现成修复</td>
+</tr>
+<tr>
+<td>L04 <a href="https://arxiv.org/pdf/2111.15152">Chen et al., 2021 preprint：SAVER</a></td>
+<td>全文可访问；重点读潮流模型、安全投影和局限</td>
+<td>针对不安全动作做物理投影</td>
+<td>基于电压灵敏度/线性模型的动作投影</td>
+<td>线性化依赖网络知识；不能直接推出本项目非线性 AC、ramp 耦合下的硬安全</td>
+</tr>
+<tr>
+<td>L05 <a href="https://www.ifaamas.org/Proceedings/aamas2023/pdfs/p1533.pdf">Shi et al., AAMAS 2023：Multi-Agent Reinforcement Learning with Safety Layer for Active Voltage Control</a></td>
+<td>全文可访问；方法及执行信息要求</td>
+<td>与“安全层 + MARL + 学习修正”高度接近</td>
+<td>学习电压预测、局部近似修正和减小在线依赖的思路</td>
+<td>训练/执行的全局信息不同；“安全层+蒸馏”已有前例，不能当新颖性结论</td>
+</tr>
+<tr>
+<td>L06 <a href="https://www.mdpi.com/1424-8220/26/18/5752">Jin et al., Sensors 2026：Telemetry-Robust Safe Zero-Shot Graph MARL for AVC / GRAS-AVC</a></td>
+<td>期刊全文方法 3.3、3.6、3.7 及 selector 核查；对应代码</td>
+<td>最接近可复用的同状态 AC 动作比较</td>
+<td>对 proposal/fallback 分别做不推进时间的潮流，记录干预及模型偏差</td>
+<td>全局模型增强的控制器；其指标、数据、时间步和设备设置不同，论文增益不能移植；并非原项目 actual ΔQ 受控的证明</td>
+</tr>
+<tr>
+<td>L07 <a href="https://proceedings.mlr.press/v119/stooke20a.html">Stooke, Achiam &amp; Abbeel, ICML 2020：Responsive Safety in RL by PID Lagrangian Methods</a></td>
+<td>官方摘要</td>
+<td>仅当 λ 明确振荡/过冲时相关</td>
+<td>dual 动态的诊断和稳定化思路</td>
+<td>本轮没有完整 λ 曲线，未证明振荡；因此不进入前三个主动候选</td>
+</tr>
+<tr>
+<td>L08 <a href="https://proceedings.mlr.press/v70/achiam17a.html">Achiam et al., ICML 2017：Constrained Policy Optimization</a></td>
+<td>官方摘要</td>
+<td>对照受约束优化的任务定义</td>
+<td>区分 reward 与 constraint，明确约束量</td>
+<td>不因论文有理论结论就宣称本工程逐时电压安全；整套替换成本高，未推荐直接迁移</td>
+</tr>
+</tbody>
+</table>
+<p>上述文献支持的是机制选择和适用边界，不是已经证明原项目会获益。MA-DELC 的一步估计与累计约束口径尤其需要自行推导；论文公式不能免除本项目的单位、动作身份和预算审计。</p>
+<h2>2. GitHub 代码可复用性</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>本轮冻结提交 / 许可证</th>
+<th>实际查到的实现</th>
+<th>复用建议与状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ZifanWu/CAL/tree/e4087cc5fdd558b28a16dbcf54c0130952422d98">ZifanWu/CAL</a></td>
+<td><code>e4087cc5fdd558b28a16dbcf54c0130952422d98</code>；MIT</td>
+<td><code>agent/cal.py</code>、<code>agent/model.py</code>、arguments、README；Cost ensemble 的 mean+std，Actor/dual 和 reward twin 路径</td>
+<td>可参考受控 Cost ensemble；不能原样替换整个训练器。代码可读，未安装、未运行</td>
+</tr>
+<tr>
+<td><a href="https://github.com/jby90/safe-zero-shot-graph-avc/tree/9ad63c5405bc0155b7cb4ea492f08e2906ce3a0e">jby90/safe-zero-shot-graph-avc</a></td>
+<td><code>9ad63c5405bc0155b7cb4ea492f08e2906ce3a0e</code>；MIT</td>
+<td><code>environment.py</code> 的 proposal/fallback AC 风险选择、模型偏差分支；另读 safety.py 和 mismatch 脚本</td>
+<td>可借鉴候选审计/日志。无需下载其图网络权重、大数据或迁移整个环境</td>
+</tr>
+<tr>
+<td><a href="https://github.com/RLattempt/safeMARL-for-MAPDN">RLattempt/safeMARL-for-MAPDN</a></td>
+<td>无可解析 commit；许可证未识别</td>
+<td>GitHub 元数据 size=0，commits/main 返回 HTTP409 “Git Repository is empty”</td>
+<td>这是检索到的同名候选库，论文未核实其作者归属；不能列为已验证可复用的官方实现</td>
+</tr>
+<tr>
+<td><a href="https://github.com/osqp/osqp/tree/1572ae068e9ce9ca723cf8223548ade1ff7acc29">osqp/osqp</a></td>
+<td><code>1572ae068e9ce9ca723cf8223548ade1ff7acc29</code>；Apache-2.0</td>
+<td>README 与官方凸 QP 问题说明</td>
+<td>可作为未来 QP 求解器；没有安装或运行，不负责建立电网模型和保证真实 AC 安全</td>
+</tr>
+</tbody>
+</table>
+<p>提交身份、源码文件 SHA-256/Git blob、实际读取字节数、关键行均在 <a href="evidence/remote_project_audit.json">remote_project_audit.json</a>。所选源码共读取 <strong>65,313 字节</strong>，保存在本地的是元数据及行号摘录，没有镜像源码仓库。</p>
+<h3>CAL 的迁移检查</h3>
+<p>代码里的 Cost 保守项出现在 Actor 与 dual 路径；dual 使用 replay 当前状态/已采样动作，而原项目是完整 episode 的起点状态分布。CAL 还含自身的预算换算、reward twin、目标选择和梯度修正。直接换库会同时改变多个因素。建议只借鉴 Cost 估计组件，并在原分支中保持其余合同一致。<a href="https://github.com/ZifanWu/CAL/blob/e4087cc5fdd558b28a16dbcf54c0130952422d98/agent/cal.py#L143">固定代码</a></p>
+<h3>GRAS-AVC 的迁移检查</h3>
+<p>初读 <code>safety.py</code> 只能看到电压 droop；继续追到 <code>environment.py</code> 才发现实际 AC 候选比较在 324–384 行，模型偏差分支在 536–560 行。不能由一个辅助文件推断论文没有 AC 筛选。另一方面，该 selector 按电压风险选择，不直接提供本项目对全天网损和 actual ΔQ 的限制，适合借鉴审计结构，不能照抄其效果结论。<a href="https://github.com/jby90/safe-zero-shot-graph-avc/blob/9ad63c5405bc0155b7cb4ea492f08e2906ce3a0e/universal_graph_marl/environment.py#L324">固定代码</a></p>
+<h3>SAVER / MA-DELC</h3>
+<p>本次检索没有找到能与论文作者链接相互核验、并可直接读取核心实现的仓库。因此记录为“原论文机制可参考，官方实现未核验”，不写“没有代码”，也不虚构下载位置。</p>
+<h3>上一轮已经核验的项目</h3>
+<p>OmniSafe、safe-control-gym、PFLlib 的先前源码记录继续作为背景，见 <a href="../evidence/literature_implementation_audit.json">上一轮项目核查</a>。本轮不重新下载。OmniSafe 的 SACLag 不会自动修正本项目的执行策略差异；safe-control-gym 的机器人安全模块不是电网接口；PFLlib 的私人头/表示分离不能抹去原项目已经使用私人头的事实。</p>
+<h2>3. 新颖性和工程价值分开判断</h2>
+<table>
+<thead>
+<tr>
+<th>拟议内容</th>
+<th>目前能支持什么</th>
+<th>目前不能支持什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>随机训练、确定性部署的安全分支一致性</td>
+<td>原项目有明确数据和源码线索，值得做反事实</td>
+<td>尚未做全面新颖性检索，不能命名成首创算法或保证优于原 S</td>
+</tr>
+<tr>
+<td>受网损/实际 ΔQ 限制的 Q 修正</td>
+<td>针对当前用户目标，可直接衡量改善空间</td>
+<td>QP、安全层、残差学习或蒸馏本身不是新的贡献</td>
+</tr>
+<tr>
+<td>Cost ensemble 保守估计</td>
+<td>有已有理论/实现支撑，能做小规模机制比较</td>
+<td>本项目误差并非普遍低估，不支持默认加网络</td>
+</tr>
+<tr>
+<td>联邦继续作为论文主线</td>
+<td>若另建异构客户端泛化/通信成本任务，可重新评估</td>
+<td>不能把同一电网分区共享自动解释为隐私约束，也不能忽略已有负迁移</td>
+</tr>
+</tbody>
+</table>
+<p>研究主张可先表述为：<strong>在一个已有较强基线的无功控制任务中，识别并检验安全代理、部署策略与实际控制代价之间的错位，建立能被反例推翻的改进方案。</strong> 能否形成算法贡献，要由未来受控结果决定。</p></body></html>

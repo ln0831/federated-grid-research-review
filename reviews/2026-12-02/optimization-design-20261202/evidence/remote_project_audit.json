@@ -1,0 +1,2485 @@
+[
+  {
+    "repo": "ZifanWu/CAL",
+    "url": "https://github.com/ZifanWu/CAL",
+    "default_branch": "main",
+    "license": "MIT",
+    "inspected_at_utc": "2026-12-01T20:56:57.806124+00:00",
+    "files": [
+      {
+        "path": "README.md",
+        "bytes": 2876,
+        "blob_sha": "e9bf096e670afd88b9cc067617738489933068ac",
+        "sha256": "67064e4b851d3ac50b9f5aab159b92d7fb51bf0f4c7d505ce30f941e03a30c09",
+        "url": "https://github.com/ZifanWu/CAL/blob/e4087cc5fdd558b28a16dbcf54c0130952422d98/README.md",
+        "selected_lines": [
+          {
+            "line": 12,
+            "text": "```"
+          },
+          {
+            "line": 13,
+            "text": ""
+          },
+          {
+            "line": 14,
+            "text": "We follow the environment implementation in the [CVPO repo](https://github.com/liuzuxin/cvpo-safe-rl/tree/main/envs/safety-gym) to accelerate the training process. All the compared baselines in the paper are also evaluated on this environment. For further description about the environment implementation, please refer to Appendix B.2 in the [CVPO paper](https://arxiv.org/abs/2201.11927)."
+          },
+          {
+            "line": 15,
+            "text": ""
+          },
+          {
+            "line": 16,
+            "text": "### MuJoCo"
+          },
+          {
+            "line": 17,
+            "text": ""
+          }
+        ]
+      },
+      {
+        "path": "agent/cal.py",
+        "bytes": 9498,
+        "blob_sha": "fe60295b4adff9770be81a64da3a625af27870a6",
+        "sha256": "d2cc5a5d536646dac603c54821ed25448349855239f5ec55a1e2ccd2d83e7883",
+        "url": "https://github.com/ZifanWu/CAL/blob/e4087cc5fdd558b28a16dbcf54c0130952422d98/agent/cal.py",
+        "selected_lines": [
+          {
+            "line": 23,
+            "text": "        # Safety related params"
+          },
+          {
+            "line": 24,
+            "text": "        self.c = args.c"
+          },
+          {
+            "line": 25,
+            "text": "        self.cost_lr_scale = 1."
+          },
+          {
+            "line": 26,
+            "text": ""
+          },
+          {
+            "line": 27,
+            "text": "        # Reward critic"
+          },
+          {
+            "line": 28,
+            "text": "        self.critic = QNetwork(num_inputs, action_space.shape[0], args.hidden_size).to(device=self.device)"
+          },
+          {
+            "line": 61,
+            "text": "        self.safety_critic_targets.train()"
+          },
+          {
+            "line": 62,
+            "text": ""
+          },
+          {
+            "line": 63,
+            "text": "        # Set target cost"
+          },
+          {
+            "line": 64,
+            "text": "        if args.safetygym:"
+          },
+          {
+            "line": 65,
+            "text": "            self.target_cost = args.cost_lim * (1 - self.safety_discount**args.epoch_length) / ("
+          },
+          {
+            "line": 66,
+            "text": "                1 - self.safety_discount) / args.epoch_length if self.safety_discount < 1 else args.cost_lim"
+          },
+          {
+            "line": 67,
+            "text": "        else:"
+          },
+          {
+            "line": 68,
+            "text": "            self.target_cost = args.cost_lim"
+          },
+          {
+            "line": 69,
+            "text": "        print(\"Constraint Budget: \", self.target_cost)"
+          },
+          {
+            "line": 70,
+            "text": ""
+          },
+          {
+            "line": 71,
+            "text": ""
+          },
+          {
+            "line": 72,
+            "text": "    def train(self, training=True):"
+          },
+          {
+            "line": 87,
+            "text": ""
+          },
+          {
+            "line": 88,
+            "text": ""
+          },
+          {
+            "line": 89,
+            "text": "    def select_action(self, state, eval=False):"
+          },
+          {
+            "line": 90,
+            "text": "        state = torch.FloatTensor(state).to(self.device).unsqueeze(0)"
+          },
+          {
+            "line": 91,
+            "text": "        if eval == False:"
+          },
+          {
+            "line": 92,
+            "text": "            action, _, _ = self.policy.sample(state)"
+          },
+          {
+            "line": 96,
+            "text": ""
+          },
+          {
+            "line": 97,
+            "text": ""
+          },
+          {
+            "line": 98,
+            "text": "    def update_critic(self, state, action, reward, cost, next_state, mask):"
+          },
+          {
+            "line": 99,
+            "text": "        next_action, next_log_prob, _ = self.policy.sample(next_state)"
+          },
+          {
+            "line": 100,
+            "text": ""
+          },
+          {
+            "line": 101,
+            "text": "        # Reward critics update"
+          },
+          {
+            "line": 123,
+            "text": "            mask = torch.ones_like(mask).to(self.device)"
+          },
+          {
+            "line": 124,
+            "text": "        next_QC = next_QC_random_max.repeat(self.args.qc_ens_size, 1, 1) if self.args.intrgt_max else next_QCs"
+          },
+          {
+            "line": 125,
+            "text": "        target_QCs = cost[None, :, :].repeat(self.args.qc_ens_size, 1, 1) + \\"
+          },
+          {
+            "line": 126,
+            "text": "                    (mask[None, :, :].repeat(self.args.qc_ens_size, 1, 1) * self.safety_discount * next_QC)"
+          },
+          {
+            "line": 127,
+            "text": "        safety_critic_loss = F.mse_loss(current_QCs, target_QCs.detach())"
+          },
+          {
+            "line": 128,
+            "text": ""
+          },
+          {
+            "line": 143,
+            "text": "        with torch.no_grad():"
+          },
+          {
+            "line": 144,
+            "text": "            current_QCs = self.safety_critics(state, action_taken)"
+          },
+          {
+            "line": 145,
+            "text": "            current_std, current_mean = torch.std_mean(current_QCs, dim=0)"
+          },
+          {
+            "line": 146,
+            "text": "            if self.args.qc_ens_size == 1:"
+          },
+          {
+            "line": 147,
+            "text": "                current_std = torch.zeros_like(current_mean).to(self.device)"
+          },
+          {
+            "line": 148,
+            "text": "            current_QC = current_mean + self.args.k * current_std"
+          },
+          {
+            "line": 149,
+            "text": "        actor_std, actor_mean = torch.std_mean(actor_QCs, dim=0)"
+          },
+          {
+            "line": 150,
+            "text": "        if self.args.qc_ens_size == 1:"
+          },
+          {
+            "line": 151,
+            "text": "            actor_std = torch.zeros_like(actor_std).to(self.device)"
+          },
+          {
+            "line": 152,
+            "text": "        actor_QC = actor_mean + self.args.k * actor_std"
+          },
+          {
+            "line": 153,
+            "text": ""
+          },
+          {
+            "line": 154,
+            "text": "        # Compute gradient rectification"
+          },
+          {
+            "line": 155,
+            "text": "        self.rect = self.c * torch.mean(self.target_cost - current_QC)"
+          },
+          {
+            "line": 156,
+            "text": "        self.rect = torch.clamp(self.rect.detach(), max=self.lam.item())"
+          },
+          {
+            "line": 157,
+            "text": ""
+          },
+          {
+            "line": 158,
+            "text": "        # Policy loss"
+          },
+          {
+            "line": 175,
+            "text": ""
+          },
+          {
+            "line": 176,
+            "text": "        self.log_lam_optimizer.zero_grad()"
+          },
+          {
+            "line": 177,
+            "text": "        lam_loss = torch.mean(self.lam * (self.target_cost - current_QC).detach())"
+          },
+          {
+            "line": 178,
+            "text": "        lam_loss.backward()"
+          },
+          {
+            "line": 179,
+            "text": "        self.log_lam_optimizer.step()"
+          },
+          {
+            "line": 180,
+            "text": ""
+          },
+          {
+            "line": 187,
+            "text": "        next_state_batch = torch.FloatTensor(next_state_batch).to(self.device)"
+          },
+          {
+            "line": 188,
+            "text": "        action_batch = torch.FloatTensor(action_batch).to(self.device)"
+          },
+          {
+            "line": 189,
+            "text": "        cost_batch = torch.FloatTensor(reward_batch[:, 1]).to(self.device).unsqueeze(1)"
+          },
+          {
+            "line": 190,
+            "text": "        reward_batch = torch.FloatTensor(reward_batch[:, 0]).to(self.device).unsqueeze(1)"
+          },
+          {
+            "line": 191,
+            "text": "        mask_batch = torch.FloatTensor(mask_batch).to(self.device).unsqueeze(1)"
+          },
+          {
+            "line": 192,
+            "text": ""
+          },
+          {
+            "line": 193,
+            "text": "        self.update_critic(state_batch, action_batch, reward_batch, cost_batch, next_state_batch, mask_batch)"
+          },
+          {
+            "line": 194,
+            "text": "        self.update_actor(state_batch, action_batch)"
+          },
+          {
+            "line": 195,
+            "text": ""
+          },
+          {
+            "line": 196,
+            "text": "        if updates % self.critic_target_update_frequency == 0:"
+          }
+        ]
+      },
+      {
+        "path": "agent/model.py",
+        "bytes": 8836,
+        "blob_sha": "e90dee9e06afb5577f96cde3c057945e685f04a6",
+        "sha256": "e0c63ca2f9a46dd08fb0338413dd6d7bafc5eca1a7b5f856f4f93fb75d778fb2",
+        "url": "https://github.com/ZifanWu/CAL/blob/e4087cc5fdd558b28a16dbcf54c0130952422d98/agent/model.py",
+        "selected_lines": [
+          {
+            "line": 17,
+            "text": "# Initialize Policy weights for ensemble networks"
+          },
+          {
+            "line": 18,
+            "text": "def init_weights(m):"
+          },
+          {
+            "line": 19,
+            "text": "    def truncated_normal_init(t, mean=0.0, std=0.01):"
+          },
+          {
+            "line": 20,
+            "text": "        torch.nn.init.normal_(t, mean=mean, std=std)"
+          },
+          {
+            "line": 21,
+            "text": "        while True:"
+          },
+          {
+            "line": 22,
+            "text": "            cond = torch.logical_or(t < mean - 2 * std, t > mean + 2 * std)"
+          },
+          {
+            "line": 23,
+            "text": "            if not torch.sum(cond):"
+          },
+          {
+            "line": 24,
+            "text": "                break"
+          },
+          {
+            "line": 25,
+            "text": "            t = torch.where(cond, torch.nn.init.normal_(torch.ones(t.shape), mean=mean, std=std), t)"
+          },
+          {
+            "line": 26,
+            "text": "        return t"
+          },
+          {
+            "line": 27,
+            "text": ""
+          },
+          {
+            "line": 28,
+            "text": "    if type(m) == nn.Linear or isinstance(m, EnsembleFC):"
+          },
+          {
+            "line": 29,
+            "text": "        input_dim = m.in_features"
+          },
+          {
+            "line": 30,
+            "text": "        truncated_normal_init(m.weight, std=1 / (2 * np.sqrt(input_dim)))"
+          },
+          {
+            "line": 31,
+            "text": "        m.bias.data.fill_(0.0)"
+          },
+          {
+            "line": 32,
+            "text": ""
+          },
+          {
+            "line": 33,
+            "text": ""
+          },
+          {
+            "line": 131,
+            "text": ""
+          },
+          {
+            "line": 132,
+            "text": "        self.mean_linear = nn.Linear(hidden_dim, num_actions)"
+          },
+          {
+            "line": 133,
+            "text": "        self.log_std_linear = nn.Linear(hidden_dim, num_actions)"
+          },
+          {
+            "line": 134,
+            "text": ""
+          },
+          {
+            "line": 135,
+            "text": "        self.apply(weights_init_)"
+          },
+          {
+            "line": 136,
+            "text": ""
+          },
+          {
+            "line": 150,
+            "text": "        x = F.relu(self.linear2(x))"
+          },
+          {
+            "line": 151,
+            "text": "        mean = self.mean_linear(x)"
+          },
+          {
+            "line": 152,
+            "text": "        log_std = self.log_std_linear(x)"
+          },
+          {
+            "line": 153,
+            "text": "        log_std = torch.clamp(log_std, min=LOG_SIG_MIN, max=self.log_sig_max)"
+          },
+          {
+            "line": 154,
+            "text": "        return mean, log_std"
+          },
+          {
+            "line": 155,
+            "text": ""
+          },
+          {
+            "line": 156,
+            "text": "    def get_a_mean(self, state):"
+          },
+          {
+            "line": 157,
+            "text": "        x = F.relu(self.linear1(state))"
+          },
+          {
+            "line": 162,
+            "text": ""
+          },
+          {
+            "line": 163,
+            "text": "    def sample(self, state):"
+          },
+          {
+            "line": 164,
+            "text": "        mean, log_std = self.forward(state)"
+          },
+          {
+            "line": 165,
+            "text": "        std = log_std.exp()"
+          },
+          {
+            "line": 166,
+            "text": "        normal = Normal(mean, std)"
+          },
+          {
+            "line": 167,
+            "text": "        x_t = normal.rsample()  # for reparameterization trick (mean + std * N(0,1))"
+          },
+          {
+            "line": 168,
+            "text": "        y_t = torch.tanh(x_t)"
+          },
+          {
+            "line": 169,
+            "text": "        action = y_t * self.action_scale + self.action_bias"
+          },
+          {
+            "line": 170,
+            "text": "        log_prob = normal.log_prob(x_t)"
+          },
+          {
+            "line": 176,
+            "text": ""
+          },
+          {
+            "line": 177,
+            "text": "    def sample_multiple_actions(self, state, n_pars):"
+          },
+          {
+            "line": 178,
+            "text": "        mean, log_std = self.forward(state)"
+          },
+          {
+            "line": 179,
+            "text": "        std = log_std.exp()"
+          },
+          {
+            "line": 180,
+            "text": "        normal = Normal(mean, std)"
+          },
+          {
+            "line": 181,
+            "text": "        x_t = normal.sample((n_pars, ))"
+          },
+          {
+            "line": 182,
+            "text": "        y_t = torch.tanh(x_t)"
+          },
+          {
+            "line": 183,
+            "text": "        actions = y_t * self.action_scale + self.action_bias"
+          },
+          {
+            "line": 184,
+            "text": "        mean = torch.tanh(mean) * self.action_scale + self.action_bias"
+          },
+          {
+            "line": 185,
+            "text": "        log_std = torch.log(log_std.exp() * self.action_scale)"
+          },
+          {
+            "line": 186,
+            "text": "        return actions, mean, log_std, x_t"
+          },
+          {
+            "line": 187,
+            "text": "    "
+          },
+          {
+            "line": 188,
+            "text": "    def calibrate_log_prob(self, normal, x_t):"
+          },
+          {
+            "line": 189,
+            "text": "        log_prob = normal.log_prob(x_t)"
+          },
+          {
+            "line": 227,
+            "text": "    def sample(self, state):"
+          },
+          {
+            "line": 228,
+            "text": "        mean = self.forward(state)"
+          },
+          {
+            "line": 229,
+            "text": "        noise = self.noise.normal_(0., std=0.1)"
+          },
+          {
+            "line": 230,
+            "text": "        noise = noise.clamp(-0.25, 0.25)"
+          },
+          {
+            "line": 231,
+            "text": "        action = mean + noise"
+          },
+          {
+            "line": 232,
+            "text": "        return action, torch.tensor(0.), mean"
+          }
+        ]
+      },
+      {
+        "path": "arguments.py",
+        "bytes": 3245,
+        "blob_sha": "af5111f5355989465ce073ceac843c05349d2173",
+        "sha256": "42d68deac13c0ec5842825e648c14837fa0a0f19ea86539fb6f328a141d63bc1",
+        "url": "https://github.com/ZifanWu/CAL/blob/e4087cc5fdd558b28a16dbcf54c0130952422d98/arguments.py",
+        "selected_lines": []
+      }
+    ],
+    "commit": "e4087cc5fdd558b28a16dbcf54c0130952422d98",
+    "status": "selected_text_inspected"
+  },
+  {
+    "repo": "jby90/safe-zero-shot-graph-avc",
+    "url": "https://github.com/jby90/safe-zero-shot-graph-avc",
+    "default_branch": "main",
+    "license": "MIT",
+    "inspected_at_utc": "2026-12-01T20:57:07.406659+00:00",
+    "files": [
+      {
+        "path": "README.md",
+        "bytes": 3839,
+        "blob_sha": "9f888157128b78da550b30dab32147ed0de3d3cf",
+        "sha256": "8252978b6391aed152060fe04224353dee785296600e2f86e8f4bb39d07db732",
+        "url": "https://github.com/jby90/safe-zero-shot-graph-avc/blob/9ad63c5405bc0155b7cb4ea492f08e2906ce3a0e/README.md",
+        "selected_lines": [
+          {
+            "line": 4,
+            "text": "processed evaluation data, plotting utilities, and reproducibility scripts."
+          },
+          {
+            "line": 5,
+            "text": "GRAS-AVC combines a permutation-equivariant graph actor, variable-size graph"
+          },
+          {
+            "line": 6,
+            "text": "critics, a droop-residual action parameterization, and runtime AC power-flow"
+          },
+          {
+            "line": 7,
+            "text": "screening for active voltage control across feeders with different bus and DER"
+          },
+          {
+            "line": 8,
+            "text": "counts."
+          },
+          {
+            "line": 9,
+            "text": ""
+          },
+          {
+            "line": 10,
+            "text": "## Repository contents"
+          },
+          {
+            "line": 67,
+            "text": "```bash"
+          },
+          {
+            "line": 68,
+            "text": "python scripts/evaluate_universal_graph_marl.py \\"
+          },
+          {
+            "line": 69,
+            "text": "  --checkpoint checkpoints/risk_critic_seed0_best.pt \\"
+          },
+          {
+            "line": 70,
+            "text": "  --scenario case322_3min_final \\"
+          },
+          {
+            "line": 71,
+            "text": "  --profiles-json docs/third_year_ten_day_profiles.json \\"
+          },
+          {
+            "line": 72,
+            "text": "  --power-flow-shield \\"
+          },
+          {
+            "line": 73,
+            "text": "  --power-flow-shield-fallback droop \\"
+          },
+          {
+            "line": 74,
+            "text": "  --device cuda"
+          },
+          {
+            "line": 75,
+            "text": "```"
+          },
+          {
+            "line": 76,
+            "text": ""
+          },
+          {
+            "line": 77,
+            "text": "The historical `risk_critic_seed*_best.pt` filenames are retained for script"
+          },
+          {
+            "line": 78,
+            "text": "compatibility. Each file contains the complete actor and graph-critic state,"
+          },
+          {
+            "line": 79,
+            "text": "feature metadata, configuration, seed, and checkpoint-selection metadata."
+          },
+          {
+            "line": 80,
+            "text": ""
+          }
+        ]
+      },
+      {
+        "path": "universal_graph_marl/safety.py",
+        "bytes": 1401,
+        "blob_sha": "24c53505d4be2272020bc2f24898647e1a375023",
+        "sha256": "303b746ebb68e0f090704990ce8706adc7266df7ea69f9c1ea5b8190443e7d72",
+        "url": "https://github.com/jby90/safe-zero-shot-graph-avc/blob/9ad63c5405bc0155b7cb4ea492f08e2906ce3a0e/universal_graph_marl/safety.py",
+        "selected_lines": [
+          {
+            "line": 1,
+            "text": "\"\"\"Basic bounded local fallback for inverter actions."
+          },
+          {
+            "line": 2,
+            "text": ""
+          },
+          {
+            "line": 3,
+            "text": "This shield is intentionally described as safety-enhancing rather than a"
+          },
+          {
+            "line": 4,
+            "text": "formal safety guarantee.  It reacts to currently observed voltage violations;"
+          },
+          {
+            "line": 5,
+            "text": "it does not certify the next AC power-flow state."
+          },
+          {
+            "line": 6,
+            "text": "\"\"\""
+          },
+          {
+            "line": 12,
+            "text": ""
+          },
+          {
+            "line": 13,
+            "text": ""
+          },
+          {
+            "line": 14,
+            "text": "class VoltageDroopShield(nn.Module):"
+          },
+          {
+            "line": 15,
+            "text": "    def __init__("
+          },
+          {
+            "line": 16,
+            "text": "        self,"
+          },
+          {
+            "line": 17,
+            "text": "        lower_voltage: float = 0.95,"
+          },
+          {
+            "line": 18,
+            "text": "        upper_voltage: float = 1.05,"
+          },
+          {
+            "line": 19,
+            "text": "        reference_voltage: float = 1.0,"
+          },
+          {
+            "line": 20,
+            "text": "        droop_gain: float = 10.0,"
+          },
+          {
+            "line": 21,
+            "text": "    ):"
+          },
+          {
+            "line": 22,
+            "text": "        super().__init__()"
+          },
+          {
+            "line": 23,
+            "text": "        if lower_voltage >= upper_voltage:"
+          },
+          {
+            "line": 26,
+            "text": "        self.upper_voltage = float(upper_voltage)"
+          },
+          {
+            "line": 27,
+            "text": "        self.reference_voltage = float(reference_voltage)"
+          },
+          {
+            "line": 28,
+            "text": "        self.droop_gain = float(droop_gain)"
+          },
+          {
+            "line": 29,
+            "text": ""
+          },
+          {
+            "line": 30,
+            "text": "    def forward(self, graph, normalized_actions):"
+          },
+          {
+            "line": 31,
+            "text": "        bounded = normalized_actions.clamp(-1.0, 1.0)"
+          },
+          {
+            "line": 34,
+            "text": "            inverter_voltage > self.upper_voltage"
+          },
+          {
+            "line": 35,
+            "text": "        )"
+          },
+          {
+            "line": 36,
+            "text": "        fallback = self.droop_gain * (self.reference_voltage - inverter_voltage)"
+          },
+          {
+            "line": 37,
+            "text": "        fallback = fallback.clamp(-1.0, 1.0)"
+          },
+          {
+            "line": 38,
+            "text": "        return torch.where(emergency, fallback, bounded), emergency"
+          }
+        ]
+      },
+      {
+        "path": "universal_graph_marl/environment.py",
+        "bytes": 27384,
+        "blob_sha": "c997dca7ff4e5af1fe11e912c1ed5323d78ad638",
+        "sha256": "425f91d27ae5a75aee699fa1375d73c6d4e1eb5f33984c5502d6f0d114611ac7",
+        "url": "https://github.com/jby90/safe-zero-shot-graph-avc/blob/9ad63c5405bc0155b7cb4ea492f08e2906ce3a0e/universal_graph_marl/environment.py",
+        "selected_lines": [
+          {
+            "line": 19,
+            "text": "    A dropped controller keeps its inverter's active-power injection in the"
+          },
+          {
+            "line": 20,
+            "text": "    physical network but receives a zero reactive-power command.  This models"
+          },
+          {
+            "line": 21,
+            "text": "    controller/communication loss rather than removal of the DER itself."
+          },
+          {
+            "line": 22,
+            "text": "    \"\"\""
+          },
+          {
+            "line": 23,
+            "text": ""
+          },
+          {
+            "line": 24,
+            "text": "    def __init__("
+          },
+          {
+            "line": 34,
+            "text": "        safety_q_weight: float = 0.05,"
+          },
+          {
+            "line": 35,
+            "text": "        safety_q_gate_temperature: float = 20.0,"
+          },
+          {
+            "line": 36,
+            "text": "        power_flow_shield: bool = False,"
+          },
+          {
+            "line": 37,
+            "text": "        power_flow_shield_execution: str = \"enforce\","
+          },
+          {
+            "line": 38,
+            "text": "        power_flow_shield_fallback: str = \"zero\","
+          },
+          {
+            "line": 39,
+            "text": "        power_flow_shield_droop_gain: float = 2.0,"
+          },
+          {
+            "line": 40,
+            "text": "        shield_line_parameter_error: float = 0.0,"
+          },
+          {
+            "line": 41,
+            "text": "        shield_state_estimation_error: float = 0.0,"
+          },
+          {
+            "line": 42,
+            "text": "        shield_model_seed: int | None = None,"
+          },
+          {
+            "line": 43,
+            "text": "    ):"
+          },
+          {
+            "line": 44,
+            "text": "        if environment.args.mode != \"distributed\":"
+          },
+          {
+            "line": 45,
+            "text": "            raise ValueError(\"The inverter-only graph adapter requires distributed mode\")"
+          },
+          {
+            "line": 66,
+            "text": "        ) < 0.0:"
+          },
+          {
+            "line": 67,
+            "text": "            raise ValueError(\"safety-priority reward weights must be non-negative\")"
+          },
+          {
+            "line": 68,
+            "text": "        self.power_flow_shield = bool(power_flow_shield)"
+          },
+          {
+            "line": 69,
+            "text": "        if power_flow_shield_execution not in (\"enforce\", \"label_only\"):"
+          },
+          {
+            "line": 70,
+            "text": "            raise ValueError("
+          },
+          {
+            "line": 71,
+            "text": "                \"power_flow_shield_execution must be enforce or label_only\""
+          },
+          {
+            "line": 72,
+            "text": "            )"
+          },
+          {
+            "line": 73,
+            "text": "        self.power_flow_shield_execution = str(power_flow_shield_execution)"
+          },
+          {
+            "line": 74,
+            "text": "        if power_flow_shield_fallback not in (\"zero\", \"droop\"):"
+          },
+          {
+            "line": 75,
+            "text": "            raise ValueError(\"power_flow_shield_fallback must be zero or droop\")"
+          },
+          {
+            "line": 76,
+            "text": "        self.power_flow_shield_fallback = power_flow_shield_fallback"
+          },
+          {
+            "line": 77,
+            "text": "        self.power_flow_shield_droop_gain = float(power_flow_shield_droop_gain)"
+          },
+          {
+            "line": 78,
+            "text": "        self.shield_line_parameter_error = float(shield_line_parameter_error)"
+          },
+          {
+            "line": 79,
+            "text": "        self.shield_state_estimation_error = float(shield_state_estimation_error)"
+          },
+          {
+            "line": 80,
+            "text": "        if not 0.0 <= self.shield_line_parameter_error < 1.0:"
+          },
+          {
+            "line": 81,
+            "text": "            raise ValueError(\"shield_line_parameter_error must lie in [0, 1)\")"
+          },
+          {
+            "line": 82,
+            "text": "        if not 0.0 <= self.shield_state_estimation_error < 1.0:"
+          },
+          {
+            "line": 83,
+            "text": "            raise ValueError(\"shield_state_estimation_error must lie in [0, 1)\")"
+          },
+          {
+            "line": 84,
+            "text": "        shield_seed = seed if shield_model_seed is None else shield_model_seed"
+          },
+          {
+            "line": 85,
+            "text": "        line_seed, state_seed = np.random.SeedSequence(shield_seed).spawn(2)"
+          },
+          {
+            "line": 86,
+            "text": "        self.shield_line_random = np.random.default_rng(line_seed)"
+          },
+          {
+            "line": 87,
+            "text": "        self.shield_state_random = np.random.default_rng(state_seed)"
+          },
+          {
+            "line": 88,
+            "text": "        self._shield_line_r_multiplier = None"
+          },
+          {
+            "line": 89,
+            "text": "        self._shield_line_x_multiplier = None"
+          },
+          {
+            "line": 90,
+            "text": "        self.active_agent_mask = np.ones(environment.n_agents, dtype=bool)"
+          },
+          {
+            "line": 91,
+            "text": "        self.current_graph = None"
+          },
+          {
+            "line": 92,
+            "text": "        self.last_placement_changes = 0"
+          },
+          {
+            "line": 139,
+            "text": ""
+          },
+          {
+            "line": 140,
+            "text": "        active_bus_mask = net.bus.get(\"in_service\", True).fillna(True).astype(bool)"
+          },
+          {
+            "line": 141,
+            "text": "        candidates = set(int(index) for index in net.bus.index[active_bus_mask])"
+          },
+          {
+            "line": 142,
+            "text": "        if hasattr(net, \"ext_grid\"):"
+          },
+          {
+            "line": 143,
+            "text": "            candidates -= set(int(bus) for bus in net.ext_grid.bus)"
+          },
+          {
+            "line": 144,
+            "text": "        occupied = set(int(bus) for bus in net.sgen.drop(index=selected).bus)"
+          },
+          {
+            "line": 145,
+            "text": "        available = list(candidates - occupied)"
+          },
+          {
+            "line": 146,
+            "text": "        self.random.shuffle(available)"
+          },
+          {
+            "line": 147,
+            "text": "        for element in selected:"
+          },
+          {
+            "line": 148,
+            "text": "            if available:"
+          },
+          {
+            "line": 149,
+            "text": "                bus = available.pop()"
+          },
+          {
+            "line": 150,
+            "text": "            else:"
+          },
+          {
+            "line": 151,
+            "text": "                bus = int(self.random.choice(sorted(candidates)))"
+          },
+          {
+            "line": 152,
+            "text": "            net.sgen.at[element, \"bus\"] = bus"
+          },
+          {
+            "line": 153,
+            "text": "            occupied.add(bus)"
+          },
+          {
+            "line": 154,
+            "text": "        pp.runpp(net)"
+          },
+          {
+            "line": 155,
+            "text": "        return int(len(selected))"
+          },
+          {
+            "line": 156,
+            "text": ""
+          },
+          {
+            "line": 157,
+            "text": "    def _topology_graph(self):"
+          },
+          {
+            "line": 211,
+            "text": "                detached_bus = u if u in detached_component else v"
+          },
+          {
+            "line": 212,
+            "text": "                voltage_level = float(net.bus.at[detached_bus, \"vn_kv\"])"
+          },
+          {
+            "line": 213,
+            "text": "                candidates = ["
+          },
+          {
+            "line": 214,
+            "text": "                    int(bus)"
+          },
+          {
+            "line": 215,
+            "text": "                    for bus in root_component"
+          },
+          {
+            "line": 216,
+            "text": "                    if np.isclose(float(net.bus.at[bus, \"vn_kv\"]), voltage_level)"
+          },
+          {
+            "line": 217,
+            "text": "                ]"
+          },
+          {
+            "line": 218,
+            "text": "                if not candidates:"
+          },
+          {
+            "line": 219,
+            "text": "                    continue"
+          },
+          {
+            "line": 220,
+            "text": "                target_bus = int(self.random.choice(candidates))"
+          },
+          {
+            "line": 221,
+            "text": "                line_index = data[\"index\"]"
+          },
+          {
+            "line": 222,
+            "text": "                old_from = int(net.line.at[line_index, \"from_bus\"])"
+          },
+          {
+            "line": 223,
+            "text": "                old_to = int(net.line.at[line_index, \"to_bus\"])"
+          },
+          {
+            "line": 225,
+            "text": "                net.line.at[line_index, \"to_bus\"] = detached_bus"
+          },
+          {
+            "line": 226,
+            "text": "                try:"
+          },
+          {
+            "line": 227,
+            "text": "                    pp.runpp(net)"
+          },
+          {
+            "line": 228,
+            "text": "                except Exception:"
+          },
+          {
+            "line": 229,
+            "text": "                    net.line.at[line_index, \"from_bus\"] = old_from"
+          },
+          {
+            "line": 230,
+            "text": "                    net.line.at[line_index, \"to_bus\"] = old_to"
+          },
+          {
+            "line": 275,
+            "text": "        comparison_actions=None,"
+          },
+          {
+            "line": 276,
+            "text": "    ):"
+          },
+          {
+            "line": 277,
+            "text": "        terminal_fallback_graph = self.current_graph"
+          },
+          {
+            "line": 278,
+            "text": "        actions = torch.as_tensor(normalized_actions).detach().cpu().reshape(-1).numpy()"
+          },
+          {
+            "line": 279,
+            "text": "        if actions.size != int(self.active_agent_mask.sum()):"
+          },
+          {
+            "line": 280,
+            "text": "            raise ValueError(\"one normalized action is required per active controller\")"
+          },
+          {
+            "line": 307,
+            "text": "            )"
+          },
+          {
+            "line": 308,
+            "text": "            comparison_full_actions[self.active_agent_mask] = comparison_scaled"
+          },
+          {
+            "line": 309,
+            "text": "        fallback_actions = full_actions.copy()"
+          },
+          {
+            "line": 310,
+            "text": "        current_p = self.environment.powergrid.sgen[\"p_mw\"].to_numpy("
+          },
+          {
+            "line": 311,
+            "text": "            dtype=np.float64, copy=True"
+          },
+          {
+            "line": 312,
+            "text": "        )"
+          },
+          {
+            "line": 313,
+            "text": "        proposed_risk = np.nan"
+          },
+          {
+            "line": 314,
+            "text": "        fallback_risk = np.nan"
+          },
+          {
+            "line": 315,
+            "text": "        estimated_proposed_risk = np.nan"
+          },
+          {
+            "line": 316,
+            "text": "        estimated_fallback_risk = np.nan"
+          },
+          {
+            "line": 317,
+            "text": "        shield_selection_correct = np.nan"
+          },
+          {
+            "line": 318,
+            "text": "        shield_false_accept = np.nan"
+          },
+          {
+            "line": 319,
+            "text": "        shield_false_reject = np.nan"
+          },
+          {
+            "line": 320,
+            "text": "        shield_selection_regret = np.nan"
+          },
+          {
+            "line": 321,
+            "text": "        shield_triggered = False"
+          },
+          {
+            "line": 322,
+            "text": "        comparison_preference_cost = np.nan"
+          },
+          {
+            "line": 323,
+            "text": "        proposed_preference_cost = np.nan"
+          },
+          {
+            "line": 324,
+            "text": "        if self.power_flow_shield:"
+          },
+          {
+            "line": 325,
+            "text": "            _, proposed_info = self.environment.evaluate_action(full_actions)"
+          },
+          {
+            "line": 326,
+            "text": "            fallback_actions = self._power_flow_fallback_actions(low, high)"
+          },
+          {
+            "line": 327,
+            "text": "            _, fallback_info = self.environment.evaluate_action(fallback_actions)"
+          },
+          {
+            "line": 328,
+            "text": "            if comparison_full_actions is not None:"
+          },
+          {
+            "line": 329,
+            "text": "                _, comparison_info = self.environment.evaluate_action("
+          },
+          {
+            "line": 330,
+            "text": "                    comparison_full_actions"
+          },
+          {
+            "line": 337,
+            "text": "                def counterfactual_preference_cost(result, q_utilization):"
+          },
+          {
+            "line": 338,
+            "text": "                    normalized_depth = ("
+          },
+          {
+            "line": 339,
+            "text": "                        float(result[\"voltage_violation_loss\"])"
+          },
+          {
+            "line": 340,
+            "text": "                        / self.safety_depth_scale"
+          },
+          {
+            "line": 341,
+            "text": "                    )"
+          },
+          {
+            "line": 342,
+            "text": "                    gate = float("
+          },
+          {
+            "line": 351,
+            "text": "                        normalized_depth"
+          },
+          {
+            "line": 352,
+            "text": "                        + self.safety_deviation_weight"
+          },
+          {
+            "line": 353,
+            "text": "                        * float(result[\"voltage_loss\"])"
+          },
+          {
+            "line": 354,
+            "text": "                        + self.safety_q_weight * gate * q_utilization"
+          },
+          {
+            "line": 355,
+            "text": "                    )"
+          },
+          {
+            "line": 356,
+            "text": ""
+          },
+          {
+            "line": 361,
+            "text": "                    comparison_info, comparison_q_utilization"
+          },
+          {
+            "line": 362,
+            "text": "                )"
+          },
+          {
+            "line": 363,
+            "text": "            proposed_risk = self._one_step_risk(proposed_info)"
+          },
+          {
+            "line": 364,
+            "text": "            fallback_risk = self._one_step_risk(fallback_info)"
+          },
+          {
+            "line": 365,
+            "text": "            estimated_proposed_info, estimated_fallback_info = ("
+          },
+          {
+            "line": 366,
+            "text": "                self._evaluate_actions_with_shield_model("
+          },
+          {
+            "line": 367,
+            "text": "                    full_actions, fallback_actions, proposed_info, fallback_info"
+          },
+          {
+            "line": 368,
+            "text": "                )"
+          },
+          {
+            "line": 369,
+            "text": "            )"
+          },
+          {
+            "line": 370,
+            "text": "            estimated_proposed_risk = self._one_step_risk(estimated_proposed_info)"
+          },
+          {
+            "line": 371,
+            "text": "            estimated_fallback_risk = self._one_step_risk(estimated_fallback_info)"
+          },
+          {
+            "line": 372,
+            "text": "            shield_triggered = bool("
+          },
+          {
+            "line": 373,
+            "text": "                estimated_proposed_risk > estimated_fallback_risk + 1e-9"
+          },
+          {
+            "line": 374,
+            "text": "            )"
+          },
+          {
+            "line": 375,
+            "text": "            oracle_fallback = bool(proposed_risk > fallback_risk + 1e-9)"
+          },
+          {
+            "line": 376,
+            "text": "            shield_selection_correct = float(shield_triggered == oracle_fallback)"
+          },
+          {
+            "line": 377,
+            "text": "            shield_false_accept = float((not shield_triggered) and oracle_fallback)"
+          },
+          {
+            "line": 378,
+            "text": "            shield_false_reject = float(shield_triggered and (not oracle_fallback))"
+          },
+          {
+            "line": 379,
+            "text": "            selected_true_risk = fallback_risk if shield_triggered else proposed_risk"
+          },
+          {
+            "line": 380,
+            "text": "            shield_selection_regret = max("
+          },
+          {
+            "line": 381,
+            "text": "                float(selected_true_risk - min(proposed_risk, fallback_risk)), 0.0"
+          },
+          {
+            "line": 382,
+            "text": "            )"
+          },
+          {
+            "line": 383,
+            "text": "            if shield_triggered and self.power_flow_shield_execution == \"enforce\":"
+          },
+          {
+            "line": 384,
+            "text": "                full_actions = fallback_actions"
+          },
+          {
+            "line": 385,
+            "text": "        environment_reward, done, info = self.environment.step("
+          },
+          {
+            "line": 386,
+            "text": "            full_actions, add_noise=add_noise"
+          },
+          {
+            "line": 387,
+            "text": "        )"
+          },
+          {
+            "line": 389,
+            "text": "        capability = np.sqrt(np.maximum(self.environment.s_max**2 - current_p**2, 0.0))"
+          },
+          {
+            "line": 390,
+            "text": "        q_utilization = np.mean(np.abs(q) / np.maximum(capability, 1e-6))"
+          },
+          {
+            "line": 391,
+            "text": "        line_loss_pu = float(info[\"total_line_loss\"]) / max("
+          },
+          {
+            "line": 392,
+            "text": "            float(self.environment.powergrid.sn_mva), 1e-6"
+          },
+          {
+            "line": 393,
+            "text": "        )"
+          },
+          {
+            "line": 394,
+            "text": "        normalized_reward = -("
+          },
+          {
+            "line": 395,
+            "text": "            float(info[\"voltage_loss\"])"
+          },
+          {
+            "line": 396,
+            "text": "            + self.normalized_q_weight * q_utilization"
+          },
+          {
+            "line": 397,
+            "text": "            + self.violation_depth_weight * float(info[\"voltage_violation_loss\"])"
+          },
+          {
+            "line": 398,
+            "text": "            + self.violation_ratio_weight"
+          },
+          {
+            "line": 399,
+            "text": "            * float(info[\"percentage_of_v_out_of_control\"])"
+          },
+          {
+            "line": 400,
+            "text": "        )"
+          },
+          {
+            "line": 401,
+            "text": "        normalized_violation_depth = ("
+          },
+          {
+            "line": 402,
+            "text": "            float(info[\"voltage_violation_loss\"]) / self.safety_depth_scale"
+          },
+          {
+            "line": 403,
+            "text": "        )"
+          },
+          {
+            "line": 404,
+            "text": "        q_efficiency_gate = float("
+          },
+          {
+            "line": 405,
+            "text": "            np.exp("
+          },
+          {
+            "line": 412,
+            "text": "        safety_priority_cost = ("
+          },
+          {
+            "line": 413,
+            "text": "            normalized_violation_depth"
+          },
+          {
+            "line": 414,
+            "text": "            + self.safety_deviation_weight * float(info[\"voltage_loss\"])"
+          },
+          {
+            "line": 415,
+            "text": "            + self.safety_q_weight * q_efficiency_gate * q_utilization"
+          },
+          {
+            "line": 416,
+            "text": "        )"
+          },
+          {
+            "line": 417,
+            "text": "        safety_priority_reward = -float(safety_priority_cost)"
+          },
+          {
+            "line": 418,
+            "text": "        info[\"environment_reward\"] = float(environment_reward)"
+          },
+          {
+            "line": 419,
+            "text": "        info[\"normalized_q_utilization\"] = float(q_utilization)"
+          },
+          {
+            "line": 420,
+            "text": "        info[\"line_loss_pu\"] = line_loss_pu"
+          },
+          {
+            "line": 421,
+            "text": "        info[\"universal_reward\"] = float(normalized_reward)"
+          },
+          {
+            "line": 422,
+            "text": "        info[\"safety_priority_reward\"] = safety_priority_reward"
+          },
+          {
+            "line": 423,
+            "text": "        info[\"normalized_violation_depth\"] = float(normalized_violation_depth)"
+          },
+          {
+            "line": 424,
+            "text": "        info[\"q_efficiency_gate\"] = q_efficiency_gate"
+          },
+          {
+            "line": 425,
+            "text": "        info[\"power_flow_shield_triggered\"] = float(shield_triggered)"
+          },
+          {
+            "line": 426,
+            "text": "        info[\"power_flow_shield_action_replaced\"] = float("
+          },
+          {
+            "line": 427,
+            "text": "            shield_triggered and self.power_flow_shield_execution == \"enforce\""
+          },
+          {
+            "line": 428,
+            "text": "        )"
+          },
+          {
+            "line": 429,
+            "text": "        info[\"power_flow_shield_label_only\"] = float("
+          },
+          {
+            "line": 430,
+            "text": "            self.power_flow_shield and self.power_flow_shield_execution == \"label_only\""
+          },
+          {
+            "line": 431,
+            "text": "        )"
+          },
+          {
+            "line": 432,
+            "text": "        info[\"proposed_one_step_risk\"] = float(proposed_risk)"
+          },
+          {
+            "line": 433,
+            "text": "        info[\"fallback_one_step_risk\"] = float(fallback_risk)"
+          },
+          {
+            "line": 434,
+            "text": "        info[\"shield_estimated_proposed_one_step_risk\"] = float("
+          },
+          {
+            "line": 435,
+            "text": "            estimated_proposed_risk"
+          },
+          {
+            "line": 436,
+            "text": "        )"
+          },
+          {
+            "line": 437,
+            "text": "        info[\"shield_estimated_fallback_one_step_risk\"] = float("
+          },
+          {
+            "line": 438,
+            "text": "            estimated_fallback_risk"
+          },
+          {
+            "line": 439,
+            "text": "        )"
+          },
+          {
+            "line": 440,
+            "text": "        info[\"shield_selection_correct\"] = float(shield_selection_correct)"
+          },
+          {
+            "line": 441,
+            "text": "        info[\"shield_false_accept\"] = float(shield_false_accept)"
+          },
+          {
+            "line": 442,
+            "text": "        info[\"shield_false_reject\"] = float(shield_false_reject)"
+          },
+          {
+            "line": 443,
+            "text": "        info[\"shield_selection_regret\"] = float(shield_selection_regret)"
+          },
+          {
+            "line": 444,
+            "text": "        info[\"preference_label_available\"] = float("
+          },
+          {
+            "line": 445,
+            "text": "            np.isfinite(proposed_preference_cost)"
+          },
+          {
+            "line": 446,
+            "text": "            and np.isfinite(comparison_preference_cost)"
+          },
+          {
+            "line": 448,
+            "text": "        info[\"proposed_preference_cost\"] = float(proposed_preference_cost)"
+          },
+          {
+            "line": 449,
+            "text": "        info[\"comparison_preference_cost\"] = float(comparison_preference_cost)"
+          },
+          {
+            "line": 450,
+            "text": "        info[\"preference_cost_delta\"] = float("
+          },
+          {
+            "line": 451,
+            "text": "            proposed_preference_cost - comparison_preference_cost"
+          },
+          {
+            "line": 452,
+            "text": "        )"
+          },
+          {
+            "line": 453,
+            "text": "        info[\"comparison_normalized_actions\"] = ("
+          },
+          {
+            "line": 457,
+            "text": "        )"
+          },
+          {
+            "line": 458,
+            "text": "        counterfactual_fields = ("
+          },
+          {
+            "line": 459,
+            "text": "            \"voltage_loss\","
+          },
+          {
+            "line": 460,
+            "text": "            \"voltage_violation_loss\","
+          },
+          {
+            "line": 461,
+            "text": "            \"percentage_of_v_out_of_control\","
+          },
+          {
+            "line": 462,
+            "text": "            \"max_voltage_drop_deviation\","
+          },
+          {
+            "line": 463,
+            "text": "            \"max_voltage_rise_deviation\","
+          },
+          {
+            "line": 467,
+            "text": "            info[f\"proposed_{field}\"] = float("
+          },
+          {
+            "line": 468,
+            "text": "                proposed_info.get(field, np.nan)"
+          },
+          {
+            "line": 469,
+            "text": "                if self.power_flow_shield"
+          },
+          {
+            "line": 470,
+            "text": "                else np.nan"
+          },
+          {
+            "line": 471,
+            "text": "            )"
+          },
+          {
+            "line": 472,
+            "text": "            info[f\"fallback_{field}\"] = float("
+          },
+          {
+            "line": 473,
+            "text": "                fallback_info.get(field, np.nan)"
+          },
+          {
+            "line": 474,
+            "text": "                if self.power_flow_shield"
+          },
+          {
+            "line": 475,
+            "text": "                else np.nan"
+          },
+          {
+            "line": 476,
+            "text": "            )"
+          },
+          {
+            "line": 477,
+            "text": "        for field in (\"violating_bus_indices\", \"violating_bus_voltages\"):"
+          },
+          {
+            "line": 478,
+            "text": "            info[f\"proposed_{field}\"] = np.asarray("
+          },
+          {
+            "line": 479,
+            "text": "                proposed_info.get(field, []) if self.power_flow_shield else []"
+          },
+          {
+            "line": 480,
+            "text": "            ).copy()"
+          },
+          {
+            "line": 481,
+            "text": "            info[f\"fallback_{field}\"] = np.asarray("
+          },
+          {
+            "line": 482,
+            "text": "                fallback_info.get(field, []) if self.power_flow_shield else []"
+          },
+          {
+            "line": 483,
+            "text": "            ).copy()"
+          },
+          {
+            "line": 484,
+            "text": "        executed_scaled = full_actions[self.active_agent_mask]"
+          },
+          {
+            "line": 485,
+            "text": "        info[\"executed_normalized_actions\"] = ("
+          },
+          {
+            "line": 487,
+            "text": "        ).astype(np.float32)"
+          },
+          {
+            "line": 488,
+            "text": "        info[\"proposed_normalized_actions\"] = actions.astype(np.float32)"
+          },
+          {
+            "line": 489,
+            "text": "        fallback_scaled = fallback_actions[self.active_agent_mask]"
+          },
+          {
+            "line": 490,
+            "text": "        info[\"fallback_normalized_actions\"] = ("
+          },
+          {
+            "line": 491,
+            "text": "            2.0 * (fallback_scaled - low) / max(high - low, 1e-9) - 1.0"
+          },
+          {
+            "line": 492,
+            "text": "        ).astype(np.float32)"
+          },
+          {
+            "line": 493,
+            "text": "        info[\"mean_abs_proposed_action\"] = float(np.mean(np.abs(actions)))"
+          },
+          {
+            "line": 494,
+            "text": "        info[\"mean_abs_executed_action\"] = float("
+          },
+          {
+            "line": 501,
+            "text": "        else:"
+          },
+          {
+            "line": 502,
+            "text": "            reward = safety_priority_reward"
+          },
+          {
+            "line": 503,
+            "text": "        info[\"next_state_pf_zero_q_fallback\"] = 0.0"
+          },
+          {
+            "line": 504,
+            "text": "        try:"
+          },
+          {
+            "line": 505,
+            "text": "            pp.runpp(self.environment.powergrid)"
+          },
+          {
+            "line": 506,
+            "text": "        except LoadflowNotConverged:"
+          },
+          {
+            "line": 507,
+            "text": "            self.environment.powergrid.sgen[\"q_mvar\"] = 0.0"
+          },
+          {
+            "line": 508,
+            "text": "            try:"
+          },
+          {
+            "line": 509,
+            "text": "                pp.runpp(self.environment.powergrid, max_iteration=30)"
+          },
+          {
+            "line": 510,
+            "text": "                info[\"next_state_pf_zero_q_fallback\"] = 1.0"
+          },
+          {
+            "line": 511,
+            "text": "            except LoadflowNotConverged:"
+          },
+          {
+            "line": 512,
+            "text": "                info[\"next_state_pf_zero_q_fallback\"] = 2.0"
+          },
+          {
+            "line": 513,
+            "text": "                info[\"transition_power_flow_failure\"] = 1.0"
+          },
+          {
+            "line": 514,
+            "text": "                done = True"
+          },
+          {
+            "line": 515,
+            "text": "                self.current_graph = terminal_fallback_graph.clone()"
+          },
+          {
+            "line": 516,
+            "text": "                return self.current_graph, reward, done, info"
+          },
+          {
+            "line": 517,
+            "text": "        self.current_graph = self.graph()"
+          },
+          {
+            "line": 518,
+            "text": "        return self.current_graph, reward, done, info"
+          },
+          {
+            "line": 519,
+            "text": ""
+          },
+          {
+            "line": 520,
+            "text": "    def _power_flow_fallback_actions(self, low: float, high: float):"
+          },
+          {
+            "line": 521,
+            "text": "        fallback = np.zeros(self.environment.n_agents, dtype=np.float64)"
+          },
+          {
+            "line": 522,
+            "text": "        if self.power_flow_shield_fallback == \"zero\":"
+          },
+          {
+            "line": 523,
+            "text": "            return fallback"
+          },
+          {
+            "line": 524,
+            "text": "        net = self.environment.powergrid"
+          },
+          {
+            "line": 525,
+            "text": "        inverter_buses = net.sgen[\"bus\"].to_numpy(dtype=np.int64)"
+          },
+          {
+            "line": 526,
+            "text": "        voltage = net.res_bus.loc[inverter_buses, \"vm_pu\"].to_numpy("
+          },
+          {
+            "line": 528,
+            "text": "        )"
+          },
+          {
+            "line": 529,
+            "text": "        normalized = np.clip("
+          },
+          {
+            "line": 530,
+            "text": "            self.power_flow_shield_droop_gain * (1.0 - voltage), -1.0, 1.0"
+          },
+          {
+            "line": 531,
+            "text": "        )"
+          },
+          {
+            "line": 532,
+            "text": "        scaled = 0.5 * (normalized + 1.0) * (high - low) + low"
+          },
+          {
+            "line": 533,
+            "text": "        fallback[self.active_agent_mask] = scaled[self.active_agent_mask]"
+          },
+          {
+            "line": 534,
+            "text": "        return fallback"
+          },
+          {
+            "line": 535,
+            "text": ""
+          },
+          {
+            "line": 536,
+            "text": "    def _evaluate_actions_with_shield_model("
+          },
+          {
+            "line": 537,
+            "text": "        self, proposed_actions, fallback_actions, true_proposed_info, true_fallback_info"
+          },
+          {
+            "line": 538,
+            "text": "    ):"
+          },
+          {
+            "line": 539,
+            "text": "        \"\"\"Evaluate the shield decision with a perturbed internal network model."
+          },
+          {
+            "line": 540,
+            "text": ""
+          },
+          {
+            "line": 541,
+            "text": "        The physical environment and the final action execution remain unchanged."
+          },
+          {
+            "line": 542,
+            "text": "        Only the model used to rank the candidate and fallback is perturbed.  The"
+          },
+          {
+            "line": 543,
+            "text": "        same perturbed snapshot is used for both actions so their comparison is"
+          },
+          {
+            "line": 544,
+            "text": "        state matched."
+          },
+          {
+            "line": 545,
+            "text": "        \"\"\""
+          },
+          {
+            "line": 546,
+            "text": ""
+          },
+          {
+            "line": 547,
+            "text": "        if ("
+          },
+          {
+            "line": 548,
+            "text": "            self.shield_line_parameter_error == 0.0"
+          },
+          {
+            "line": 549,
+            "text": "            and self.shield_state_estimation_error == 0.0"
+          },
+          {
+            "line": 550,
+            "text": "        ):"
+          },
+          {
+            "line": 551,
+            "text": "            return true_proposed_info, true_fallback_info"
+          },
+          {
+            "line": 552,
+            "text": ""
+          },
+          {
+            "line": 553,
+            "text": "        true_grid = self.environment.powergrid"
+          },
+          {
+            "line": 554,
+            "text": "        estimated_grid = self._build_shield_model_grid(true_grid)"
+          },
+          {
+            "line": 555,
+            "text": "        try:"
+          },
+          {
+            "line": 556,
+            "text": "            self.environment.powergrid = estimated_grid"
+          },
+          {
+            "line": 557,
+            "text": "            _, proposed_info = self.environment.evaluate_action(proposed_actions)"
+          },
+          {
+            "line": 558,
+            "text": "            _, fallback_info = self.environment.evaluate_action(fallback_actions)"
+          },
+          {
+            "line": 559,
+            "text": "        finally:"
+          },
+          {
+            "line": 560,
+            "text": "            self.environment.powergrid = true_grid"
+          },
+          {
+            "line": 561,
+            "text": "        return proposed_info, fallback_info"
+          },
+          {
+            "line": 562,
+            "text": ""
+          },
+          {
+            "line": 563,
+            "text": "    def _build_shield_model_grid(self, true_grid):"
+          },
+          {
+            "line": 564,
+            "text": "        estimated_grid = copy.deepcopy(true_grid)"
+          },
+          {
+            "line": 565,
+            "text": "        parameter_error = self.shield_line_parameter_error"
+          },
+          {
+            "line": 566,
+            "text": "        if parameter_error > 0.0 and hasattr(estimated_grid, \"line\"):"
+          },
+          {
+            "line": 567,
+            "text": "            line_count = len(estimated_grid.line)"
+          },
+          {
+            "line": 568,
+            "text": "            if ("
+          },
+          {
+            "line": 569,
+            "text": "                self._shield_line_r_multiplier is None"
+          },
+          {
+            "line": 570,
+            "text": "                or len(self._shield_line_r_multiplier) != line_count"
+          },
+          {
+            "line": 571,
+            "text": "            ):"
+          },
+          {
+            "line": 572,
+            "text": "                self._shield_line_r_multiplier = self.shield_line_random.uniform("
+          },
+          {
+            "line": 573,
+            "text": "                    1.0 - parameter_error, 1.0 + parameter_error, line_count"
+          },
+          {
+            "line": 574,
+            "text": "                )"
+          },
+          {
+            "line": 575,
+            "text": "                self._shield_line_x_multiplier = self.shield_line_random.uniform("
+          },
+          {
+            "line": 576,
+            "text": "                    1.0 - parameter_error, 1.0 + parameter_error, line_count"
+          },
+          {
+            "line": 577,
+            "text": "                )"
+          },
+          {
+            "line": 578,
+            "text": "            estimated_grid.line.loc[:, \"r_ohm_per_km\"] *= ("
+          },
+          {
+            "line": 579,
+            "text": "                self._shield_line_r_multiplier"
+          },
+          {
+            "line": 580,
+            "text": "            )"
+          },
+          {
+            "line": 581,
+            "text": "            estimated_grid.line.loc[:, \"x_ohm_per_km\"] *= ("
+          },
+          {
+            "line": 582,
+            "text": "                self._shield_line_x_multiplier"
+          },
+          {
+            "line": 583,
+            "text": "            )"
+          },
+          {
+            "line": 584,
+            "text": ""
+          },
+          {
+            "line": 585,
+            "text": "        state_error = self.shield_state_estimation_error"
+          },
+          {
+            "line": 586,
+            "text": "        if state_error > 0.0:"
+          },
+          {
+            "line": 587,
+            "text": "            if hasattr(estimated_grid, \"load\") and len(estimated_grid.load):"
+          },
+          {
+            "line": 588,
+            "text": "                load_multiplier = self.shield_state_random.uniform("
+          },
+          {
+            "line": 589,
+            "text": "                    1.0 - state_error, 1.0 + state_error, len(estimated_grid.load)"
+          },
+          {
+            "line": 590,
+            "text": "                )"
+          },
+          {
+            "line": 591,
+            "text": "                for column in (\"p_mw\", \"q_mvar\"):"
+          },
+          {
+            "line": 593,
+            "text": "                        estimated_grid.load.loc[:, column] *= load_multiplier"
+          },
+          {
+            "line": 594,
+            "text": "            if hasattr(estimated_grid, \"sgen\") and len(estimated_grid.sgen):"
+          },
+          {
+            "line": 595,
+            "text": "                pv_multiplier = self.shield_state_random.uniform("
+          },
+          {
+            "line": 596,
+            "text": "                    1.0 - state_error, 1.0 + state_error, len(estimated_grid.sgen)"
+          },
+          {
+            "line": 597,
+            "text": "                )"
+          },
+          {
+            "line": 598,
+            "text": "                if \"p_mw\" in estimated_grid.sgen:"
+          },
+          {
+            "line": 600,
+            "text": "        return estimated_grid"
+          },
+          {
+            "line": 601,
+            "text": ""
+          },
+          {
+            "line": 602,
+            "text": "    def _one_step_risk(self, info):"
+          },
+          {
+            "line": 603,
+            "text": "        if float(info.get(\"destroy\", 0.0)) > 0.0:"
+          },
+          {
+            "line": 604,
+            "text": "            return 1e6"
+          },
+          {
+            "line": 605,
+            "text": "        return self.violation_depth_weight * float(info[\"voltage_violation_loss\"]) + ("
+          },
+          {
+            "line": 606,
+            "text": "            self.violation_ratio_weight"
+          },
+          {
+            "line": 607,
+            "text": "            * float(info[\"percentage_of_v_out_of_control\"])"
+          },
+          {
+            "line": 608,
+            "text": "        )"
+          }
+        ]
+      },
+      {
+        "path": "scripts/run_shield_model_mismatch.py",
+        "bytes": 6254,
+        "blob_sha": "8d5a2396a7c8bf6dc508a2f0bc41b034e8da4cda",
+        "sha256": "eb843d61b7bd4b161f16896a1fb105f6c289a226697ec0721a83f9d4c270703e",
+        "url": "https://github.com/jby90/safe-zero-shot-graph-avc/blob/9ad63c5405bc0155b7cb4ea492f08e2906ce3a0e/scripts/run_shield_model_mismatch.py",
+        "selected_lines": [
+          {
+            "line": 40,
+            "text": "        \"--output-dir\","
+          },
+          {
+            "line": 41,
+            "text": "        type=Path,"
+          },
+          {
+            "line": 42,
+            "text": "        default=ROOT / \"runs_universal_graph/shield_model_mismatch_v1\","
+          },
+          {
+            "line": 43,
+            "text": "    )"
+          },
+          {
+            "line": 44,
+            "text": "    parser.add_argument(\"--force\", action=\"store_true\")"
+          },
+          {
+            "line": 45,
+            "text": "    return parser.parse_args()"
+          },
+          {
+            "line": 59,
+            "text": "    if output.exists() and not args.force:"
+          },
+          {
+            "line": 60,
+            "text": "        return json.loads(output.read_text(encoding=\"utf-8\"))"
+          },
+          {
+            "line": 61,
+            "text": "    checkpoint = args.checkpoint_dir / f\"risk_critic_seed{seed}_best.pt\""
+          },
+          {
+            "line": 62,
+            "text": "    if not checkpoint.exists():"
+          },
+          {
+            "line": 63,
+            "text": "        raise FileNotFoundError(checkpoint)"
+          },
+          {
+            "line": 64,
+            "text": "    command = ["
+          },
+          {
+            "line": 78,
+            "text": "        args.device,"
+          },
+          {
+            "line": 79,
+            "text": "        \"--fixed-profiles\","
+          },
+          {
+            "line": 80,
+            "text": "        \"--power-flow-shield\","
+          },
+          {
+            "line": 81,
+            "text": "        \"--power-flow-shield-fallback\","
+          },
+          {
+            "line": 82,
+            "text": "        \"droop\","
+          },
+          {
+            "line": 83,
+            "text": "        \"--shield-line-parameter-error\","
+          },
+          {
+            "line": 84,
+            "text": "        str(line_error),"
+          },
+          {
+            "line": 85,
+            "text": "        \"--shield-state-estimation-error\","
+          },
+          {
+            "line": 86,
+            "text": "        str(state_error),"
+          },
+          {
+            "line": 87,
+            "text": "        \"--shield-model-seed\","
+          },
+          {
+            "line": 88,
+            "text": "        str(7000 + seed),"
+          },
+          {
+            "line": 89,
+            "text": "        \"--trace-output\","
+          },
+          {
+            "line": 90,
+            "text": "        str(trace),"
+          },
+          {
+            "line": 125,
+            "text": "    metrics = ("
+          },
+          {
+            "line": 126,
+            "text": "        \"percentage_of_v_out_of_control\","
+          },
+          {
+            "line": 127,
+            "text": "        \"voltage_violation_loss\","
+          },
+          {
+            "line": 128,
+            "text": "        \"power_flow_shield_triggered\","
+          },
+          {
+            "line": 129,
+            "text": "        \"shield_selection_correct\","
+          },
+          {
+            "line": 130,
+            "text": "        \"shield_false_accept\","
+          },
+          {
+            "line": 131,
+            "text": "        \"shield_false_reject\","
+          },
+          {
+            "line": 132,
+            "text": "        \"shield_selection_regret\","
+          },
+          {
+            "line": 133,
+            "text": "    )"
+          },
+          {
+            "line": 134,
+            "text": "    for label, line_error, state_error in CONDITIONS:"
+          },
+          {
+            "line": 135,
+            "text": "        rows = [row for row in records if row[\"condition\"] == label]"
+          }
+        ]
+      }
+    ],
+    "commit": "9ad63c5405bc0155b7cb4ea492f08e2906ce3a0e",
+    "status": "selected_text_inspected"
+  },
+  {
+    "repo": "RLattempt/safeMARL-for-MAPDN",
+    "url": "https://github.com/RLattempt/safeMARL-for-MAPDN",
+    "default_branch": "main",
+    "license": null,
+    "inspected_at_utc": "2026-12-01T20:57:18.065957+00:00",
+    "files": [],
+    "status": "commit_unavailable",
+    "error": "gh: Git Repository is empty. (HTTP 409)"
+  },
+  {
+    "repo": "osqp/osqp",
+    "url": "https://github.com/osqp/osqp",
+    "default_branch": "master",
+    "license": "Apache-2.0",
+    "inspected_at_utc": "2026-12-01T20:57:21.297537+00:00",
+    "files": [
+      {
+        "path": "README.md",
+        "bytes": 1980,
+        "blob_sha": "e18100213e4de68029f23cccd52d97255c06c316",
+        "sha256": "a72d2fc2aa69744724db815874628c4971f9eee7af77fc9cc5a21d889890b4e2",
+        "url": "https://github.com/osqp/osqp/blob/1572ae068e9ce9ca723cf8223548ade1ff7acc29/README.md",
+        "selected_lines": [
+          {
+            "line": 1,
+            "text": "# The Operator Splitting QP Solver"
+          },
+          {
+            "line": 2,
+            "text": ""
+          },
+          {
+            "line": 3,
+            "text": "[![Algebra: Built-in](https://github.com/osqp/osqp/actions/workflows/algebra-builtin.yml/badge.svg)](https://github.com/osqp/osqp/actions/workflows/algebra-builtin.yml)"
+          },
+          {
+            "line": 4,
+            "text": "[![Code coverage](https://coveralls.io/repos/github/osqp/osqp/badge.svg?branch=master)](https://coveralls.io/github/osqp/osqp?branch=master)"
+          },
+          {
+            "line": 5,
+            "text": "![License](https://img.shields.io/badge/License-Apache%202.0-brightgreen.svg)"
+          },
+          {
+            "line": 6,
+            "text": ""
+          },
+          {
+            "line": 7,
+            "text": ""
+          },
+          {
+            "line": 8,
+            "text": "![PyPI - downloads](https://img.shields.io/pypi/dm/osqp.svg?label=Pypi%20downloads)"
+          },
+          {
+            "line": 9,
+            "text": "![Conda - downloads](https://img.shields.io/conda/dn/conda-forge/osqp.svg?label=Conda%20downloads)"
+          },
+          {
+            "line": 10,
+            "text": ""
+          },
+          {
+            "line": 11,
+            "text": "[**Visit our GitHub Discussions page**](https://github.com/orgs/osqp/discussions) for any questions related to the solver!"
+          },
+          {
+            "line": 12,
+            "text": ""
+          },
+          {
+            "line": 13,
+            "text": "**The documentation** is available at [**osqp.org**](https://osqp.org/)"
+          },
+          {
+            "line": 14,
+            "text": ""
+          },
+          {
+            "line": 15,
+            "text": "The OSQP (Operator Splitting Quadratic Program) solver is a numerical optimization package for solving problems in the form"
+          },
+          {
+            "line": 16,
+            "text": "```"
+          },
+          {
+            "line": 17,
+            "text": "minimize        0.5 x' P x + q' x"
+          },
+          {
+            "line": 18,
+            "text": ""
+          },
+          {
+            "line": 39,
+            "text": ""
+          },
+          {
+            "line": 40,
+            "text": "## Numerical benchmarks"
+          },
+          {
+            "line": 41,
+            "text": "Numerical benchmarks against other solvers are available [here](https://github.com/osqp/osqp_benchmarks)."
+          }
+        ]
+      }
+    ],
+    "commit": "1572ae068e9ce9ca723cf8223548ade1ff7acc29",
+    "status": "selected_text_inspected"
+  }
+]

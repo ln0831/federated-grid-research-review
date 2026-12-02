@@ -1,0 +1,259 @@
+{
+  "R3": {
+    "schema": "CASE69_ROUND3_SCENE_REGISTRATION_V1",
+    "plan_sha256": "aee1964a48c133428879d5de4c237e6d1a23d82b4727ee6c6b23e60a3b4de080",
+    "development": {
+      "source": "same five Round2 validation profiles",
+      "scene_count": 5,
+      "noise_repeat_seeds": [
+        2026111401,
+        2026111402,
+        2026111403
+      ]
+    },
+    "holdout": {
+      "source": "new synthetic profiles from the same environment generator; not external measured data",
+      "scenes": [
+        {
+          "scene_id": "R3_HOLDOUT_01",
+          "profile_seed": 142224434
+        },
+        {
+          "scene_id": "R3_HOLDOUT_02",
+          "profile_seed": 1146893954
+        },
+        {
+          "scene_id": "R3_HOLDOUT_03",
+          "profile_seed": 904725840
+        },
+        {
+          "scene_id": "R3_HOLDOUT_04",
+          "profile_seed": 333983113
+        },
+        {
+          "scene_id": "R3_HOLDOUT_05",
+          "profile_seed": 1625863764
+        }
+      ],
+      "noise_repeat_seeds": [
+        2026111501,
+        2026111502,
+        2026111503
+      ]
+    },
+    "required_preflight": "materialize profile arrays; verify unique hashes and no development-profile duplicates",
+    "holdout_outcomes_available_after": "selections/confirmation_selection.json"
+  },
+  "R4": {
+    "status": "not present in text-only snapshot; see remote per-run evaluation manifests"
+  },
+  "local_source_receipts": [
+    {
+      "path": "E:\\Codex\\projects\\case69-round3-module-screening-20261115\\repo\\september_original_retune\\package\\14_module_screening_20261115\\evidence\\cpu_20261116\\development_with_combinations\\plan_lock.json",
+      "sha256": "2e74d89f8565770722329d642aef2779d13cd38f08fbf2fe702539566437cb2f",
+      "git_blob_sha1": "e2eb7fc7984e9580cfba49bf62d7bc8efd99ffa0",
+      "remote_matches": [
+        {
+          "repo": "sac-rf-three-case-experiment-archive",
+          "ref": "work/case69-twinq-mainline-20261126",
+          "commit": "abbc5f5491c9e956854d54cb18ff6924bc98e02f",
+          "path": "september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/development_with_combinations/plan_lock.json",
+          "blob_sha1": "e2eb7fc7984e9580cfba49bf62d7bc8efd99ffa0",
+          "size": 8363
+        },
+        {
+          "repo": "sac-rf-three-case-experiment-archive",
+          "ref": "work/case69-twinq-mainline-20261126",
+          "commit": "abbc5f5491c9e956854d54cb18ff6924bc98e02f",
+          "path": "september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/final_campaign/plan_lock.json",
+          "blob_sha1": "e2eb7fc7984e9580cfba49bf62d7bc8efd99ffa0",
+          "size": 8363
+        },
+        {
+          "repo": "sac-rf-three-case-experiment-archive",
+          "ref": "work/case69-twinq-mainline-20261126",
+          "commit": "abbc5f5491c9e956854d54cb18ff6924bc98e02f",
+          "path": "september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/initial_development/plan_lock.json",
+          "blob_sha1": "e2eb7fc7984e9580cfba49bf62d7bc8efd99ffa0",
+          "size": 8363
+        },
+        {
+          "repo": "sac-rf-three-case-experiment-archive",
+          "ref": "work/case69-round3-module-screening-20261115",
+          "commit": "4df7611a3761f4fba00800f941fe286437b3fc7d",
+          "path": "september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/development_with_combinations/plan_lock.json",
+          "blob_sha1": "e2eb7fc7984e9580cfba49bf62d7bc8efd99ffa0",
+          "size": 8363
+        },
+        {
+          "repo": "sac-rf-three-case-experiment-archive",
+          "ref": "work/case69-round3-module-screening-20261115",
+          "commit": "4df7611a3761f4fba00800f941fe286437b3fc7d",
+          "path": "september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/final_campaign/plan_lock.json",
+          "blob_sha1": "e2eb7fc7984e9580cfba49bf62d7bc8efd99ffa0",
+          "size": 8363
+        },
+        {
+          "repo": "sac-rf-three-case-experiment-archive",
+          "ref": "work/case69-round3-module-screening-20261115",
+          "commit": "4df7611a3761f4fba00800f941fe286437b3fc7d",
+          "path": "september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/initial_development/plan_lock.json",
+          "blob_sha1": "e2eb7fc7984e9580cfba49bf62d7bc8efd99ffa0",
+          "size": 8363
+        },
+        {
+          "repo": "sac-rf-three-case-experiment-archive",
+          "ref": "work/case69-round4-gpu-20261126",
+          "commit": "e08e6ac901cade29842689477fe201cc2443bc1d",
+          "path": "september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/development_with_combinations/plan_lock.json",
+          "blob_sha1": "e2eb7fc7984e9580cfba49bf62d7bc8efd99ffa0",
+          "size": 8363
+        },
+        {
+          "repo": "sac-rf-three-case-experiment-archive",
+          "ref": "work/case69-round4-gpu-20261126",
+          "commit": "e08e6ac901cade29842689477fe201cc2443bc1d",
+          "path": "september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/final_campaign/plan_lock.json",
+          "blob_sha1": "e2eb7fc7984e9580cfba49bf62d7bc8efd99ffa0",
+          "size": 8363
+        },
+        {
+          "repo": "sac-rf-three-case-experiment-archive",
+          "ref": "work/case69-round4-gpu-20261126",
+          "commit": "e08e6ac901cade29842689477fe201cc2443bc1d",
+          "path": "september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/initial_development/plan_lock.json",
+          "blob_sha1": "e2eb7fc7984e9580cfba49bf62d7bc8efd99ffa0",
+          "size": 8363
+        },
+        {
+          "repo": "sac-rf-three-case-experiment-archive",
+          "ref": "analysis/round4-results-20261127",
+          "commit": "627e3e4b8ac8003728f026e117a03b68ee014df1",
+          "path": "september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/development_with_combinations/plan_lock.json",
+          "blob_sha1": "e2eb7fc7984e9580cfba49bf62d7bc8efd99ffa0",
+          "size": 8363
+        },
+        {
+          "repo": "sac-rf-three-case-experiment-archive",
+          "ref": "analysis/round4-results-20261127",
+          "commit": "627e3e4b8ac8003728f026e117a03b68ee014df1",
+          "path": "september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/final_campaign/plan_lock.json",
+          "blob_sha1": "e2eb7fc7984e9580cfba49bf62d7bc8efd99ffa0",
+          "size": 8363
+        },
+        {
+          "repo": "sac-rf-three-case-experiment-archive",
+          "ref": "analysis/round4-results-20261127",
+          "commit": "627e3e4b8ac8003728f026e117a03b68ee014df1",
+          "path": "september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/initial_development/plan_lock.json",
+          "blob_sha1": "e2eb7fc7984e9580cfba49bf62d7bc8efd99ffa0",
+          "size": 8363
+        }
+      ]
+    },
+    {
+      "path": "E:\\Codex\\projects\\case69-round3-module-screening-20261115\\repo\\september_original_retune\\package\\14_module_screening_20261115\\evidence\\cpu_20261116\\development_with_combinations\\inputs\\scene_registration.json",
+      "sha256": "b665f0eaf264f0addea66739c356ffa341bf2024e3407704133d8386eb765149",
+      "git_blob_sha1": "1e0ef92d67151fa0c98b4c07ab4c67e25d595afd",
+      "remote_matches": [
+        {
+          "repo": "sac-rf-three-case-experiment-archive",
+          "ref": "work/case69-twinq-mainline-20261126",
+          "commit": "abbc5f5491c9e956854d54cb18ff6924bc98e02f",
+          "path": "september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/development_with_combinations/inputs/scene_registration.json",
+          "blob_sha1": "1e0ef92d67151fa0c98b4c07ab4c67e25d595afd",
+          "size": 1195
+        },
+        {
+          "repo": "sac-rf-three-case-experiment-archive",
+          "ref": "work/case69-twinq-mainline-20261126",
+          "commit": "abbc5f5491c9e956854d54cb18ff6924bc98e02f",
+          "path": "september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/final_campaign/inputs/scene_registration.json",
+          "blob_sha1": "1e0ef92d67151fa0c98b4c07ab4c67e25d595afd",
+          "size": 1195
+        },
+        {
+          "repo": "sac-rf-three-case-experiment-archive",
+          "ref": "work/case69-twinq-mainline-20261126",
+          "commit": "abbc5f5491c9e956854d54cb18ff6924bc98e02f",
+          "path": "september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/initial_development/inputs/scene_registration.json",
+          "blob_sha1": "1e0ef92d67151fa0c98b4c07ab4c67e25d595afd",
+          "size": 1195
+        },
+        {
+          "repo": "sac-rf-three-case-experiment-archive",
+          "ref": "work/case69-round3-module-screening-20261115",
+          "commit": "4df7611a3761f4fba00800f941fe286437b3fc7d",
+          "path": "september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/development_with_combinations/inputs/scene_registration.json",
+          "blob_sha1": "1e0ef92d67151fa0c98b4c07ab4c67e25d595afd",
+          "size": 1195
+        },
+        {
+          "repo": "sac-rf-three-case-experiment-archive",
+          "ref": "work/case69-round3-module-screening-20261115",
+          "commit": "4df7611a3761f4fba00800f941fe286437b3fc7d",
+          "path": "september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/final_campaign/inputs/scene_registration.json",
+          "blob_sha1": "1e0ef92d67151fa0c98b4c07ab4c67e25d595afd",
+          "size": 1195
+        },
+        {
+          "repo": "sac-rf-three-case-experiment-archive",
+          "ref": "work/case69-round3-module-screening-20261115",
+          "commit": "4df7611a3761f4fba00800f941fe286437b3fc7d",
+          "path": "september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/initial_development/inputs/scene_registration.json",
+          "blob_sha1": "1e0ef92d67151fa0c98b4c07ab4c67e25d595afd",
+          "size": 1195
+        },
+        {
+          "repo": "sac-rf-three-case-experiment-archive",
+          "ref": "work/case69-round4-gpu-20261126",
+          "commit": "e08e6ac901cade29842689477fe201cc2443bc1d",
+          "path": "september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/development_with_combinations/inputs/scene_registration.json",
+          "blob_sha1": "1e0ef92d67151fa0c98b4c07ab4c67e25d595afd",
+          "size": 1195
+        },
+        {
+          "repo": "sac-rf-three-case-experiment-archive",
+          "ref": "work/case69-round4-gpu-20261126",
+          "commit": "e08e6ac901cade29842689477fe201cc2443bc1d",
+          "path": "september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/final_campaign/inputs/scene_registration.json",
+          "blob_sha1": "1e0ef92d67151fa0c98b4c07ab4c67e25d595afd",
+          "size": 1195
+        },
+        {
+          "repo": "sac-rf-three-case-experiment-archive",
+          "ref": "work/case69-round4-gpu-20261126",
+          "commit": "e08e6ac901cade29842689477fe201cc2443bc1d",
+          "path": "september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/initial_development/inputs/scene_registration.json",
+          "blob_sha1": "1e0ef92d67151fa0c98b4c07ab4c67e25d595afd",
+          "size": 1195
+        },
+        {
+          "repo": "sac-rf-three-case-experiment-archive",
+          "ref": "analysis/round4-results-20261127",
+          "commit": "627e3e4b8ac8003728f026e117a03b68ee014df1",
+          "path": "september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/development_with_combinations/inputs/scene_registration.json",
+          "blob_sha1": "1e0ef92d67151fa0c98b4c07ab4c67e25d595afd",
+          "size": 1195
+        },
+        {
+          "repo": "sac-rf-three-case-experiment-archive",
+          "ref": "analysis/round4-results-20261127",
+          "commit": "627e3e4b8ac8003728f026e117a03b68ee014df1",
+          "path": "september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/final_campaign/inputs/scene_registration.json",
+          "blob_sha1": "1e0ef92d67151fa0c98b4c07ab4c67e25d595afd",
+          "size": 1195
+        },
+        {
+          "repo": "sac-rf-three-case-experiment-archive",
+          "ref": "analysis/round4-results-20261127",
+          "commit": "627e3e4b8ac8003728f026e117a03b68ee014df1",
+          "path": "september_original_retune/package/14_module_screening_20261115/evidence/cpu_20261116/initial_development/inputs/scene_registration.json",
+          "blob_sha1": "1e0ef92d67151fa0c98b4c07ab4c67e25d595afd",
+          "size": 1195
+        }
+      ]
+    }
+  ],
+  "scope": "Scene registration is retained separately from endpoints; blank hashes are not reconstructed from seed alone."
+}

@@ -1,0 +1,1397 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "r3_independent_candidate_resolved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "216_metric_seed_rows",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "72_summary_rows",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_FS_proximal_independent_deterministic_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_FS_proximal_independent_deterministic_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_FS_proximal_independent_deterministic_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_FS_proximal_independent_deterministic_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_FS_proximal_independent_deterministic_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_FS_proximal_independent_deterministic_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_FS_proximal_independent_deterministic_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_FS_proximal_independent_deterministic_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_FS_proximal_independent_deterministic_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_FS_proximal_independent_deterministic_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_FS_proximal_independent_deterministic_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_FS_proximal_independent_deterministic_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_FS_proximal_independent_stochastic_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_FS_proximal_independent_stochastic_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_FS_proximal_independent_stochastic_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_FS_proximal_independent_stochastic_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_FS_proximal_independent_stochastic_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_FS_proximal_independent_stochastic_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_FS_proximal_independent_stochastic_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_FS_proximal_independent_stochastic_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_FS_proximal_independent_stochastic_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_FS_proximal_independent_stochastic_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_FS_proximal_independent_stochastic_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_FS_proximal_independent_stochastic_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_GS_fixed_independent_deterministic_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_GS_fixed_independent_deterministic_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_GS_fixed_independent_deterministic_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_GS_fixed_independent_deterministic_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_GS_fixed_independent_deterministic_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_GS_fixed_independent_deterministic_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_GS_fixed_independent_deterministic_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_GS_fixed_independent_deterministic_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_GS_fixed_independent_deterministic_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_GS_fixed_independent_deterministic_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_GS_fixed_independent_deterministic_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_GS_fixed_independent_deterministic_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_GS_fixed_independent_stochastic_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_GS_fixed_independent_stochastic_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_GS_fixed_independent_stochastic_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_GS_fixed_independent_stochastic_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_GS_fixed_independent_stochastic_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_GS_fixed_independent_stochastic_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_GS_fixed_independent_stochastic_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_GS_fixed_independent_stochastic_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_GS_fixed_independent_stochastic_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_GS_fixed_independent_stochastic_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_GS_fixed_independent_stochastic_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_GS_fixed_independent_stochastic_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_S_independent_deterministic_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_S_independent_deterministic_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_S_independent_deterministic_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_S_independent_deterministic_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_S_independent_deterministic_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_S_independent_deterministic_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_S_independent_deterministic_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_S_independent_deterministic_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_S_independent_deterministic_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_S_independent_deterministic_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_S_independent_deterministic_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_S_independent_deterministic_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_S_independent_stochastic_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_S_independent_stochastic_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_S_independent_stochastic_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_S_independent_stochastic_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_S_independent_stochastic_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_S_independent_stochastic_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_S_independent_stochastic_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_S_independent_stochastic_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_S_independent_stochastic_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_S_independent_stochastic_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R3_S_independent_stochastic_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R3_S_independent_stochastic_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_SINGLE_S_INDEPENDENT_deterministic_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_SINGLE_S_INDEPENDENT_deterministic_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_SINGLE_S_INDEPENDENT_deterministic_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_SINGLE_S_INDEPENDENT_deterministic_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_SINGLE_S_INDEPENDENT_deterministic_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_SINGLE_S_INDEPENDENT_deterministic_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_SINGLE_S_INDEPENDENT_deterministic_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_SINGLE_S_INDEPENDENT_deterministic_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_SINGLE_S_INDEPENDENT_deterministic_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_SINGLE_S_INDEPENDENT_deterministic_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_SINGLE_S_INDEPENDENT_deterministic_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_SINGLE_S_INDEPENDENT_deterministic_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_SINGLE_S_INDEPENDENT_stochastic_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_SINGLE_S_INDEPENDENT_stochastic_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_SINGLE_S_INDEPENDENT_stochastic_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_SINGLE_S_INDEPENDENT_stochastic_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_SINGLE_S_INDEPENDENT_stochastic_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_SINGLE_S_INDEPENDENT_stochastic_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_SINGLE_S_INDEPENDENT_stochastic_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_SINGLE_S_INDEPENDENT_stochastic_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_SINGLE_S_INDEPENDENT_stochastic_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_SINGLE_S_INDEPENDENT_stochastic_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_SINGLE_S_INDEPENDENT_stochastic_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_SINGLE_S_INDEPENDENT_stochastic_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_TWIN_ANCHOR_deterministic_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_TWIN_ANCHOR_deterministic_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_TWIN_ANCHOR_deterministic_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_TWIN_ANCHOR_deterministic_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_TWIN_ANCHOR_deterministic_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_TWIN_ANCHOR_deterministic_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_TWIN_ANCHOR_deterministic_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_TWIN_ANCHOR_deterministic_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_TWIN_ANCHOR_deterministic_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_TWIN_ANCHOR_deterministic_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_TWIN_ANCHOR_deterministic_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_TWIN_ANCHOR_deterministic_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_TWIN_ANCHOR_stochastic_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_TWIN_ANCHOR_stochastic_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_TWIN_ANCHOR_stochastic_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_TWIN_ANCHOR_stochastic_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_TWIN_ANCHOR_stochastic_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_TWIN_ANCHOR_stochastic_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_TWIN_ANCHOR_stochastic_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_TWIN_ANCHOR_stochastic_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_TWIN_ANCHOR_stochastic_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_TWIN_ANCHOR_stochastic_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_TWIN_ANCHOR_stochastic_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_TWIN_ANCHOR_stochastic_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_TWIN_S_INDEPENDENT_deterministic_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_TWIN_S_INDEPENDENT_deterministic_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_TWIN_S_INDEPENDENT_deterministic_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_TWIN_S_INDEPENDENT_deterministic_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_TWIN_S_INDEPENDENT_deterministic_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_TWIN_S_INDEPENDENT_deterministic_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_TWIN_S_INDEPENDENT_deterministic_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_TWIN_S_INDEPENDENT_deterministic_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_TWIN_S_INDEPENDENT_deterministic_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_TWIN_S_INDEPENDENT_deterministic_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_TWIN_S_INDEPENDENT_deterministic_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_TWIN_S_INDEPENDENT_deterministic_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_TWIN_S_INDEPENDENT_stochastic_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_TWIN_S_INDEPENDENT_stochastic_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_TWIN_S_INDEPENDENT_stochastic_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_TWIN_S_INDEPENDENT_stochastic_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_TWIN_S_INDEPENDENT_stochastic_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_TWIN_S_INDEPENDENT_stochastic_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_TWIN_S_INDEPENDENT_stochastic_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_TWIN_S_INDEPENDENT_stochastic_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_TWIN_S_INDEPENDENT_stochastic_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_TWIN_S_INDEPENDENT_stochastic_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "paired_seed_count_R4_TWIN_S_INDEPENDENT_stochastic_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ratio_R4_TWIN_S_INDEPENDENT_stochastic_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "r4_det_two_depth_conflicts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "r4_det_two_cvar_conflicts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "report_number_discounted_start_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "report_number_day_total_depth_cost",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "report_number_violation_rate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "report_number_cvar90",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "report_number_loss_mw",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "report_number_actual_delta_q",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "time_coefficient_identity",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "weight_sum_normalized_start_discount_weight",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "weight_sum_normalized_weight_in_uniform_average_of_all_returns",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "weight_sum_uniform_day_weight",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_evidence/github_audit.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_evidence/literature_implementation_audit.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_evidence/mechanism_checks.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_evidence/r4_plan_identity.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_evidence/recalculation_checks.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_evidence/scene_identity.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_evidence/static_mechanism_audit.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_figures/original_p0_minus_s0.png",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_figures/r3_r4_safety_paired.png",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_figures/r3_r4_safety_paired.svg",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_figures/time_objective_mismatch.png",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_README.html",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_README.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_scripts/assemble_identity.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_scripts/build_report.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_scripts/directions_template.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_scripts/github_audit.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_scripts/literature_audit.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_scripts/mechanism_audit.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_scripts/recompute.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_scripts/report_template.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_scripts/validate_delivery.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/analysis_coverage.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/cause_decision_ledger.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/code_evidence_lines.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/computational_cost_summary.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/cost_calibration_recomputed.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/experiment_evidence_index.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/federation_same_event_pairs.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/federation_same_event_summary.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/github_evidence_locations.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/github_source_matches.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/historical_federation_exact_test.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/historical_source_crosswalk.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/historical_实验批次.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/historical_版本谱系.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/historical_缺口与冲突.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/historical_运行尝试.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/key_comparisons_long.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/mechanism_source_manifest.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/october_d6_paired.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/paired_seed_differences.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/paired_summary.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/region_risk_shares.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/seed_endpoints_normalized.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/source_manifest.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/temporal_seed_shares.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/temporal_window_summary.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/tolerance_sensitivity_1_2_5.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_tables/version_lineage_updated.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_原因与方向决策表.html",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_原因与方向决策表.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_原项目评估报告.html",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_原项目评估报告.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_可核查证据附件.html",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "previous_artifact_unchanged_可核查证据附件.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "original_endpoint_unchanged_E014",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "original_endpoint_unchanged_E017",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "implementation_unchanged_M021",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "implementation_unchanged_M016",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "implementation_unchanged_fmasac_utils.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "r4_inherited_source_fmasac_utils.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "implementation_unchanged_q1_vvc_protocol.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "r4_inherited_source_q1_vvc_protocol.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "implementation_unchanged_cost_calibration_policy_semantics",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "extra_github_blob_checks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "remote_selected_bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no_model_artifacts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "main_plan_budget_development",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "main_plan_budget_confirmation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "local_link_README.md_优化方向研究报告.md",
+      "passed": true,
+      "detail": "优化方向研究报告.md"
+    },
+    {
+      "check": "local_link_README.md_最小验证方案.md",
+      "passed": true,
+      "detail": "最小验证方案.md"
+    },
+    {
+      "check": "local_link_README.md_文献与项目核查.md",
+      "passed": true,
+      "detail": "文献与项目核查.md"
+    },
+    {
+      "check": "local_link_README.md_对抗审查记录.md",
+      "passed": true,
+      "detail": "对抗审查记录.md"
+    },
+    {
+      "check": "local_link_README.md_关键数据与来源.md",
+      "passed": true,
+      "detail": "关键数据与来源.md"
+    },
+    {
+      "check": "local_link_README.md_evidence/numeric_checks.json",
+      "passed": true,
+      "detail": "evidence/numeric_checks.json"
+    },
+    {
+      "check": "local_link_README.md_evidence/local_mechanism_audit.json",
+      "passed": true,
+      "detail": "evidence/local_mechanism_audit.json"
+    },
+    {
+      "check": "local_link_README.md_evidence/remote_project_audit.json",
+      "passed": true,
+      "detail": "evidence/remote_project_audit.json"
+    },
+    {
+      "check": "local_link_README.md_evidence/delivery_validation.json",
+      "passed": true,
+      "detail": "evidence/delivery_validation.json"
+    },
+    {
+      "check": "local_link_README.md_../原项目评估报告.md",
+      "passed": true,
+      "detail": "../原项目评估报告.md"
+    },
+    {
+      "check": "local_link_README.md_../tables/github_source_matches.csv",
+      "passed": true,
+      "detail": "../tables/github_source_matches.csv"
+    },
+    {
+      "check": "no_template_placeholder_README.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unicode_corruption_README.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "local_link_优化方向研究报告.md_figures/r4_policy_objective_conflict.png",
+      "passed": true,
+      "detail": "figures/r4_policy_objective_conflict.png"
+    },
+    {
+      "check": "local_link_优化方向研究报告.md_tables/within_round_seed_pairs.csv",
+      "passed": true,
+      "detail": "tables/within_round_seed_pairs.csv"
+    },
+    {
+      "check": "local_link_优化方向研究报告.md_tables/within_round_summary.csv",
+      "passed": true,
+      "detail": "tables/within_round_summary.csv"
+    },
+    {
+      "check": "local_link_优化方向研究报告.md_tables/proxy_sign_conflicts.csv",
+      "passed": true,
+      "detail": "tables/proxy_sign_conflicts.csv"
+    },
+    {
+      "check": "local_link_优化方向研究报告.md_evidence/numeric_checks.json",
+      "passed": true,
+      "detail": "evidence/numeric_checks.json"
+    },
+    {
+      "check": "local_link_优化方向研究报告.md_evidence/local_mechanism_audit.json",
+      "passed": true,
+      "detail": "evidence/local_mechanism_audit.json"
+    },
+    {
+      "check": "local_link_优化方向研究报告.md_tables/holdout_mode_means.csv",
+      "passed": true,
+      "detail": "tables/holdout_mode_means.csv"
+    },
+    {
+      "check": "local_link_优化方向研究报告.md_figures/time_weight_counterexample.png",
+      "passed": true,
+      "detail": "figures/time_weight_counterexample.png"
+    },
+    {
+      "check": "local_link_优化方向研究报告.md_../tables/cost_calibration_recomputed.csv",
+      "passed": true,
+      "detail": "../tables/cost_calibration_recomputed.csv"
+    },
+    {
+      "check": "local_link_优化方向研究报告.md_最小验证方案.md",
+      "passed": true,
+      "detail": "最小验证方案.md"
+    },
+    {
+      "check": "local_link_优化方向研究报告.md_文献与项目核查.md",
+      "passed": true,
+      "detail": "文献与项目核查.md"
+    },
+    {
+      "check": "local_link_优化方向研究报告.md_对抗审查记录.md",
+      "passed": true,
+      "detail": "对抗审查记录.md"
+    },
+    {
+      "check": "no_template_placeholder_优化方向研究报告.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unicode_corruption_优化方向研究报告.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "local_link_关键数据与来源.md_tables/within_round_seed_pairs.csv",
+      "passed": true,
+      "detail": "tables/within_round_seed_pairs.csv"
+    },
+    {
+      "check": "local_link_关键数据与来源.md_tables/within_round_summary.csv",
+      "passed": true,
+      "detail": "tables/within_round_summary.csv"
+    },
+    {
+      "check": "local_link_关键数据与来源.md_tables/holdout_mode_means.csv",
+      "passed": true,
+      "detail": "tables/holdout_mode_means.csv"
+    },
+    {
+      "check": "local_link_关键数据与来源.md_tables/execution_mode_seed_pairs.csv",
+      "passed": true,
+      "detail": "tables/execution_mode_seed_pairs.csv"
+    },
+    {
+      "check": "local_link_关键数据与来源.md_tables/proxy_sign_conflicts.csv",
+      "passed": true,
+      "detail": "tables/proxy_sign_conflicts.csv"
+    },
+    {
+      "check": "local_link_关键数据与来源.md_tables/algebraic_time_weights.csv",
+      "passed": true,
+      "detail": "tables/algebraic_time_weights.csv"
+    },
+    {
+      "check": "local_link_关键数据与来源.md_evidence/numeric_checks.json",
+      "passed": true,
+      "detail": "evidence/numeric_checks.json"
+    },
+    {
+      "check": "local_link_关键数据与来源.md_evidence/local_mechanism_audit.json",
+      "passed": true,
+      "detail": "evidence/local_mechanism_audit.json"
+    },
+    {
+      "check": "local_link_关键数据与来源.md_../tables/source_manifest.csv",
+      "passed": true,
+      "detail": "../tables/source_manifest.csv"
+    },
+    {
+      "check": "local_link_关键数据与来源.md_../tables/github_evidence_locations.csv",
+      "passed": true,
+      "detail": "../tables/github_evidence_locations.csv"
+    },
+    {
+      "check": "no_template_placeholder_关键数据与来源.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unicode_corruption_关键数据与来源.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no_template_placeholder_对抗审查记录.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unicode_corruption_对抗审查记录.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "local_link_文献与项目核查.md_evidence/remote_project_audit.json",
+      "passed": true,
+      "detail": "evidence/remote_project_audit.json"
+    },
+    {
+      "check": "local_link_文献与项目核查.md_../evidence/literature_implementation_audit.json",
+      "passed": true,
+      "detail": "../evidence/literature_implementation_audit.json"
+    },
+    {
+      "check": "no_template_placeholder_文献与项目核查.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unicode_corruption_文献与项目核查.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no_template_placeholder_最小验证方案.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unicode_corruption_最小验证方案.md",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "check_count": 276,
+  "files": 27,
+  "bytes": 561825,
+  "previous_files_unchanged": 56,
+  "new_training_steps": 0,
+  "new_inference_calls": 0,
+  "new_power_flow_calls": 0,
+  "weight_downloads": 0,
+  "clones": 0,
+  "selected_remote_source_bytes": 65313,
+  "review": "Two self-review passes; no independent reviewer or subagent",
+  "visual_review": "Both PNGs visually inspected; HTML generated and links checked, no browser pixel-layout claim"
+}

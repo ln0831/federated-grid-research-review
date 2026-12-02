@@ -1,0 +1,87 @@
+[
+  {
+    "source_relative_path": "runs/dev_d2_seed689509_recovery_v1/cells/case69_P1_D2_seed689509/attempt_001",
+    "status": "INCOMPLETE_OR_AMBIGUOUS",
+    "observed_epoch_scalar_max": 104
+  },
+  {
+    "source_relative_path": "runs/dev_d2_seed689509_v1/cells/case69_P1_D2_seed689509/attempt_001",
+    "status": "INCOMPLETE_OR_AMBIGUOUS",
+    "observed_epoch_scalar_max": 146
+  },
+  {
+    "source_relative_path": "v2/runs/dev_seed689509_v2/cells/case69_P1_D0_seed689509/attempt_001",
+    "status": "INCOMPLETE_OR_AMBIGUOUS",
+    "observed_epoch_scalar_max": 84
+  },
+  {
+    "source_relative_path": "v2/runs/dev_seed689509_v2/cells/case69_P1_D5_seed689509/attempt_001",
+    "status": "INCOMPLETE_OR_AMBIGUOUS",
+    "observed_epoch_scalar_max": 85
+  },
+  {
+    "source_relative_path": "v2/runs/dev_seed689509_v2/cells/case69_P1_D6_seed689509/attempt_001",
+    "status": "INCOMPLETE_OR_AMBIGUOUS",
+    "observed_epoch_scalar_max": 84
+  },
+  {
+    "source_relative_path": "v2/runs/dev_seed689509_v2/cells/case69_S0_seed689509/attempt_001",
+    "status": "INCOMPLETE_OR_AMBIGUOUS",
+    "observed_epoch_scalar_max": 196
+  },
+  {
+    "source_relative_path": "v2/runs/dev_seed689509_v2/cells/case69_S1_seed689509/attempt_001",
+    "status": "INCOMPLETE_OR_AMBIGUOUS",
+    "observed_epoch_scalar_max": 197
+  },
+  {
+    "source_relative_path": "v3r/runs/recovery_validation_control/cells/case69_P1_D0_seed689509/attempt_001",
+    "status": "ENGINEERING_PREFIX_ONLY",
+    "observed_epoch_scalar_max": 31
+  },
+  {
+    "source_relative_path": "v3r/runs/recovery_validation_control/cells/case69_S0_seed689509/attempt_001",
+    "status": "ENGINEERING_PREFIX_ONLY",
+    "observed_epoch_scalar_max": 31
+  },
+  {
+    "source_relative_path": "v3r/runs/recovery_validation_split/cells/case69_P1_D0_seed689509/attempt_001",
+    "status": "ENGINEERING_PREFIX_ONLY",
+    "observed_epoch_scalar_max": 31
+  },
+  {
+    "source_relative_path": "v3r/runs/recovery_validation_split/cells/case69_S0_seed689509/attempt_001",
+    "status": "ENGINEERING_PREFIX_ONLY",
+    "observed_epoch_scalar_max": 31
+  },
+  {
+    "source_relative_path": "v3r2/runs/recovery_validation_D6_split/cells/case69_P1_D6_seed689509/attempt_001",
+    "status": "ENGINEERING_PREFIX_ONLY",
+    "observed_epoch_scalar_max": 31
+  },
+  {
+    "source_relative_path": "v3r3/runs/recovery_validation_D6_refinements/cells/case69_P1_D6_AFLOOR03_seed689509/attempt_001",
+    "status": "ENGINEERING_PREFIX_ONLY",
+    "observed_epoch_scalar_max": 31
+  },
+  {
+    "source_relative_path": "v3r3/runs/recovery_validation_D6_refinements/cells/case69_P1_D6_RCLR05_seed689509/attempt_001",
+    "status": "ENGINEERING_PREFIX_ONLY",
+    "observed_epoch_scalar_max": 31
+  },
+  {
+    "source_relative_path": "v4_actor_adaptation_20261015/runs/recovery_split_seed689509/cells/case69_P1_D6_AG025_seed689509/attempt_001",
+    "status": "ENGINEERING_PREFIX_ONLY",
+    "observed_epoch_scalar_max": 31
+  },
+  {
+    "source_relative_path": "v4_actor_adaptation_20261015/runs/recovery_split_seed689509/cells/case69_P1_D6_ALR05_seed689509/attempt_001",
+    "status": "ENGINEERING_PREFIX_ONLY",
+    "observed_epoch_scalar_max": 31
+  },
+  {
+    "source_relative_path": "v4_actor_adaptation_20261015/runs/recovery_split_seed689509/cells/case69_S1_ALR05_seed689509/attempt_001",
+    "status": "ENGINEERING_PREFIX_ONLY",
+    "observed_epoch_scalar_max": 31
+  }
+]

@@ -1,0 +1,154 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>最小验证方案</title><style>body{max-width:1120px;margin:44px auto;padding:0 28px;font:18px/1.8 "Times New Roman",SimSun,serif;color:#22313c;background:#fcfcf9}h1,h2,h3{font-family:"Microsoft YaHei",sans-serif;line-height:1.4}h1{font-size:30px}h2{font-size:24px;border-bottom:1px solid #ccd5d6;padding-bottom:8px;margin-top:38px}h3{font-size:20px}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65;display:block;overflow-x:auto}td,th{padding:9px 12px;border:1px solid #d6dddd;vertical-align:top}th{background:#eaf0ee}tr:nth-child(even){background:#f4f7f5}a{color:#146476}img{max-width:100%;height:auto}pre{white-space:pre-wrap;word-break:break-word;padding:18px;background:#eef2f2;font-size:14px}code{font-family:Consolas,monospace}p,li{overflow-wrap:anywhere}nav{font:14px "Microsoft YaHei",sans-serif;color:#52666b}@media print{body{margin:0;max-width:none;font-size:11pt}table{font-size:9pt}h2,h3{break-after:avoid}img,tr{break-inside:avoid}}</style></head><body><nav><a href="README.html">本轮研究索引</a> · 2026-12-02 · 未执行新实验</nav><h1>最小验证方案：待讨论的实验合同</h1>
+<p>2026-12-02。这里只给出下一阶段设计；本轮没有启动其中任何训练、推理、潮流或校准采样。</p>
+<h2>1. 先锁定比较对象和统计单位</h2>
+<p>主工程锚点使用与候选<strong>同期生成</strong>的 <code>SINGLE_ANCHOR</code>，复用 Round4 的单 reward-Q 配方、Bus/Context、动作映射、分区、200 epoch×96 步、学习率、温度机制、训练/评价后端及检查点选择。它不是原生 S0。历史 S0/S0_TUNED 仅作背景；后续宣称优于原生 SAC 时，必须在同一协议下重建相应 SAC 对照，不能拿旧表拼接。</p>
+<p>先选一种固定训练设备和潮流后端；同一块矩阵内不混 CPU/GPU。配对种子还要核对共用 Actor/reward 参数的初始哈希，并为数据、行为噪声和额外 Cost 采样使用明确随机流，避免新增模块的随机数消耗悄悄改变控制组。旧 Round4 holdout 已被分析，不再作为新方向的未见测试集。新的开发、确认和压力场景在运行前冻结 ID/哈希；确认阶段至少 3 个新训练种子，仍只支持小样本结论。</p>
+<p>独立单位是训练种子。先汇总每个种子的场景/噪声副本，再同种子配对。训练曲线、episode、时间点和恢复副本不增加样本量。所有失败和无效运行保留，明确是否纳入科学比较。</p>
+<h2>2. 零训练诊断先决条件 D0</h2>
+<h3>D0-a：已有文本能完成的内容</h3>
+<p>本轮已完成：同轮 Cost/全天风险符号比较、策略语义审查、现有校准的策略身份审查、评价 MC/d、源码/证据包身份核对。未将这些替代后面的动态诊断。</p>
+<p>下一步先从 GitHub/云端已有小型文本日志整理：每 epoch λ、dual Qc−d、同策略验证 MC−d、Actor reward/entropy/safety 梯度范数与夹角、采样动作尺度、成本目标误差。须核对日志是 epoch 均值还是单次更新快照；当前源码部分梯度诊断只取每 epoch 首次更新，不能称全训练平均。若原记录没有，就明确缺失，不从更新次数反推出数值。</p>
+<p>判断路径：</p>
+<table>
+<thead>
+<tr>
+<th>观察</th>
+<th>应采取的下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>真实同策略 MC 低于预算、λ及安全梯度长期接近零</td>
+<td>先研究任务预算；此状态下比较执行策略对齐，阴性结果不能反驳对齐假设</td>
+</tr>
+<tr>
+<td>MC 低于预算，但预测 Qc 高于预算且 λ 被持续推高</td>
+<td>先校准预测与 dual；不能直接称“预算太松”或“再加大惩罚”</td>
+</tr>
+<tr>
+<td>预算相关、安全梯度存在，随机/确定性风险排序不同</td>
+<td>进入执行策略对照 A</td>
+</tr>
+<tr>
+<td>同策略 Cost 校准合理，仍出现折扣成本与全天风险冲突</td>
+<td>进入目标时域对照 H</td>
+</tr>
+<tr>
+<td>动作已大量触及能力/ramp，仍越限</td>
+<td>优先做方向 B 的可行性诊断，分清控制余量和策略失败</td>
+</tr>
+</tbody>
+</table>
+<p>“接近零”和“持续”的数值定义在读取日志尺度后、训练前冻结，不在看到新方法结果后选阈值；同时提交原始曲线供检查。最终评价低于预算不等于整个训练过程约束不活跃。</p>
+<h3>D0-b：如果现有文本不足，另行安排云端诊断</h3>
+<p>只在已有权重所在云端运行，不搬权重。先固定 2 个已有训练种子、每种子 5 个开发场景、每场景 96 步；采样轨迹与确定性轨迹分开。若每种子使用 anchor/S 两个检查点，则共 20 条确定性轨迹、1,920 个状态。云端导出小 CSV：状态/动作身份、真实 Q、风险、Cost 预测、λ 与有限动作扰动的结果。</p>
+<p>不能用一条随机轨迹上的预测 Qμ 与随机后续 MC 比较，声称确定性 Cost 校准。Qμ 必须用同初始状态、同首动作及确定性后续控制的回报；Qπ 则需足够随机副本，并报告 MC 噪声。已有旧校准使用随机轨迹，语义匹配，但 5 条轨迹不足以给每状态精确期望。</p>
+<p>该步骤会执行推理/潮流，<strong>本轮未做</strong>。若只需要现有记录而不做新采样，则保持 D0-a 的证据边界。</p>
+<h2>3. 方向 A：确定性部署 Cost 分支</h2>
+<h3>3.1 完整语义合同</h3>
+<p>沿用归一化命令 u 的 replay；物理 Q 由现有状态相关映射 F 决定。μθ 是训练 actor 的确定性动作。以下用 s 表示原有 Cost 可获得的观测，不能因此声称它包含全部 Markov 状态。</p>
+<pre><code class="language-text">行为采样：u_behavior ~ πθ，环境执行 q = F(state, u_behavior)
+Cost replay：保留行为 transition 的真实 c、u、next_state、done
+one-step Cost target：y_c = c + γ_c (1-done) Qc_target(s', μθ(s'))
+Cost loss：拟合 Qc(s, u_behavior) 到 y_c
+Actor 安全项：λ · Qc(s, μθ(s))
+dual：完整 episode 的初始状态分布上，估计 Qc(s0, μθ(s0)) − d
+奖励/熵分支：维持原 SAC 路径
+最终执行与主评价：μθ，经相同 F 映射到实际 Q
+</code></pre>
+<p>多区域更新必须让所有区域的 Cost 动作都取确定性动作；更新区域 i 时，只对自己的 actor 求梯度，其余动作冻结。相同的 target 编码器、soft update 和 optimizer 语义在控制组中保持一致。</p>
+<p>这定义了 off-policy 的混合优化变体，不保证精确求解确定性 CMDP：replay 主要来自随机行为，状态分布仍可能不匹配，部分观测也可能导致偏差。首轮使用 one-step 是为了去掉 n-step 中间行为动作这一额外不一致，不能保证消除所有 off-policy 误差。</p>
+<h3>3.2 四臂矩阵与资源上限</h3>
+<p>只有 D0 表明原预算有可解释的训练作用时，进入此矩阵。预算、λ初值/优化器、Cost 容量、输入、reward/entropy、总步数、评估次数全部一致。</p>
+<table>
+<thead>
+<tr>
+<th>单元</th>
+<th>安全分支</th>
+<th>Cost TD</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A0</td>
+<td>SINGLE_ANCHOR，Actor 安全关闭</td>
+<td>沿用对照配置</td>
+<td>判断实际工程增益；保持原 Cost sidecar 合同</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>原 SINGLE_S，π 采样</td>
+<td>n=3</td>
+<td>历史机制桥接</td>
+</tr>
+<tr>
+<td>A1</td>
+<td>π 采样，其他同 A3</td>
+<td>n=1</td>
+<td>识别 n-step 改动的影响</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>μ 确定性，其他同 A1</td>
+<td>n=1</td>
+<td>识别部署策略一致性的增量</td>
+</tr>
+</tbody>
+</table>
+<p>先跑 A3/A1×2 个开发种子，共 4 次×19,200=<strong>76,800</strong> 训练步；桥接有效后才增加 A2/A0×相同 2 种子，再 <strong>76,800</strong> 步。完整开发最多 8 次、<strong>153,600</strong> 训练步。A1 结果须复用，不能当新种子。所有终点评价/校准潮流另计；以上不是总潮流步数，也不是 GPU 小时承诺。</p>
+<p>若 A1 出现明显崩溃或不稳定，先停在桥接阶段；不能把 A2 相对 A3 的差异都归因于执行策略。如果 A2 仅胜 A1 却不胜 A0，则只能支持机制差异，不能宣称已解决“不如 base”。</p>
+<p>确认阶段建议 A0/A1/A2×3 个新种子，共 <strong>172,800</strong> 训练步；只有开发通过且方案冻结后再安排。n=2 筛选与 n=3 确认均不是充分统计功效保证。</p>
+<h3>3.3 如果原预算不活跃，如何处理</h3>
+<p>不立即照搬 A 的全部矩阵。先使用开发锚点的<strong>同策略、同目标</strong>风险分布制定预算建议，并冻结风险容忍度 κ。可讨论 κ=0.9，即目标比开发锚点均值低 10%，但它是任务偏好，不是电气标准。不要用本次已经读取的 holdout 均值反推 d。</p>
+<p>预算必须同单位：起点折扣预算只比较起点折扣成本；全天预算只比较全天成本。更改 d 是单独因素。可先做原 S/仅改变 d 的 S/同期 A0×2 种子，最多 <strong>115,200</strong> 训练步；这属于预算机制验证，不宣称新算法，也不得与上节全部默认叠加。历史紧预算实验作为先验反证保留。</p>
+<p>如果预算收紧导致能力/ramp 下无法满足，先转 B 的可行性诊断。不能通过无限增加 λ 将不可行问题说成“尚未调好”。</p>
+<h2>4. 方向 A 的后续分支 H：全天目标</h2>
+<p>只在 A 或 D0 提供必要证据后启用。保持奖励 γ 不变。安全成本设 <code>c_t = mean_bus(e_t)</code>，在 96 步内：</p>
+<pre><code class="language-text">J_γ = E[ Σ γ^t c_t / Z_γ ],  Z_γ = Σ(t=0…95) γ^t
+J_day = E[ Σ c_t / 96 ]
+H0：γc=0.9，用 c/Z_γ，显式剩余时间，同终止规则
+H1：γc=1，用 c/96，显式剩余时间，同终止规则
+</code></pre>
+<p>两组都以同样规则由开发锚点定预算，例如 d_γ=κ·J_γ(anchor)、d_day=κ·J_day(anchor)，并记录为<strong>相同相对收紧程度、不同风险功能</strong>。这不是两个约束集合完全相同的比较。对照 H0 也必须加时间输入和归一化，避免把信息/数值尺度改变都算给 γ。</p>
+<p>若 c_new=c_old/Z，则要保持初始 λQc 量级，应令 λ_new=Z·λ_old；这是 λ 数值的关系，不是 softplus 内部参数直接乘 Z。相应 dual 残差、优化器步长尺度也必须审计。不能只缩放 Cost 而保留所有 λ超参数，再将结果解释为时域收益。也可采用成本/预算统一归一化到无量纲的方式，但两臂必须相同，并在开发前冻结。H0/H1 的初始安全梯度尺度需要另行校验；同一标量 λ 不自动代表相同的优化强度。</p>
+<p>第 96 步终止，不跨日 bootstrap；潮流失败保留显式失败成本，不通过终止截断隐藏失败。应核对 failure=1 归一化后的相对惩罚。</p>
+<p>H0/H1×2 个开发种子额外 <strong>76,800</strong> 训练步，单独批准和记账。如果同一风险目标已改善而 CVaR 仍恶化，再研究尾部；不同时加入 CVaR、分布式 critic、PID 和新 reward。</p>
+<p>原 CVaR90 为每个 96 步回合中 <code>z_t=Σ_bus e_t+10Σ_bus e_t²</code> 的最大 10 项平均，再汇总场景。<code>CVaR(累计回报分布)</code> 与此不同；将其作为训练目标时须明确是哪一个随机变量。</p>
+<h2>5. 方向 B：实际 Q 修正的最小版本</h2>
+<h3>5.1 可执行的物理约束</h3>
+<p>在应用当前负荷/PV profile 及已有能力投影后，以该协议使用的 previous-Q 为参考，构造：</p>
+<pre><code class="language-text">L_j = max(−cap_j(t), q_previous,j − ramp_j)
+U_j = min( cap_j(t), q_previous,j + ramp_j)
+q_base = F(current_state, μ_base(observation))
+V_hat(q) = V(q_base) + J_q · (q − q_base)
+</code></pre>
+<p>PV 的 <code>cap=sqrt(max(S²−P²,0))</code>，ramp 按额定 S 比例；SVC 按其 Q_limit 和 ramp 比例。既有 profile 能力投影可能在动作前改变 Q；保留原评估 actual-ΔQ 定义，并额外记录该强制投影带来的物理变化，不能把它当作新策略动作收益。</p>
+<p>候选凸问题可取：</p>
+<pre><code class="language-text">min_q,ξ   sum(ξ) + ρ ||D(q−q_base)||² + η Σ_j |q_j−q_previous,j|
+s.t.      0.95+margin−ξ_lower ≤ V_hat(q) ≤ 1.05−margin+ξ_upper
+          ξ_lower, ξ_upper ≥ 0；L ≤ q ≤ U
+          Σ |q−q_previous| ≤ Σ |q_base−q_previous| + ε_Q
+          可选：线性化网损 ≤ base 同状态网损 + ε_L
+</code></pre>
+<p>D 仅用于不同容量设备的修正尺度；实际 ΔQ 统计仍用原始 Mvar。电压范围沿用原实验协议，不在这里称通用法规。为处理可能不可行的电压目标保留 slack，同时记录 slack，不能把软约束称硬安全保证。OSQP 可求此类凸 QP，真实 AC 核验仍需另外执行。</p>
+<p>候选通过同状态 AC 计算后，只有物理可行、风险确实下降且网损/ΔQ 未超允许增量才接纳；否则保留 base 并记录失败原因。比例预算在 base 为零时改用预先冻结的绝对容差，不能除以零。延迟超限必须使用明确 fallback，禁止 silent retry 到无上限。</p>
+<h3>5.2 最小比较和资源</h3>
+<p>第一步不训练：A0 原策略、A0+简单能力约束 droop/少量有限候选、A0+QP 修正。所有修正以同状态 base 为参考，使用同样的网络信息。先复用 2 个已存开发种子×5 场景×96=960 个锚点状态；最多 3 个候选时为 <strong>2,880 次候选潮流</strong>，还须加状态重建、基准计算及求灵敏度的潮流调用，不能把 2,880 当总成本。若使用有限差分，另计每设备扰动次数；优先考虑解析/已可得 Jacobian。</p>
+<p>此阶段回答“有无低代价可行动作”，不做全天性能承诺。随后必须完整闭环运行三种控制器，在各自真实 previous-Q 状态上推进并统计全天结果。额外潮流次数、CPU/GPU 时间、P50/P95/P99 延迟、拒绝率、失败率和强制能力投影量全部记录。</p>
+<p>如果 QP 相对简单候选没有净收益，保留简单方案。若只在知道精确全网状态的条件下有效，结果标作模型/信息增强的工程上界；后续再做状态估计误差和线路参数偏差。不能把 oracle 的成功当作原局部信息策略的算法优势。</p>
+<h3>5.3 停止条件</h3>
+<p>若在开发场景和 1%、2%、5%代价预算下均找不到有意义修正，暂停该实现；这只否定已检查的候选集，不证明物理上无解。局部非线性求解失败同样不是不可行证明。若同状态收益存在但闭环全天风险不降、动作/网损超预算、或额外延迟不满足任务要求，停止学习残差/蒸馏。</p>
+<h2>6. 方向 C：保守 Cost 的受限验证</h2>
+<p>先要求同策略校准在决策相关状态上显示低估，并与 dual 残差或危险动作排序关联。不要把旧不同模型/不同状态的 MAE 横向排列成新架构优劣。</p>
+<p>保留 A 的目标与动作语义，只比较同容量 3 个 Cost 头的 β=0 与冻结 β&gt;0；前者排除新增容量因素。另保留已有单头结果作为工程代价参考。Actor 和 dual 同时使用统一的 mean+β·std 语义，是否在 target 中使用保守项另作因素，不一次改变。</p>
+<p>两臂×2 个开发种子为 <strong>76,800</strong> 训练步，单独记账。校准用真实同策略回报和有限动作风险排序；ensemble std 不自动给出统计覆盖率。若保守项只是提升网损/ΔQ，或改善 Q 数值却不改善危险动作选择，停止；不把 CAL 整套算法和原方案混合后宣称找到了原因。</p>
+<h2>7. 所有方向共同的成功/失败规则</h2>
+<ul>
+<li>主评价：确定性越限率、原 CVaR90、全天平均/累计深度、潮流失败；效率评价：有功网损和原实际 ΔQ。</li>
+<li>开发建议：越限率有约 10% 的改善量级，CVaR 和全天深度不恶化；网损和 ΔQ 先以 +2% 为工作上限，同时给 +1%、+5% 敏感性。确认时要求两项主安全均值下降并展示逐种子方向，不用一个综合分数隐藏退化。</li>
+<li>最差种子安全恶化超过 10% 可作为暂停扩算的警戒值；它是研究管理规则，尚需在运行前讨论冻结，不等于统计拒绝域。基准为零则报告绝对变化并预设绝对容差。</li>
+<li>不通过更换检查点、删去失败种子、切换为随机执行或选择压力子集来挽救主结论。条件性收益可另列，不混入主结果。</li>
+<li>若置信区间/方向不稳定，报告“证据不足”；3 个种子不能验证普遍鲁棒性。后续扩大样本是新阶段，不自动触发。</li>
+</ul>
+<p>默认只讨论 <strong>D0 → A 的桥接/单因素分支</strong>，B 是可独立验证的备选，H/C 都有进入条件。表中各分支预算不能直接相加当作已授权的批量实验。</p></body></html>

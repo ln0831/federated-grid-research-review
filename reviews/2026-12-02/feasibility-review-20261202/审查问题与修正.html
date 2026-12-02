@@ -1,0 +1,162 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>审查问题与修正</title><style>body{font-family:"Microsoft YaHei",sans-serif;color:#172337;background:#f5f7fa;margin:0;line-height:1.8}main{max-width:1120px;margin:28px auto;padding:38px;background:white}h1,h2,h3{line-height:1.4;color:#163a5c}h2{border-bottom:1px solid #cbd8e4;padding-bottom:8px;margin-top:36px}table{border-collapse:collapse;width:100%;font-size:14px;margin:18px 0}td,th{border:1px solid #d9e2ec;padding:9px;vertical-align:top}th{background:#edf3f9;text-align:left}code,pre{font-family:Consolas,monospace}pre{background:#eef3f8;padding:16px;overflow:auto}a{color:#175e9b;overflow-wrap:anywhere}blockquote{border-left:4px solid #6a94b6;padding-left:18px;color:#425569}p,li{overflow-wrap:anywhere}@media print{body{background:white}main{margin:0;padding:0}thead{display:table-header-group}tr{break-inside:avoid}}</style><main><h1 id="_1">审查问题与修正记录</h1>
+<p>本轮使用auto-review-loop的有界审查方式，进行了两轮自我对抗审查，未使用独立智能体或外部专家。第一轮逐项攻击实现、信息时序、可校准性和资源假设；第二轮检查修订是否仍混淆因果、统计单位、可执行状态及未运行证据。下表“已修订”仅指文档，不代表训练实现或动态验证已通过。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">编号</th>
+<th style="text-align: left;">重要度</th>
+<th style="text-align: left;">问题</th>
+<th style="text-align: left;">证据</th>
+<th style="text-align: left;">修订</th>
+<th style="text-align: left;">状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">R01</td>
+<td style="text-align: left;">高</td>
+<td style="text-align: left;">B读取下一profile的真实值会增加未来信息</td>
+<td style="text-align: left;">F02/F03/F04</td>
+<td style="text-align: left;">拆分oracle诊断和causal控制器，保留原时序</td>
+<td style="text-align: left;">方案已修订；动态接口未实现</td>
+</tr>
+<tr>
+<td style="text-align: left;">R02</td>
+<td style="text-align: left;">高</td>
+<td style="text-align: left;">误把cost_time_context关闭理解为没有时间信息</td>
+<td style="text-align: left;">F02/F11 + run effective_options</td>
+<td style="text-align: left;">H复用原phase/remaining尾部，不宣称补齐缺失信息</td>
+<td style="text-align: left;">直接证据支持，已纠正</td>
+</tr>
+<tr>
+<td style="text-align: left;">R03</td>
+<td style="text-align: left;">高</td>
+<td style="text-align: left;">D0把旧Qπ输入μ当作新Qμ</td>
+<td style="text-align: left;">F05</td>
+<td style="text-align: left;">分清首动作与后续策略；旧critic按名义策略校准</td>
+<td style="text-align: left;">已修订；条件校准未执行</td>
+</tr>
+<tr>
+<td style="text-align: left;">R04</td>
+<td style="text-align: left;">高</td>
+<td style="text-align: left;">n=3改n=1可能同时改变有效Cost更新量</td>
+<td style="text-align: left;">F05/F06/F10 + optimizer_counts</td>
+<td style="text-align: left;">目标类型同步修改；统一data_control_horizon并记mask/次数</td>
+<td style="text-align: left;">机制直接支持；290差值的逐次原因未确认</td>
+</tr>
+<tr>
+<td style="text-align: left;">R05</td>
+<td style="text-align: left;">中</td>
+<td style="text-align: left;">一步和全天方案并非现配方可直接改参</td>
+<td style="text-align: left;">F06/F09/F10</td>
+<td style="text-align: left;">补配置、验证、manifest字段；非法组合失败</td>
+<td style="text-align: left;">工程路径可行但未实现</td>
+</tr>
+<tr>
+<td style="text-align: left;">R06</td>
+<td style="text-align: left;">高</td>
+<td style="text-align: left;">Cost和reward共用gamma；归一化不保持优化动态</td>
+<td style="text-align: left;">F05/F08</td>
+<td style="text-align: left;">独立cost_gamma；核验预算/λ/MSE/Adam/裁剪尺度</td>
+<td style="text-align: left;">H延期，动态合同待测</td>
+</tr>
+<tr>
+<td style="text-align: left;">R07</td>
+<td style="text-align: left;">中</td>
+<td style="text-align: left;">把SAC随机训练/确定性评价本身称为缺陷过强</td>
+<td style="text-align: left;">官方SAC与benchmark文档</td>
+<td style="text-align: left;">A定位待验证任务变体，现象不等于根因</td>
+<td style="text-align: left;">已纠正</td>
+</tr>
+<tr>
+<td style="text-align: left;">R08</td>
+<td style="text-align: left;">高</td>
+<td style="text-align: left;">候选试算可能污染profile、previous-Q、RNG和指标</td>
+<td style="text-align: left;">F03/F04</td>
+<td style="text-align: left;">先完整snapshot/restore、no-op、顺序无关检查</td>
+<td style="text-align: left;">工程门槛新增，未验证</td>
+</tr>
+<tr>
+<td style="text-align: left;">R09</td>
+<td style="text-align: left;">高</td>
+<td style="text-align: left;">候选Q直接执行可能绕过原动作映射</td>
+<td style="text-align: left;">F04</td>
+<td style="text-align: left;">逆映射返回u；退化区间/预测误差单独验证</td>
+<td style="text-align: left;">已写入合同</td>
+</tr>
+<tr>
+<td style="text-align: left;">R10</td>
+<td style="text-align: left;">高</td>
+<td style="text-align: left;">1,920轨迹步被误用作条件MC校准成本</td>
+<td style="text-align: left;">数值求和及96步协议</td>
+<td style="text-align: left;">区分沿途实现回报与独立suffix；93,120全探针或4,800稀疏探针</td>
+<td style="text-align: left;">已复算并修订</td>
+</tr>
+<tr>
+<td style="text-align: left;">R11</td>
+<td style="text-align: left;">中</td>
+<td style="text-align: left;">B的2,880候选不含Jacobian和闭环成本</td>
+<td style="text-align: left;">epsilon manifest action_dimensions=[8,3,3,5]</td>
+<td style="text-align: left;">有限差分另18,240/36,480，先有限候选</td>
+<td style="text-align: left;">已复算；耗时未知</td>
+</tr>
+<tr>
+<td style="text-align: left;">R12</td>
+<td style="text-align: left;">高</td>
+<td style="text-align: left;">最终MC低于预算不能证明λ/安全梯度无效</td>
+<td style="text-align: left;">F08 + scalar example</td>
+<td style="text-align: left;">优先实际曲线；标量示例只反驳必然推论</td>
+<td style="text-align: left;">原训练活跃性仍无法判定</td>
+</tr>
+<tr>
+<td style="text-align: left;">R13</td>
+<td style="text-align: left;">中</td>
+<td style="text-align: left;">三个共享头的std不等于完整联合Cost不确定性</td>
+<td style="text-align: left;">参数表及ensemble设计逻辑</td>
+<td style="text-align: left;">完整链/披露共享相关性；同容量β0对照</td>
+<td style="text-align: left;">设计已收紧；效果无直接证据</td>
+</tr>
+<tr>
+<td style="text-align: left;">R14</td>
+<td style="text-align: left;">高</td>
+<td style="text-align: left;">单步slack/代价通过不保证原CVaR和全天预算</td>
+<td style="text-align: left;">原z/CVaR定义及动作状态耦合</td>
+<td style="text-align: left;">明确局部风险向量，最终独立闭环对照</td>
+<td style="text-align: left;">方案已修订，动态效果未知</td>
+</tr>
+<tr>
+<td style="text-align: left;">R15</td>
+<td style="text-align: left;">中</td>
+<td style="text-align: left;">均值2%达标和3新种子不足以支持稳定有效</td>
+<td style="text-align: left;">historical_budget_feasibility/sign_test_resolution</td>
+<td style="text-align: left;">列逐种子联合通过；改称扩展复查</td>
+<td style="text-align: left;">已复算并修订</td>
+</tr>
+<tr>
+<td style="text-align: left;">R16</td>
+<td style="text-align: left;">高</td>
+<td style="text-align: left;">GitHub备份存在被等同于当前云端已就绪</td>
+<td style="text-align: left;">Release460104809 restore_index runtime_restore_tested=false</td>
+<td style="text-align: left;">G0确认运行恢复；不从历史耗时承诺新矩阵小时数</td>
+<td style="text-align: left;">可运行性未验证</td>
+</tr>
+<tr>
+<td style="text-align: left;">R17</td>
+<td style="text-align: left;">中</td>
+<td style="text-align: left;">A2对A0差异不只动作策略；两者Cost结构不同</td>
+<td style="text-align: left;">前版baseline身份 + F11</td>
+<td style="text-align: left;">机制主比较A2对A1；A2对A0仅工程增益</td>
+<td style="text-align: left;">解释边界已修订</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">第二轮保留下来的开放问题</h2>
+<ul>
+<li>R01/R08/R09：可部署信息合同、完整状态恢复和映射误差需实际接口验证；纸面修订没有消除工程风险。</li>
+<li>R04：计数差290不是已证实的逐次horizon归因，更不是实际n=1与n=3实验差；只作为必须记录更新机会的理由。</li>
+<li>R06：单独cost_gamma及优化尺度还没有实现；H保持延期。</li>
+<li>R12：原λ与安全梯度历史未取得，不用标量例子替代真实日志。</li>
+<li>R14/R15：单状态和均值收益不能外推逐种子全天收益；n=3扩展复查仍是小样本。</li>
+<li>R16：恢复索引未测试不等于不可恢复；当前云端是否可运行保持未知。</li>
+</ul>
+<p>停止本轮审查的条件是：有证据的问题已落实到新版合同，未验证事项有明确门槛，未重复展开新的算法假设。没有将这些开放问题标为已解决，也没有以“审查通过”授权下一阶段训练。</p></main></html>

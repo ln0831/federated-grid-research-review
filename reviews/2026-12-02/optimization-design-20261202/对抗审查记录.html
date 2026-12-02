@@ -1,0 +1,171 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>对抗审查记录</title><style>body{max-width:1120px;margin:44px auto;padding:0 28px;font:18px/1.8 "Times New Roman",SimSun,serif;color:#22313c;background:#fcfcf9}h1,h2,h3{font-family:"Microsoft YaHei",sans-serif;line-height:1.4}h1{font-size:30px}h2{font-size:24px;border-bottom:1px solid #ccd5d6;padding-bottom:8px;margin-top:38px}h3{font-size:20px}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65;display:block;overflow-x:auto}td,th{padding:9px 12px;border:1px solid #d6dddd;vertical-align:top}th{background:#eaf0ee}tr:nth-child(even){background:#f4f7f5}a{color:#146476}img{max-width:100%;height:auto}pre{white-space:pre-wrap;word-break:break-word;padding:18px;background:#eef2f2;font-size:14px}code{font-family:Consolas,monospace}p,li{overflow-wrap:anywhere}nav{font:14px "Microsoft YaHei",sans-serif;color:#52666b}@media print{body{margin:0;max-width:none;font-size:11pt}table{font-size:9pt}h2,h3{break-after:avoid}img,tr{break-inside:avoid}}</style></head><body><nav><a href="README.html">本轮研究索引</a> · 2026-12-02 · 未执行新实验</nav><h1>两轮对抗审查与修正记录</h1>
+<p>2026-12-02。审查对象：上一轮诊断解释，以及本轮三个候选方向、文献复用和最小验证合同。采用同一研究者的两轮自我对抗审查，没有独立审稿人、子智能体或额外模型意见；不能把它报告为独立复核。</p>
+<p>允许修改：研究判断、数学表述、比较矩阵、证据等级和交付文本。禁止修改：原训练代码、原实验数据、原始记录。停止规则：两轮实质性审查后，修复有证据支持的问题，未决项显式保留，不为凑“通过”而运行新实验。</p>
+<h2>第一轮：挑战原因和文献适用性</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>反对意见</th>
+<th>检查 / 结果</th>
+<th>修正或保留</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R01</td>
+<td>后半天起点折扣权重低，就等于 Actor 不重视后半天？</td>
+<td>Actor 从全 replay 抽样；固定轨迹平均余下回报的权重也不是 γ^t</td>
+<td>收紧因果表述；增加代数反例图；不直接推荐 γ=1</td>
+</tr>
+<tr>
+<td>R02</td>
+<td>折扣代理与全天指标冲突是否仅为理论猜测？</td>
+<td>同轮 E017 重算：S 确定性 start cost −11.779%，day depth +4.012%；2/3 种子同向冲突</td>
+<td>升级“存在代理排序冲突”为直接证据，仍不升级为反转根因</td>
+</tr>
+<tr>
+<td>R03</td>
+<td>随机策略收益是否意味着随机部署更好？</td>
+<td>同模型随机 actual ΔQ 约为确定性 3.97 倍；绝对安全也更差</td>
+<td>分开执行模式，不用相对随机收益挽救确定性结论</td>
+</tr>
+<tr>
+<td>R04</td>
+<td>旧 Cost 校准会不会拿确定性轨迹评随机 Q？</td>
+<td>脚本明确 stochastic trace、同噪声动作再生校验</td>
+<td>疑点被反证；保留原校准；补充单轨迹 MC 噪声限制</td>
+</tr>
+<tr>
+<td>R05</td>
+<td>负 Cost-Q 是否足以证明要全局加保守项？</td>
+<td>起点/全时段偏差不同，部分版本平均高估</td>
+<td>第三方向增加进入门槛；取消“统一低估”解释</td>
+</tr>
+<tr>
+<td>R06</td>
+<td>调 λ 学习率、tight budget 是否新方案？</td>
+<td>历史已有对照；当前学习率已是 0.0003</td>
+<td>标作旧机制先验和可能的预算诊断，不包装创新</td>
+</tr>
+<tr>
+<td>R07</td>
+<td>有论文安全层就能保证本项目 AC 安全？</td>
+<td>SAVER 线性模型；AAMAS 的模型/信息条件不同；GRAS 用同状态 AC 风险选择</td>
+<td>明确模型假设和信息增益，取消跨模型硬保证</td>
+</tr>
+<tr>
+<td>R08</td>
+<td>同名 GitHub 项目是否就是可用官方实现？</td>
+<td>RLattempt 仓库为空；未由论文核验作者归属</td>
+<td>降为不可用的候选链接；不将其列为可复用官方代码</td>
+</tr>
+<tr>
+<td>R09</td>
+<td>GRAS safety.py 只有 droop，是否不存在论文中的 AC 层？</td>
+<td>跟踪到 environment.py 的实际 selector</td>
+<td>撤销初步疑点；记录真实路径及其缺少本项目代价约束的边界</td>
+</tr>
+</tbody>
+</table>
+<p>第一轮的有据修正已体现在研究报告初稿、文献矩阵和数值附件中；没有依据的因果结论不予保留。</p>
+<h2>第二轮：挑战方案是否能回答问题</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>反对意见</th>
+<th>方案风险</th>
+<th>修正要求 / 最终处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R10</td>
+<td>只把 Actor Cost 动作改成均值，是否已对齐？</td>
+<td>Bellman target、其他区域动作和 dual 仍随机，目标混合</td>
+<td>给出四条统一动作语义合同；所有 Cost 路径都取 μ</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>保留原 3-step 是否仍是 Qμ？</td>
+<td>中间真实成本来自行为策略后续动作</td>
+<td>增加 n=1 随机桥接臂；不把两项变化合并归因</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>base 评价成本远低于预算，为什么还期待约束改善它？</td>
+<td>安全约束可能只表达宽松合格，λ初值不代表有效约束</td>
+<td>加入 D0 预算门控；评价比值不能证明训练 λ 无效；预算不活跃则切换单独预算诊断</td>
+</tr>
+<tr>
+<td>R13</td>
+<td>γ=1 同时改变尺度/输入，如何归因？</td>
+<td>旧 d、λ、时间输入不匹配，产生伪收益</td>
+<td>H0/H1 同时归一化和加时间；预算按同一开发规则；明确约束集合仍不同</td>
+</tr>
+<tr>
+<td>R14</td>
+<td>部署 μ 的 Cost 学习是否已经有无偏梯度保证？</td>
+<td>replay 来自随机行为，部分观测、状态分布仍有偏差</td>
+<td>明确是待验证混合算法；不主张理论保证；同策略 MC 和闭环风险作为验证</td>
+</tr>
+<tr>
+<td>R15</td>
+<td>让修正离 base 小，能否控制实际 ΔQ？</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>R16</td>
+<td>单步 AC 改善能否推出全天改善？</td>
+<td>ramp/previous-Q 耦合会改变后续状态</td>
+<td>同状态反事实和完整闭环分两步；禁止写全天保证</td>
+</tr>
+<tr>
+<td>R17</td>
+<td>找不到动作是否证明无解？</td>
+<td>候选集有限、局部求解失败无不可行证书</td>
+<td>只否定当前候选集；不把失败作为物理不可行证明</td>
+</tr>
+<tr>
+<td>R18</td>
+<td>新方法用了全局模型，和原 base 公平吗？</td>
+<td>新信息和额外计算贡献被算给算法</td>
+<td>base 同加该层；单列模型增强对照、信息条件和延迟</td>
+</tr>
+<tr>
+<td>R19</td>
+<td>小实验预算有没有漏掉控制组和潮流？</td>
+<td>只报两臂，实际需桥接、同期 anchor、额外评价</td>
+<td>A 总开发 153,600 训练步，确认另 172,800；B 2,880 仅候选潮流而非总量；条件分支不默认叠加</td>
+</tr>
+<tr>
+<td>R20</td>
+<td>旧 holdout 能继续作为最终测试集吗？</td>
+<td>方向已受到它启发，产生测试反馈</td>
+<td>旧集仅历史/回归参考，新方向另冻结未见场景与新种子</td>
+</tr>
+<tr>
+<td>R21</td>
+<td>1%、2%、5% 或 10% 是否有标准依据？</td>
+<td>描述性预算被误读为法规/显著性标准</td>
+<td>全部标为研究工作门槛/敏感性；运行前讨论冻结，不宣称等效</td>
+</tr>
+<tr>
+<td>R22</td>
+<td>成功比较到底相对谁？</td>
+<td>SINGLE_ANCHOR 已有 Bus/Context，不是原生 S0</td>
+<td>主比较明确同轮 anchor；如宣称超过原生 SAC，另建公平 SAC 对照</td>
+</tr>
+</tbody>
+</table>
+<h2>保留的未决问题</h2>
+<ol>
+<li>Round3/Round4 的反转尚不能拆成种子、场景、神经训练设备和实现适配的独立贡献；没有对应反事实，保持无法判定。</li>
+<li>当前完整训练的 λ/梯度动态不在本轮小型结果包内。此缺口限制预算机制归因，不阻止给出条件式方案。</li>
+<li>原 Cost 的学习误差是否影响动作梯度/排序，需要同策略和同状态诊断。MAE、负值或平均 bias 都不能单独回答。</li>
+<li>低代价修正的物理可行空间以及全天闭环收益未知。本轮没有运行对应模型/潮流。</li>
+<li>三个候选的论文新颖性尚未成立。最接近前例已列出，后续结果必须超出简单重组已有模块才有充分创新主张。</li>
+</ol>
+<p>审查结束标准是“没有被文本掩盖的关键不确定性、方案可以被失败结果否定”，不是“保证优化成功”。</p></body></html>

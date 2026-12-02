@@ -1,0 +1,130 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "temporal_all_1500_endpoints_present",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "check": "temporal_sum_violation",
+      "pass_": true,
+      "detail": "9.8879238130678e-17"
+    },
+    {
+      "check": "temporal_sum_day_cost",
+      "pass_": true,
+      "detail": "4.763713295358185e-17"
+    },
+    {
+      "check": "temporal_sum_gamma09_cost",
+      "pass_": true,
+      "detail": "9.99227827216953e-17"
+    },
+    {
+      "check": "device_sum_dq",
+      "pass_": true,
+      "detail": "1.9895196601282805e-13"
+    },
+    {
+      "check": "device_sum_abs_q",
+      "pass_": true,
+      "detail": "6.821210263296962e-13"
+    },
+    {
+      "check": "150_seed_reaggregation_bus_time_violation_frequency",
+      "pass_": true,
+      "detail": "7.979727989493313e-17"
+    },
+    {
+      "check": "150_seed_reaggregation_cvar90_voltage_cost",
+      "pass_": true,
+      "detail": "6.245004513516506e-17"
+    },
+    {
+      "check": "150_seed_reaggregation_active_loss_mw_mean_normal_pf",
+      "pass_": true,
+      "detail": "8.326672684688674e-17"
+    },
+    {
+      "check": "150_seed_reaggregation_executed_q_mvar_device_delta_l1_sum",
+      "pass_": true,
+      "detail": "5.684341886080802e-14"
+    },
+    {
+      "check": "calibration_discount_recomputed_M005",
+      "pass_": true,
+      "detail": "0"
+    },
+    {
+      "check": "calibration_mae_M005episode_start",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "check": "calibration_mae_M005all_times",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "check": "calibration_discount_recomputed_M006",
+      "pass_": true,
+      "detail": "0"
+    },
+    {
+      "check": "calibration_mae_M006episode_start",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "check": "calibration_mae_M006all_times",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "check": "calibration_discount_recomputed_M007",
+      "pass_": true,
+      "detail": "0"
+    },
+    {
+      "check": "calibration_mae_M007episode_start",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "check": "calibration_mae_M007all_times",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "check": "calibration_discount_recomputed_M008",
+      "pass_": true,
+      "detail": "0"
+    },
+    {
+      "check": "calibration_mae_M008episode_start",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "check": "calibration_mae_M008all_times",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "check": "R3_R4_declared_fixed_recipe_equal",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "check": "R3_R4_inherited_runtime/r3_learning.py",
+      "pass_": true,
+      "detail": ""
+    },
+    {
+      "check": "R3_R4_inherited_runtime/r3_graph.py",
+      "pass_": true,
+      "detail": ""
+    }
+  ]
+}

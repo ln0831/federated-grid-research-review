@@ -1,0 +1,26 @@
+{
+  "status": "READY_TO_RESUME",
+  "jobs": {
+    "R4_confirmation_TWIN_S_INDEPENDENT_s1593924192": [
+      "6f6b45db9df2256fe5ef239af046fb1a49c61614d24c73b773eb655da6666707",
+      150
+    ],
+    "R4_confirmation_TWIN_ANCHOR_s1593924192": [
+      "9a9281751b51e4e93a82ec29492fb6e2f6d761dde98ccf191c3227c88d94efa3",
+      190
+    ],
+    "R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192": [
+      "045abe36d87b275d88f8e66593b6d1ffc2c00007ffc1992d2b99737d71cd435a",
+      190
+    ],
+    "R4_confirmation_SINGLE_ANCHOR_s1593924192": [
+      "2bf07f5fcd3cb3384311af66c224410caee0ab1780baa388b85a56ec6ad38f8c",
+      200
+    ]
+  },
+  "new_cards": [
+    "GPU-0472c56b-8952-434a-db35-8fa07610bc65",
+    "GPU-afc7eda1-f4a7-8900-de0d-04bd0093d0fd"
+  ],
+  "original_campaign_snapshot_asset_id": 798888316
+}

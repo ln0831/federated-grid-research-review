@@ -1,0 +1,57 @@
+{
+  "audit_date": "2026-07-19",
+  "calibration_seeds": [
+    100,
+    101,
+    102
+  ],
+  "code_revision_sha256": "8433c2bbd1c89a535eda3eb5af70848482a0465d78cc36ce170f3e5b2b67965e",
+  "confirmation_seeds_read": false,
+  "counts": {
+    "attempt_errors": 0,
+    "attempts_checked": 132,
+    "checkpoint_alias_sha_mismatches": 0,
+    "checkpoint_metadata_errors": 0,
+    "checkpoint_nonfinite_values": 0,
+    "checkpoints_checked": 66,
+    "csv_files": 66,
+    "csv_identity_errors": 0,
+    "csv_physics_errors": 0,
+    "csv_rows": 126720,
+    "evaluation_ok": 66,
+    "failed_markers": 0,
+    "metric_recompute_mismatches": 0,
+    "metrics_hard_gate_errors": 0,
+    "sidecar_mismatches": 0,
+    "sidecars_checked": 462,
+    "tasks": 66,
+    "trace_errors": 0,
+    "trace_records": 780,
+    "train_ok": 66
+  },
+  "debug_protocol_sha256": "6e12f8eb72f49c8c416aa3e2bb9c7aff358faa72627153f3dd829a893df64401",
+  "forbidden_log_counts": {
+    "non_sentinel_nonfinite": 0,
+    "oom": 0,
+    "traceback": 0
+  },
+  "frozen_pairing_comparisons": 6796800,
+  "frozen_pairing_field_count": 59,
+  "frozen_pairing_mismatches": 0,
+  "generated_at_local": "2026-07-19T17:50:41.969606+08:00",
+  "hard_gate_pass": true,
+  "input_artifacts": {
+    "E:\\Codex\\q1_v3_5_case69_personalized_debug_20260716\\evidence\\STAGE1_E100_CALIBRATION_ACCEPTANCE_RULE.json": "032f83d007ab3632bcf8d6e7702d830a673a8b86b2fb7889f563ea3481ca8afd",
+    "E:\\Codex\\q1_v3_5_case69_personalized_debug_20260716\\evidence\\STAGE1_E40_TOP4_SELECTION.json": "6d71ab9dbc335473661a30dc699319dfb0a0b01a333d61f3de2ba61e1ada49e7",
+    "E:\\Codex\\q1_v3_5_case69_personalized_debug_20260716\\evidence\\STAGE1_ELIGIBILITY_DECISION.json": "1c2decfa61390fabd22bf6b110c0cf064fb70987ea8814c9640634a3cf3a3d75",
+    "E:\\Codex\\q1_v3_5_case69_personalized_debug_20260716\\runs\\stage1_e100_calibration_20260716_185413\\E100_CALIBRATION_SUMMARY.json": "52849e68f8c6183b8b700dd6287aeec891cb320017b483dd720b49f37333f44a",
+    "E:\\Codex\\q1_v3_5_case69_personalized_debug_20260716\\runs\\stage1_e100_calibration_20260716_185413\\E100_PLAN.json": "e18b60e62c3abbd3d2d50b3b1915e85f41c7ac1abeefed820f5d22ce74b1c151",
+    "E:\\Codex\\q1_v3_5_case69_personalized_debug_20260716\\runs\\stage1_e100_calibration_20260716_185413\\E100_STATUS.json": "e193bbc57e5b7211dfbb04c97ca47b23ddc447036079c7710ff1d182a972ad7e"
+  },
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+  "run_root": "E:\\Codex\\q1_v3_5_case69_personalized_debug_20260716\\runs\\stage1_e100_calibration_20260716_185413",
+  "schema_version": 1,
+  "stage": "stage1_e100_calibration_terminal_audit",
+  "status": "ok"
+}

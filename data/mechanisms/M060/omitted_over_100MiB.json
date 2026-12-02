@@ -1,0 +1,122 @@
+[
+  {
+    "source_relative_path": "confirmation_20261015/runs/partitionA_seed654624/cells/case69_P1_D0_seed654624/attempt_001/resume/latest.pth",
+    "bytes": 170035719,
+    "reason": "over_100_MiB",
+    "eligible_scope_before_exclusion": "attempt"
+  },
+  {
+    "source_relative_path": "confirmation_20261015/runs/partitionA_seed654624/cells/case69_P1_D6_seed654624/attempt_001/resume/latest.pth",
+    "bytes": 170307915,
+    "reason": "over_100_MiB",
+    "eligible_scope_before_exclusion": "attempt"
+  },
+  {
+    "source_relative_path": "confirmation_20261015/runs/partitionA_seed654624/cells/case69_S0_seed654624/attempt_001/resume/latest.pth",
+    "bytes": 127503099,
+    "reason": "over_100_MiB",
+    "eligible_scope_before_exclusion": "attempt"
+  },
+  {
+    "source_relative_path": "confirmation_20261015/runs/partitionA_seed654624/cells/case69_S1_seed654624/attempt_001/resume/latest.pth",
+    "bytes": 127462331,
+    "reason": "over_100_MiB",
+    "eligible_scope_before_exclusion": "attempt"
+  },
+  {
+    "source_relative_path": "confirmation_20261015/runs/partitionA_seed824148/cells/case69_P1_D0_seed824148/attempt_001/resume/latest.pth",
+    "bytes": 170089927,
+    "reason": "over_100_MiB",
+    "eligible_scope_before_exclusion": "attempt"
+  },
+  {
+    "source_relative_path": "confirmation_20261015/runs/partitionA_seed824148/cells/case69_P1_D6_seed824148/attempt_001/resume/latest.pth",
+    "bytes": 170382603,
+    "reason": "over_100_MiB",
+    "eligible_scope_before_exclusion": "attempt"
+  },
+  {
+    "source_relative_path": "confirmation_20261015/runs/partitionA_seed824148/cells/case69_S0_seed824148/attempt_001/resume/latest.pth",
+    "bytes": 127509627,
+    "reason": "over_100_MiB",
+    "eligible_scope_before_exclusion": "attempt"
+  },
+  {
+    "source_relative_path": "confirmation_20261015/runs/partitionA_seed824148/cells/case69_S1_seed824148/attempt_001/resume/latest.pth",
+    "bytes": 127471547,
+    "reason": "over_100_MiB",
+    "eligible_scope_before_exclusion": "attempt"
+  },
+  {
+    "source_relative_path": "v3r2/runs/dev_partitionA_seed689509_v3r2/cells/case69_P1_D0_seed689509/attempt_001/resume/latest.pth",
+    "bytes": 170039239,
+    "reason": "over_100_MiB",
+    "eligible_scope_before_exclusion": "attempt"
+  },
+  {
+    "source_relative_path": "v3r2/runs/dev_partitionA_seed689509_v3r2/cells/case69_P1_D6_seed689509/attempt_001/resume/latest.pth",
+    "bytes": 170331659,
+    "reason": "over_100_MiB",
+    "eligible_scope_before_exclusion": "attempt"
+  },
+  {
+    "source_relative_path": "v3r2/runs/dev_partitionA_seed689509_v3r2/cells/case69_S0_seed689509/attempt_001/resume/latest.pth",
+    "bytes": 127470843,
+    "reason": "over_100_MiB",
+    "eligible_scope_before_exclusion": "attempt"
+  },
+  {
+    "source_relative_path": "v3r2/runs/dev_partitionA_seed689509_v3r2/cells/case69_S1_seed689509/attempt_001/resume/latest.pth",
+    "bytes": 127408763,
+    "reason": "over_100_MiB",
+    "eligible_scope_before_exclusion": "attempt"
+  },
+  {
+    "source_relative_path": "v3r2/runs/queued_D5_partitionA_seed689509_v3r2/cells/case69_P1_D5_seed689509/attempt_001/resume/latest.pth",
+    "bytes": 170036807,
+    "reason": "over_100_MiB",
+    "eligible_scope_before_exclusion": "attempt"
+  },
+  {
+    "source_relative_path": "v3r3/runs/dev_D6_refinement_seed689509_v3r3/cells/case69_P1_D6_AFLOOR03_seed689509/attempt_001/resume/latest.pth",
+    "bytes": 170289227,
+    "reason": "over_100_MiB",
+    "eligible_scope_before_exclusion": "attempt"
+  },
+  {
+    "source_relative_path": "v3r3/runs/dev_D6_refinement_seed689509_v3r3/cells/case69_P1_D6_RCLR05_seed689509/attempt_001/resume/latest.pth",
+    "bytes": 170345739,
+    "reason": "over_100_MiB",
+    "eligible_scope_before_exclusion": "attempt"
+  },
+  {
+    "source_relative_path": "v3r3/runs/dev_D6_refinement_seed689509_v3r3/cells/case69_P1_D6_seed689509/attempt_001/resume/latest.pth",
+    "bytes": 170331723,
+    "reason": "over_100_MiB",
+    "eligible_scope_before_exclusion": "attempt"
+  },
+  {
+    "source_relative_path": "v4_actor_adaptation_20261015/runs/screen_seed689509/cells/case69_P1_D6_AG025_seed689509/attempt_001/resume/latest.pth",
+    "bytes": 170307723,
+    "reason": "over_100_MiB",
+    "eligible_scope_before_exclusion": "attempt"
+  },
+  {
+    "source_relative_path": "v4_actor_adaptation_20261015/runs/screen_seed689509/cells/case69_P1_D6_ALR05_seed689509/attempt_001/resume/latest.pth",
+    "bytes": 170336651,
+    "reason": "over_100_MiB",
+    "eligible_scope_before_exclusion": "attempt"
+  },
+  {
+    "source_relative_path": "v4_actor_adaptation_20261015/runs/screen_seed689509/cells/case69_P1_D6_seed689509/attempt_001/resume/latest.pth",
+    "bytes": 170332811,
+    "reason": "over_100_MiB",
+    "eligible_scope_before_exclusion": "attempt"
+  },
+  {
+    "source_relative_path": "v4_actor_adaptation_20261015/runs/screen_seed689509/cells/case69_S1_ALR05_seed689509/attempt_001/resume/latest.pth",
+    "bytes": 127425211,
+    "reason": "over_100_MiB",
+    "eligible_scope_before_exclusion": "attempt"
+  }
+]

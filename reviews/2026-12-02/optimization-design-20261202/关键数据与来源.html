@@ -1,0 +1,330 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>关键数据与来源</title><style>body{max-width:1120px;margin:44px auto;padding:0 28px;font:18px/1.8 "Times New Roman",SimSun,serif;color:#22313c;background:#fcfcf9}h1,h2,h3{font-family:"Microsoft YaHei",sans-serif;line-height:1.4}h1{font-size:30px}h2{font-size:24px;border-bottom:1px solid #ccd5d6;padding-bottom:8px;margin-top:38px}h3{font-size:20px}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65;display:block;overflow-x:auto}td,th{padding:9px 12px;border:1px solid #d6dddd;vertical-align:top}th{background:#eaf0ee}tr:nth-child(even){background:#f4f7f5}a{color:#146476}img{max-width:100%;height:auto}pre{white-space:pre-wrap;word-break:break-word;padding:18px;background:#eef2f2;font-size:14px}code{font-family:Consolas,monospace}p,li{overflow-wrap:anywhere}nav{font:14px "Microsoft YaHei",sans-serif;color:#52666b}@media print{body{margin:0;max-width:none;font-size:11pt}table{font-size:9pt}h2,h3{break-after:avoid}img,tr{break-inside:avoid}}</style></head><body><nav><a href="README.html">本轮研究索引</a> · 2026-12-02 · 未执行新实验</nav><h1>关键数据与来源</h1>
+<p>范围：只读取原有 E014/E017 确认轮文本；nominal holdout；每个比较 3 个训练种子。先在种子内汇总场景，再同种子配对。</p>
+<h2>Round4：独立 Safety 相对 SINGLE_ANCHOR</h2>
+<p>负相对变化表示指标下降。越限率的绝对差以比例表示；换算百分点须乘 100。相对变化按种子均值比计算，最差种子按逐种子比计算。</p>
+<h3>deterministic</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">指标</th>
+<th style="text-align: right;">base均值</th>
+<th style="text-align: right;">候选均值</th>
+<th style="text-align: right;">绝对变化</th>
+<th style="text-align: right;">相对变化%</th>
+<th style="text-align: right;">下降种子数/3</th>
+<th style="text-align: right;">最差种子变化%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">起点折扣成本</td>
+<td style="text-align: right;">5.5831756e-05</td>
+<td style="text-align: right;">4.92555662e-05</td>
+<td style="text-align: right;">-6.57618986e-06</td>
+<td style="text-align: right;">-11.7785832</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">-4.97499539</td>
+</tr>
+<tr>
+<td style="text-align: left;">全天累计深度</td>
+<td style="text-align: right;">0.0010640864</td>
+<td style="text-align: right;">0.00110677458</td>
+<td style="text-align: right;">4.26881811e-05</td>
+<td style="text-align: right;">4.01172134</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">26.8413183</td>
+</tr>
+<tr>
+<td style="text-align: left;">越限率（比例）</td>
+<td style="text-align: right;">0.0055249183</td>
+<td style="text-align: right;">0.00579044118</td>
+<td style="text-align: right;">0.000265522876</td>
+<td style="text-align: right;">4.80591497</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">15.7232704</td>
+</tr>
+<tr>
+<td style="text-align: left;">CVaR90</td>
+<td style="text-align: right;">0.00729424847</td>
+<td style="text-align: right;">0.00750046772</td>
+<td style="text-align: right;">0.000206219252</td>
+<td style="text-align: right;">2.82714872</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">25.3948827</td>
+</tr>
+<tr>
+<td style="text-align: left;">网损 MW</td>
+<td style="text-align: right;">0.181979974</td>
+<td style="text-align: right;">0.179921915</td>
+<td style="text-align: right;">-0.00205805878</td>
+<td style="text-align: right;">-1.13092596</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.0260007281</td>
+</tr>
+<tr>
+<td style="text-align: left;">实际 ΔQ 累计 Mvar</td>
+<td style="text-align: right;">54.9388088</td>
+<td style="text-align: right;">54.8081014</td>
+<td style="text-align: right;">-0.130707441</td>
+<td style="text-align: right;">-0.237914589</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.43818727</td>
+</tr>
+</tbody>
+</table>
+<h3>stochastic</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">指标</th>
+<th style="text-align: right;">base均值</th>
+<th style="text-align: right;">候选均值</th>
+<th style="text-align: right;">绝对变化</th>
+<th style="text-align: right;">相对变化%</th>
+<th style="text-align: right;">下降种子数/3</th>
+<th style="text-align: right;">最差种子变化%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">起点折扣成本</td>
+<td style="text-align: right;">0.000142209588</td>
+<td style="text-align: right;">0.000130720879</td>
+<td style="text-align: right;">-1.14887094e-05</td>
+<td style="text-align: right;">-8.07871646</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">-0.340416078</td>
+</tr>
+<tr>
+<td style="text-align: left;">全天累计深度</td>
+<td style="text-align: right;">0.0027946225</td>
+<td style="text-align: right;">0.00247010898</td>
+<td style="text-align: right;">-0.000324513517</td>
+<td style="text-align: right;">-11.6120698</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">18.751487</td>
+</tr>
+<tr>
+<td style="text-align: left;">越限率（比例）</td>
+<td style="text-align: right;">0.0118327887</td>
+<td style="text-align: right;">0.0111655773</td>
+<td style="text-align: right;">-0.000667211329</td>
+<td style="text-align: right;">-5.63866513</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">11.9924457</td>
+</tr>
+<tr>
+<td style="text-align: left;">CVaR90</td>
+<td style="text-align: right;">0.0170370694</td>
+<td style="text-align: right;">0.0149988638</td>
+<td style="text-align: right;">-0.00203820564</td>
+<td style="text-align: right;">-11.9633582</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">16.5537124</td>
+</tr>
+<tr>
+<td style="text-align: left;">网损 MW</td>
+<td style="text-align: right;">0.18747895</td>
+<td style="text-align: right;">0.187659572</td>
+<td style="text-align: right;">0.000180621325</td>
+<td style="text-align: right;">0.0963421894</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.17296137</td>
+</tr>
+<tr>
+<td style="text-align: left;">实际 ΔQ 累计 Mvar</td>
+<td style="text-align: right;">216.748055</td>
+<td style="text-align: right;">217.322526</td>
+<td style="text-align: right;">0.574471525</td>
+<td style="text-align: right;">0.265041145</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.392078302</td>
+</tr>
+</tbody>
+</table>
+<h2>确定性执行逐种子相对变化（%）</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">seed</th>
+<th style="text-align: right;">实际 ΔQ 累计 Mvar</th>
+<th style="text-align: right;">CVaR90</th>
+<th style="text-align: right;">全天累计深度</th>
+<th style="text-align: right;">起点折扣成本</th>
+<th style="text-align: right;">网损 MW</th>
+<th style="text-align: right;">越限率（比例）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">286378712</td>
+<td style="text-align: right;">-3.268028</td>
+<td style="text-align: right;">-20.186949</td>
+<td style="text-align: right;">-19.517020</td>
+<td style="text-align: right;">-11.418065</td>
+<td style="text-align: right;">0.026001</td>
+<td style="text-align: right;">-9.178744</td>
+</tr>
+<tr>
+<td style="text-align: right;">801319249</td>
+<td style="text-align: right;">1.093506</td>
+<td style="text-align: right;">13.643101</td>
+<td style="text-align: right;">15.338733</td>
+<td style="text-align: right;">-17.780051</td>
+<td style="text-align: right;">-2.449867</td>
+<td style="text-align: right;">11.428571</td>
+</tr>
+<tr>
+<td style="text-align: right;">1593924192</td>
+<td style="text-align: right;">1.438187</td>
+<td style="text-align: right;">25.394883</td>
+<td style="text-align: right;">26.841318</td>
+<td style="text-align: right;">-4.974995</td>
+<td style="text-align: right;">-0.971763</td>
+<td style="text-align: right;">15.723270</td>
+</tr>
+</tbody>
+</table>
+<h2>Round3 边界：同机制曾在确定性执行中获益</h2>
+<p>以下相对同轮 ANCHOR000，不能与 Round4 合并为配对训练。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">mode</th>
+<th style="text-align: left;">metric</th>
+<th style="text-align: right;">relative_delta_pct</th>
+<th style="text-align: right;">seeds_lower</th>
+<th style="text-align: right;">worst_seed_relative_pct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">deterministic</td>
+<td style="text-align: left;">起点折扣成本</td>
+<td style="text-align: right;">-40.650145</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">-17.046678</td>
+</tr>
+<tr>
+<td style="text-align: left;">deterministic</td>
+<td style="text-align: left;">全天累计深度</td>
+<td style="text-align: right;">-17.143930</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">-1.020297</td>
+</tr>
+<tr>
+<td style="text-align: left;">deterministic</td>
+<td style="text-align: left;">越限率（比例）</td>
+<td style="text-align: right;">-15.425532</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">-1.562500</td>
+</tr>
+<tr>
+<td style="text-align: left;">deterministic</td>
+<td style="text-align: left;">CVaR90</td>
+<td style="text-align: right;">-14.957860</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1.814195</td>
+</tr>
+<tr>
+<td style="text-align: left;">deterministic</td>
+<td style="text-align: left;">网损 MW</td>
+<td style="text-align: right;">-0.103220</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1.277229</td>
+</tr>
+<tr>
+<td style="text-align: left;">deterministic</td>
+<td style="text-align: left;">实际 ΔQ 累计 Mvar</td>
+<td style="text-align: right;">1.573590</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">7.142470</td>
+</tr>
+<tr>
+<td style="text-align: left;">stochastic</td>
+<td style="text-align: left;">起点折扣成本</td>
+<td style="text-align: right;">-33.148511</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">-24.026988</td>
+</tr>
+<tr>
+<td style="text-align: left;">stochastic</td>
+<td style="text-align: left;">全天累计深度</td>
+<td style="text-align: right;">-12.056125</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">12.466811</td>
+</tr>
+<tr>
+<td style="text-align: left;">stochastic</td>
+<td style="text-align: left;">越限率（比例）</td>
+<td style="text-align: right;">-12.381703</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2.899687</td>
+</tr>
+<tr>
+<td style="text-align: left;">stochastic</td>
+<td style="text-align: left;">CVaR90</td>
+<td style="text-align: right;">-5.597608</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">17.982762</td>
+</tr>
+<tr>
+<td style="text-align: left;">stochastic</td>
+<td style="text-align: left;">网损 MW</td>
+<td style="text-align: right;">0.688388</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.457805</td>
+</tr>
+<tr>
+<td style="text-align: left;">stochastic</td>
+<td style="text-align: left;">实际 ΔQ 累计 Mvar</td>
+<td style="text-align: right;">-0.130736</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.033835</td>
+</tr>
+</tbody>
+</table>
+<h2>评价成本 / 已报告训练预算</h2>
+<p>d=0.0011929982555374692；下列仅为评价 MC/d，不能证明训练期间 λ 失效。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">candidate</th>
+<th style="text-align: left;">mode</th>
+<th style="text-align: right;">evaluation_mc_to_training_budget</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">SINGLE_ANCHOR</td>
+<td style="text-align: left;">deterministic</td>
+<td style="text-align: right;">0.046799529</td>
+</tr>
+<tr>
+<td style="text-align: left;">SINGLE_ANCHOR</td>
+<td style="text-align: left;">stochastic</td>
+<td style="text-align: right;">0.119203517</td>
+</tr>
+<tr>
+<td style="text-align: left;">SINGLE_S_INDEPENDENT</td>
+<td style="text-align: left;">deterministic</td>
+<td style="text-align: right;">0.041287207</td>
+</tr>
+<tr>
+<td style="text-align: left;">SINGLE_S_INDEPENDENT</td>
+<td style="text-align: left;">stochastic</td>
+<td style="text-align: right;">0.109573403</td>
+</tr>
+</tbody>
+</table>
+<h2>文件与来源索引</h2>
+<ul>
+<li><a href="tables/within_round_seed_pairs.csv">逐种子配对</a>：216 个指标行，36 个种子—候选—模式配对。</li>
+<li><a href="tables/within_round_summary.csv">汇总</a>、<a href="tables/holdout_mode_means.csv">各模式绝对均值</a>。</li>
+<li><a href="tables/execution_mode_seed_pairs.csv">同模型跨执行模式</a>：只作执行行为比较。</li>
+<li><a href="tables/proxy_sign_conflicts.csv">代理符号冲突</a>、<a href="tables/algebraic_time_weights.csv">代数时间权重</a>。</li>
+<li><a href="evidence/numeric_checks.json">输入回执</a>、<a href="evidence/local_mechanism_audit.json">本地源码审计</a>。</li>
+<li><a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/releases/tag/untagged-8a1bc0a23cb57be256c3">GitHub Round4 Release</a>。</li>
+<li><a href="../tables/source_manifest.csv">上一轮完整来源表</a>与<a href="../tables/github_evidence_locations.csv">GitHub 对应位置</a>。</li>
+</ul>
+<p>原始结果中的权重哈希仅作身份引用，本轮没有下载、加载或重新校验权重本体。</p></body></html>

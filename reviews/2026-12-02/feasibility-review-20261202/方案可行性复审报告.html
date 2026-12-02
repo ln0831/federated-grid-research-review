@@ -1,0 +1,150 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>方案可行性复审报告</title><style>body{font-family:"Microsoft YaHei",sans-serif;color:#172337;background:#f5f7fa;margin:0;line-height:1.8}main{max-width:1120px;margin:28px auto;padding:38px;background:white}h1,h2,h3{line-height:1.4;color:#163a5c}h2{border-bottom:1px solid #cbd8e4;padding-bottom:8px;margin-top:36px}table{border-collapse:collapse;width:100%;font-size:14px;margin:18px 0}td,th{border:1px solid #d9e2ec;padding:9px;vertical-align:top}th{background:#edf3f9;text-align:left}code,pre{font-family:Consolas,monospace}pre{background:#eef3f8;padding:16px;overflow:auto}a{color:#175e9b;overflow-wrap:anywhere}blockquote{border-left:4px solid #6a94b6;padding-left:18px;color:#425569}p,li{overflow-wrap:anywhere}@media print{body{background:white}main{margin:0;padding:0}thead{display:table-header-group}tr{break-inside:avoid}}</style><main><h1 id="_1">联邦电网优化方案：可行性复审</h1>
+<p>2026-12-02 · 研究方案 v2 · 两轮自我对抗审查，不是独立专家评审。</p>
+<p><strong>结论：方向 A 有条件值得做；此前方案需要修订后再进入工程诊断。B 暂时是可行动作与信息条件的诊断备选，C 暂缓。现在没有证据保证任何新方向能稳定超过 base。</strong> 本轮发现的主要问题在方案的实施和因果解释中，不能据此宣称已经找到了原实验失败的唯一根因。</p>
+<p>这里评估“能否实现、能否区分原因、成本能否约束”，而不是给尚未运行的方法打成功概率。原项目、原报告和上一版方向包均保留。新的验证合同见 <a href="修订后的最小验证方案.html">修订后的最小验证方案</a>。本轮未修改训练实现，未加载权重、训练、推理、构建电网环境或执行潮流。</p>
+<h2 id="1">1. 方向排序与可行性判断</h2>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th>现有证据</th>
+<th>工程可行性</th>
+<th>当前决定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A：确定性部署对应的 Cost 目标、Actor 安全项和 dual</td>
+<td>R4 同轮存在执行方式改变后安全排序反转；折扣成本下降也未保证全天风险下降。但这些只是机制线索</td>
+<td>中等改动：一阶 TD、Actor 均值路径、Cost 链已有；配置、采样门控、梯度及记录合同要补齐</td>
+<td><strong>首选，但先做工程诊断，再小规模比较 A1/A2，并用同期 A0 判断是否解决 base 问题</strong></td>
+</tr>
+<tr>
+<td>B：实际 Q 的受约束修正</td>
+<td>有明确执行器物理映射；尚无证据证明同信息条件下有足够的低代价修正空间</td>
+<td>Oracle 诊断较可行；可部署控制器难度中高，缺预测误差处理、无副作用试算和闭环预算验证</td>
+<td><strong>备选，先检查有限候选；满足条件再考虑 QP</strong></td>
+</tr>
+<tr>
+<td>C：Cost ensemble 保守估计</td>
+<td>原校准既有高估也有低估；尚未确认危险动作上的系统低估</td>
+<td>参数内存增量可控；相关性、同策略校准和决策收益仍未解决</td>
+<td><strong>暂缓，不因“多一个 critic”容易就先做</strong></td>
+</tr>
+<tr>
+<td>H：A 的全天目标后续消融</td>
+<td>折扣起点成本与全天评价有直接符号冲突</td>
+<td>成本 γ 接口和数值尺度需要独立处理；已有时间信息可以复用</td>
+<td>不列为第四条并行主线；A/D0 支持后再考虑</td>
+</tr>
+</tbody>
+</table>
+<p>“证据强”在此表示问题现象可核查，不表示对应解法已被证实。历史 S/Twin/联邦负面结果继续保留，不能用方案新名称绕过已有反证。</p>
+<h2 id="2-a">2. 支持 A 的事实，以及它们不能证明的内容</h2>
+<p>R4 的同轮、同种子、holdout nominal 比较，<code>SINGLE_S_INDEPENDENT</code> 相对 <code>SINGLE_ANCHOR</code>：确定性执行下，折扣起点成本均值约下降 <strong>11.78%</strong>，全天深度成本反而上升 <strong>4.01%</strong>，越限率上升 <strong>4.81%</strong>，CVaR90 上升 <strong>2.83%</strong>。3 个种子中，起点成本均下降，但全天深度和 CVaR 各有 2 个种子恶化。相同方法对比在随机执行下，越限率均值约下降 <strong>5.64%</strong>，CVaR90 下降 <strong>11.96%</strong>。这些数值来自上一阶段已复算表，本轮没有增加独立训练样本；<a href="../optimization-design-20261202/tables/within_round_summary.csv">逐指标原表</a>、<a href="../optimization-design-20261202/tables/proxy_sign_conflicts.csv">逐种子符号冲突</a>。</p>
+<p>这些结果支持“评价策略和风险功能需要明确区分”。它们还不能区分：Cost 估计偏差、Actor 安全梯度、折扣时域、随机行为覆盖以及种子差异各占多少。Round3/Round4 同时改变了训练种子、场景和执行实现，不能直接拼接成对照来认定 CPU/GPU 或某个模块是根因。</p>
+<p>还应纠正一个过强解释：<strong>随机训练、确定性评价本身不是 SAC 的实现错误。</strong> SAC 优化随机策略，官方基准也使用无动作噪声的均值策略评价。因此 A 是针对本任务确定性安全目标设计的待验证混合变体，不是已证实必要的修复。<a href="https://spinningup.openai.com/en/latest/algorithms/sac.html">SAC 算法说明</a>、<a href="https://spinningup.openai.com/en/latest/spinningup/bench.html">官方评价协议</a>。</p>
+<h3 id="a">A 的实现已有基础，但不能只改一行采样</h3>
+<p>Actor 的 <code>forward</code> 返回高斯均值和 log-std；可微的部署动作是 <code>tanh(mean)</code>。现有评价函数最终转成 NumPy，不能直接拿它构造训练安全梯度。需要在 target、Actor 安全项和初始状态 dual 三处统一动作策略，并保留 reward/entropy 路径。确定性安全项不直接作用于 log-std 专用输出头，但共享主干变化仍可间接改变探索。<a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/627e3e4b8ac8003728f026e117a03b68ee014df1/september_original_retune/package/01_training_code/02_case69%E5%AE%9E%E9%AA%8C%E5%8E%9F%E7%89%88/project/source/networks.py#L25">F01 L25</a>、<a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/627e3e4b8ac8003728f026e117a03b68ee014df1/september_original_retune/package/09_september_retune/runtime/retune_evaluation.py#L57">F12 L57</a>。</p>
+<p>原配置锁定 <code>NSTEP_TD</code>、n=3、<code>cost_data_control_horizon=3</code>。底层允许 <code>1STEP_TD</code>，但只把 n 改成 1 会违反类型约束；搜索配方目前也没有完整暴露这些因素。因此工程工作是补齐明确配置与校验，而不是重写 SAC。<a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/627e3e4b8ac8003728f026e117a03b68ee014df1/september_original_retune/package/01_training_code/02_case69%E5%AE%9E%E9%AA%8C%E5%8E%9F%E7%89%88/project/source/safe_rl_finite_horizon.py#L70">F06 L70</a>、<a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/627e3e4b8ac8003728f026e117a03b68ee014df1/september_original_retune/package/09_september_retune/runtime/search_profile.py#L75">F09 L75</a>、<a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/627e3e4b8ac8003728f026e117a03b68ee014df1/september_original_retune/package/01_training_code/02_case69%E5%AE%9E%E9%AA%8C%E5%8E%9F%E7%89%88/project/source/sac_rf_200e_profile.py#L332">F10 L332</a>。</p>
+<p><strong>新的关键混杂因素是更新可用性。</strong> 训练器先尝试构造 <code>cost_data_control_horizon</code>，失败会跳过 Cost 更新。一个已归档 R4 S 运行中，Actor/dual 各更新 17,200 次，Cost critic/mixer 更新 16,910 次，相差 290。该计数不能单独证明 290 次的全部原因，但源码确实存在 horizon 门控；把三步目标改成一步的同时把数据可用 horizon 改成 1，可能同时改变有效更新量。<a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/627e3e4b8ac8003728f026e117a03b68ee014df1/september_original_retune/package/15_twinq_safety_20261126/runtime/train_gnn.py#L2887">F05 L2887</a>、<a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/627e3e4b8ac8003728f026e117a03b68ee014df1/september_original_retune/package/15_twinq_safety_20261126/runtime/train_gnn.py#L3034">F05 L3034</a>；<a href="evidence/resource_accounting.json">计数证据</a>。</p>
+<p>修正：A3/A1/A2 都先保留相同的三步数据可用性规则；A1/A2 只使用一步目标所需的当前 transition 与下一观测。记录 replay 索引、有效 mask 和实际更新数。不同策略训练后轨迹会分化，不能要求它们的全部状态字节永远相同；要控制的是采样规则与更新机会，并披露剩余差异。若希望额外利用一步 TD 的更多样本，另设工程因素，不能把收益全归给动作策略。</p>
+<h2 id="3-d0">3. D0 校准需要改写，否则会检验错误对象</h2>
+<p>旧 Cost critic 的名义后续策略是随机 π，且有多步、离策略近似误差。把确定性动作 μ 输入旧 <code>Qc(s,a)</code>，最多是在问“第一步 μ，随后按旧名义策略继续”的成本；<strong>这不会把旧网络变成 Qμ</strong>。因此不能用旧 <code>Qc(s,μ(s))</code> 与全程确定性的 MC 差，直接证明确定性 critic 校准失败。新 A2 训练后才有其自身的确定性目标 critic。<a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/627e3e4b8ac8003728f026e117a03b68ee014df1/september_original_retune/package/15_twinq_safety_20261126/runtime/train_gnn.py#L3034">F05 L3034</a>、<a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/627e3e4b8ac8003728f026e117a03b68ee014df1/september_original_retune/package/15_twinq_safety_20261126/runtime/train_gnn.py#L3074">F05 L3074</a>。</p>
+<p>零训练诊断仍可比较同场景下两种执行方式的真实风险，或检查旧 critic 与它名义后续策略匹配的回报。实际条件校准必须记录初始状态、首动作、后续策略、折扣、终止和噪声副本；一条轨迹上的 suffix return 是一个实现回报，不是该状态的精确条件期望。无需先证明一个尚未训练的 Qμ 校准正确才能开始 A。</p>
+<p>资源也要改写：20 个完整回合 ×96=<strong>1,920</strong> 步，可以产生轨迹及沿途实际 suffix 回报；若从这 20 回合的每个状态分别重跑到终点，则每一种后续规则、每个噪声副本需要 <code>20×(96+…+1)=93,120</code> 次环境推进，还不含重建状态。可以先每条轨迹选 t=0/24/48/72 四个探针，共 <code>20×(96+72+48+24)=4,800</code> 次推进/后续规则/副本，并报告采样局限。<a href="evidence/numerical_audit.json">复算</a>。</p>
+<h3 id="_2">预算看起来宽松，不代表安全项没有作用</h3>
+<p>不能仅因最终评价 MC/d 很低就取消 A，或认定应进一步收紧预算。源码使用 <code>λ=softplus(ρ)</code> 并通过 Adam 更新 ρ。按原 λ初值 10、步长 0.0003、预算 0.001192998，在“预测成本恒为零”的纯标量示例中，17,200 次更新后 λ仍约 <strong>4.85</strong>。这只是说明初值和有限更新速度可能保留明显惩罚；不是原训练 λ 历史，也不证明实际安全梯度非零。<a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/627e3e4b8ac8003728f026e117a03b68ee014df1/september_original_retune/package/01_training_code/02_case69%E5%AE%9E%E9%AA%8C%E5%8E%9F%E7%89%88/project/source/lagrangian_constraint.py#L168">F08 L168</a>；<a href="tables/scalar_dual_illustration.csv">可复算示例</a>。</p>
+<p>决定预算分支需要实际 λ、dual 残差与安全梯度量级；缺日志应保留未知。本轮对冻结树和一个指定 Release 的检查，未取得该运行完整逐 epoch λ/梯度日志；这不等于整个 GitHub 没有这些记录，也不能从最终 checkpoint 反推训练轨迹。</p>
+<h2 id="4-h">4. H 的可行性：已有时间信息，不应重复加入</h2>
+<p>原方案把 <code>cost_time_context_enabled=False</code> 视为可能需要补时间信息。复审发现，R4 实际启用了 <code>retune_execution_state</code>，观测尾部已经有时间相位 sin/cos 与剩余回合比例；独立 Cost 编码器保留整个 raw observation。该配置只关闭额外 Cost 专用通道，<strong>不代表 Cost 不知道时间</strong>。<a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/627e3e4b8ac8003728f026e117a03b68ee014df1/september_original_retune/package/01_training_code/02_case69%E5%AE%9E%E9%AA%8C%E5%8E%9F%E7%89%88/project/source/legacy_execution_state.py#L78">F02 L78</a>、<a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/627e3e4b8ac8003728f026e117a03b68ee014df1/september_original_retune/package/14_module_screening_20261115/runtime/r3_learning.py#L124">F11 L124</a>；<a href="evidence/resource_accounting.json">有效配置</a>。</p>
+<p>因此 H 两臂应复用已有时间尾部，不增加新输入；如果另加 τ 通道，必须明确它是冗余特征消融。另一项真实工程缺口是目前 Cost 多步回报和 Cost 更新使用 reward 的 <code>opts.gamma</code>。H 必须单独引入并记录 <code>cost_gamma</code>，不能改全局 γ而一起改变 reward 任务。<a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/627e3e4b8ac8003728f026e117a03b68ee014df1/september_original_retune/package/15_twinq_safety_20261126/runtime/train_gnn.py#L2896">F05 L2896</a>、<a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/627e3e4b8ac8003728f026e117a03b68ee014df1/september_original_retune/package/15_twinq_safety_20261126/runtime/train_gnn.py#L3128">F05 L3128</a>。</p>
+<p>从原始成本改成 <code>c/Zγ</code> 或 <code>c/96</code>，不只是单位变化：它改变 Cost MSE、梯度裁剪及 Adam 数值条件。<code>λ_new=Zλ_old</code> 只保持代数项 λQc 的量级，并不保持 softplus/Adam 的训练动态。H 需先做数值合同验证，现阶段不宜与 A 一起批量展开。第96步虽然 profile 索引循环到0，episode 已终止，Cost target 不得继续 bootstrap；失败终止成本仍须显式计入。<a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/627e3e4b8ac8003728f026e117a03b68ee014df1/september_original_retune/package/01_training_code/02_case69%E5%AE%9E%E9%AA%8C%E5%8E%9F%E7%89%88/project/source/q1_vvc_protocol.py#L601">F04 L601</a>。</p>
+<h2 id="5-b">5. B 的主要障碍是时序和试算接口</h2>
+<h3 id="qp">决策时序不是“拿当前网络计算 QP，再直接执行”</h3>
+<table>
+<thead>
+<tr>
+<th>时刻</th>
+<th>原环境实际行为</th>
+<th>策略可获得的信息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>观测阶段</td>
+<td>读取当前网络 P/Q/V、已执行 Q、当前能力、时间尾部</td>
+<td>当前已执行状态；观测函数不读下一个 profile</td>
+</tr>
+<tr>
+<td>策略输出</td>
+<td>Actor 根据当前观测给归一化命令 u</td>
+<td>尚未读到下一时刻真实负荷/PV</td>
+</tr>
+<tr>
+<td>step 内部</td>
+<td>先推进 profile，改变负荷/PV/上级电压，先做 Q 能力投影</td>
+<td>下一状态此时才被环境应用</td>
+</tr>
+<tr>
+<td>动作执行</td>
+<td>再根据新的能力和 previous-Q 将 u 映射成 Q，求潮流</td>
+<td>原策略的命令已在此前给出</td>
+</tr>
+</tbody>
+</table>
+<p>这是源码明确保留的 delayed-action 协议。<a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/627e3e4b8ac8003728f026e117a03b68ee014df1/september_original_retune/package/01_training_code/02_case69%E5%AE%9E%E9%AA%8C%E5%8E%9F%E7%89%88/project/source/legacy_execution_state.py#L8">F02 L8</a>、<a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/627e3e4b8ac8003728f026e117a03b68ee014df1/september_original_retune/package/01_training_code/02_case69%E5%AE%9E%E9%AA%8C%E5%8E%9F%E7%89%88/project/source/env_69.py#L631">F03 L631</a>、<a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/627e3e4b8ac8003728f026e117a03b68ee014df1/september_original_retune/package/01_training_code/02_case69%E5%AE%9E%E9%AA%8C%E5%8E%9F%E7%89%88/project/source/q1_vvc_protocol.py#L610">F04 L610</a>。</p>
+<p>原 B 若在 profile 推进后读取真实状态并筛选候选，相比原 Actor 增加了未来外生信息。它可作为<strong>精确信息下、已测候选的诊断参考</strong>，不能当作同信息算法增益，也不是全局最优上界。可部署 B 必须在原决策时刻，使用当前观测或事先定义的预测量；使用全网状态估计或预测本身也要声明新增信息成本。不得悄悄把环境顺序改成“先观测下一 profile 再选动作”。</p>
+<h3 id="q">Q 修正必须经过原命令接口</h3>
+<p>对 <code>feasible_interval</code> 映射，profile 能力投影后有 <code>L=max(-cap,qprev-ramp)</code>、<code>U=min(cap,qprev+ramp)</code>。当 U&gt;L，可用 <code>u=2(q-L)/(U-L)-1</code>；U=L 时选合法占位命令并核对实际执行值。其他参数化须用其自己的逆映射。直接向网络写入候选 Q 会绕开协议，不能作为控制器实现。<a href="https://github.com/ln0831/sac-rf-three-case-experiment-archive/blob/627e3e4b8ac8003728f026e117a03b68ee014df1/september_original_retune/package/01_training_code/02_case69%E5%AE%9E%E9%AA%8C%E5%8E%9F%E7%89%88/project/source/q1_vvc_protocol.py#L467">F04 L467</a>。</p>
+<p>在可部署预测版本中，预测 L/U 不一定等于执行时真实 L/U，所以期望 Q 不保证精确执行；必须记录预测误差和实际映射误差。动作前强制能力投影、控制动作增量、相邻时刻实际 Q 变化也应分列，最终仍按原 actual-ΔQ 指标比较。</p>
+<h3 id="_3">候选试算不是无副作用调用</h3>
+<p>本次检查未发现现成的完整事务式候选试算接口。调用 <code>step</code> 会推进 profile、计数、previous-Q、网络及指标等状态。实现 B 前需要可验证的 snapshot/restore 或隔离副本，覆盖 RNG、设备 Q、profile 游标、episode 计数、统计项与后端缓存；只保存网络 Q 或一个 federation pre-action 状态不足以证明恢复完整。必须先通过 no-op 和回放一致性检查，再比较候选。</p>
+<p>960 个状态×3候选的 <strong>2,880</strong> 次潮流只是候选部分。元数据给出 19 个动作坐标；若都需要有限差分，单边扰动另需 <code>960×19=18,240</code> 次、中心差分另需 <strong>36,480</strong> 次，另加参考点、重建及闭环评价。边界点可能不能双向扰动，求导方案需单独说明；批处理改变耗时，不改变被计算的网络状态数量。<a href="evidence/cloud_inventory.json">动作维度来源</a>。</p>
+<p>先用少量有限候选测试是否存在受控代价的修正，比直接写 QP、蒸馏或 residual actor 更合算。单状态“slack 下降”不等于原越限率/CVaR 改善：可能把一个深越限变成多个浅越限。同状态接受条件须同时约束越限计数和原 z 指标，并经完整闭环比较全天 CVaR。沿修正轨迹对 base 动作的逐步网损/ΔQ约束，不保证相对独立 base 轨迹的全天预算。</p>
+<h2 id="6-c">6. C 的成本可控，但进入证据还不足</h2>
+<p>一个已归档 S 模型的 Cost critics+mixer 共 699,367 个可训练参数。若使用三套完整独立 Cost 链而不是一套，额外可训练参数和 target 参数各 1,398,734 个；按 FP32 权重、梯度、Adam 一/二阶矩及 target 合计约 <strong>26.68 MiB</strong>。这是参数状态估算，未含激活、replay、分配器、框架缓存，不能拿它承诺显存峰值或训练时长。<a href="evidence/resource_accounting.json">参数表与计算</a>。</p>
+<p>若三头仍共享编码器或 mixer，std 不能直接表示完整联合 Cost 估计的不确定性。即使三套独立，也可能高度相关。建议保留同容量 β=0 对照，只在同策略校准及危险动作排序确有低估问题时研究 β&gt;0；不把 ensemble std 说成有置信覆盖率的上界。现有原校准的混合偏差使这一方向优先级仍低于 A。</p>
+<h2 id="7">7. 结果目标与资源是否现实</h2>
+<p>2%的网损/ΔQ工作上限有历史均值上的可达线索，尚无稳定性保证：R3 的 S 和 GS 在 nominal deterministic 的两项安全均值改善且满足 +2%效率限制，但逐种子四项联合通过都只有 <strong>1/3</strong>；R4 的 S、Twin、Twin+S 对 SINGLE_ANCHOR 均未同时改善两项安全均值。不能把“历史均值可行”升级成“新方法很可能逐种子稳定达标”。完整 +1%、+2%、+5%描述性结果见 <a href="tables/historical_budget_feasibility.csv">预算敏感性表</a>。</p>
+<p>2个种子适合筛选，3个新种子应称“扩展复查”，不称已验证普遍鲁棒。作为分辨率示例，在独立、无平局、方向概率0.5的双侧符号检验中，即使全部同向，n=3 的 p=0.25，n=5 为0.0625，n=6 为0.03125。它不使用效应大小，也不是样本量或功效论证，不能据此机械规定“6个就够”。<a href="tables/sign_test_resolution.csv">计算表</a>、<a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binomtest.html">精确二项检验接口</a>。</p>
+<table>
+<thead>
+<tr>
+<th>工作</th>
+<th>修订后的资源认识</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 开发四臂×2种子，200×96步</td>
+<td>上限153,600训练环境步；分阶段启用，评价、校准和工程诊断另计</td>
+</tr>
+<tr>
+<td>A0/A1/A2×3新种子</td>
+<td>172,800训练环境步；开发通过后才讨论，属于扩展复查</td>
+</tr>
+<tr>
+<td>D0轨迹与稀疏条件探针</td>
+<td>1,920轨迹步不等于充分校准；稀疏探针每规则/副本4,800步另计</td>
+</tr>
+<tr>
+<td>B候选及导数</td>
+<td>候选2,880；有限差分另18,240或36,480；不是总潮流成本</td>
+</tr>
+<tr>
+<td>H或C各两臂×2种子</td>
+<td>每分支76,800训练步，均不是默认启用预算</td>
+</tr>
+</tbody>
+</table>
+<p>不承诺 GPU 小时。归档运行有 <code>elapsed_scope=current_process</code>、<code>resumed=true</code>，不能直接用一个进程耗时推导全矩阵耗时；设备、恢复、导数和评估成本也不同。</p>
+<h2 id="8">8. 云端资料与实际运行条件</h2>
+<p>12个本地小型源码文件已逐一与 GitHub 固定提交 <code>627e3e4b8ac8003728f026e117a03b68ee014df1</code> 的 blob 校验，必要的 R4副本一致；因此本轮复用本地源码有远端身份支撑。<a href="evidence/source_audit.json">源码与行号收据</a>。</p>
+<p>远端检查包括冻结树13,705项，以及一个 R4 S 确认运行的 draft Release（ID460104809）。为检查恢复范围，仅在内存读取219,749字节元数据包和18,015字节恢复索引；只解析选定 JSON，没有加载包内 epsilon 数组，也没有保存原始归档。重复核查的传输不应说成“零下载”，但没有获取权重或46MB级最终归档。<a href="evidence/cloud_inventory.json">云端收据</a>。</p>
+<p>该索引明确 <code>runtime_restore_tested=false</code>。这不证明恢复失败，只说明这份记录没有证明运行恢复成功；GitHub 备份存在也不等于当前有可用的云端会话。下一阶段如需诊断，先在权重原有云端确认访问、依赖、恢复与同后端基准一致性，再导出小 CSV。现在的工程就绪状态为<strong>尚未验证</strong>。</p>
+<h2 id="9">9. 推荐的下一步与可证伪条件</h2>
+<p>建议把下一阶段目标限定为：<strong>确认确定性部署 Cost 变体可以被公平实现，并检验它是否带来同期 base 之上的安全收益。</strong> 先补齐工程合同，首轮只开 A 的必要矩阵；预算调整、H 和 ensemble 不同时加入。</p>
+<p>若 A2 只胜 A1而不胜 A0，说明它改变了安全机制，却尚未解决“不如 base”；若连 A1都不胜，或仅折扣成本改善而全天风险不降，就降低该方向优先级。若明显收益来自额外 Cost 更新、改变信息或换后端，先修比较再下算法结论。若安全改善但效率超出工作预算，只能报告可解释的取舍。</p>
+<p>B 可以在 A 不成立时提供另一种价值：回答低代价可行动作是否存在、信息误差是否是主要障碍。Oracle 成功而因果控制器失败，不能继续堆 Actor 模块；应转向明确的预测/信息问题。所有候选失败也不证明电网物理不可行，只约束已经检验的候选和模型。</p>
+<p>本轮完成的是方案与证据修订。动态梯度、快照恢复、云端恢复和真实性能仍是下一阶段待验证项，没有被标为“通过”。</p></main></html>

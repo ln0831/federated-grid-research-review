@@ -1,0 +1,9 @@
+{
+  "scalar_example": "Softplus-rho Adam, initial lambda10, lr0.0003, predicted cost identically zero, budget fixed,17200 updates. Not original lambda history.",
+  "scalar_final_lambda": 4.849636319268746,
+  "n3_two_sided_best_sign_p": 0.25,
+  "closed_loop_horizon": 96,
+  "full_suffix_replays_20_days": 93120,
+  "original_D0_20_days_steps": 1920,
+  "actor_minus_cost_updates_observed": 290
+}

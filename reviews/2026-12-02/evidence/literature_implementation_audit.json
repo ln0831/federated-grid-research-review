@@ -1,0 +1,115 @@
+{
+  "query_date": "2026-12-02",
+  "repos": [
+    {
+      "repo": "PKU-Alignment/omnisafe",
+      "commit": "15603dd7a654a991d0a4648216b69d60b81a6366",
+      "commit_date": "2025-03-17T11:45:44Z",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "omnisafe/algorithms/off_policy/sac_lag.py",
+          "bytes": 4128,
+          "git_blob_sha1": "3a838fa47e9689cd01d81960d729c731fe128678",
+          "sha256": "3279d45de0cb5e22a3c61b3dc7cdc208751c205a02486aef8a37d7dcba087f80",
+          "url": "https://github.com/PKU-Alignment/omnisafe/blob/15603dd7a654a991d0a4648216b69d60b81a6366/omnisafe/algorithms/off_policy/sac_lag.py"
+        },
+        {
+          "path": "omnisafe/algorithms/off_policy/sac_pid.py",
+          "bytes": 4065,
+          "git_blob_sha1": "4e7b2efd215ecbdab5d9c32d35fdacbaf752d476",
+          "sha256": "9d8ebde259d89a73fd8f350e4c54ba78540313ee96de0be027ff750b0e8d31e4",
+          "url": "https://github.com/PKU-Alignment/omnisafe/blob/15603dd7a654a991d0a4648216b69d60b81a6366/omnisafe/algorithms/off_policy/sac_pid.py"
+        },
+        {
+          "path": "omnisafe/common/lagrange.py",
+          "bytes": 5266,
+          "git_blob_sha1": "a6efcf2cfb62cc514cb9e9f810dfb4a3e1a58064",
+          "sha256": "e4383e348758ee09fbda31e7e87879d71fa18da0a172b87c2db60b67641c85c3",
+          "url": "https://github.com/PKU-Alignment/omnisafe/blob/15603dd7a654a991d0a4648216b69d60b81a6366/omnisafe/common/lagrange.py"
+        }
+      ]
+    },
+    {
+      "repo": "learnsyslab/safe-control-gym",
+      "commit": "6b5391d014f36fdfa0f9d22d92c77387e5274308",
+      "commit_date": "2026-04-29T14:25:50Z",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "safe_control_gym/safety_filters/cbf/cbf.py",
+          "bytes": 13816,
+          "git_blob_sha1": "fd51e26cf1cca33ca0380b822eae3d8da06c1795",
+          "sha256": "c54203c40b96af004ae04ccffc66102b61cd1cde1ff35acccb2ffdfee50eb7d7",
+          "url": "https://github.com/learnsyslab/safe-control-gym/blob/6b5391d014f36fdfa0f9d22d92c77387e5274308/safe_control_gym/safety_filters/cbf/cbf.py"
+        },
+        {
+          "path": "safe_control_gym/safety_filters/mpsc/linear_mpsc.py",
+          "bytes": 16764,
+          "git_blob_sha1": "7592ee4f7145de4e0e4c7e13d3abc73f01353667",
+          "sha256": "3cdf9c086f2474e3adf329be1ff39b015fbfd43216db5f73873e8928213be9ad",
+          "url": "https://github.com/learnsyslab/safe-control-gym/blob/6b5391d014f36fdfa0f9d22d92c77387e5274308/safe_control_gym/safety_filters/mpsc/linear_mpsc.py"
+        }
+      ]
+    },
+    {
+      "repo": "TsingZ0/PFLlib",
+      "commit": "0169ba7e412c9856a08bb3faefab1e35f538a3c1",
+      "commit_date": "2026-01-25T02:31:48Z",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "system/flcore/clients/clientrep.py",
+          "bytes": 3243,
+          "git_blob_sha1": "647ab578000cbed1fb55a94ddf2a88c61a5974cc",
+          "sha256": "0b6e462ac8353306c9fb8b2a0767e88ecfafc486249d7c071c093ed61128ffc1",
+          "url": "https://github.com/TsingZ0/PFLlib/blob/0169ba7e412c9856a08bb3faefab1e35f538a3c1/system/flcore/clients/clientrep.py"
+        },
+        {
+          "path": "system/flcore/servers/serverrep.py",
+          "bytes": 3101,
+          "git_blob_sha1": "6fa869ba56131b49a15d0b9aec9935177c83d6ca",
+          "sha256": "992290bbaabd36c638eefe04ab1e39f451a2c3a20d1954c1e21d7af260edba1c",
+          "url": "https://github.com/TsingZ0/PFLlib/blob/0169ba7e412c9856a08bb3faefab1e35f538a3c1/system/flcore/servers/serverrep.py"
+        }
+      ]
+    },
+    {
+      "repo": "yg-smile/RL_VVC_dataset",
+      "commit": "9546fa468d00ed5f0b4b2a7872d24eff464e4b6f",
+      "commit_date": "2022-04-21T04:32:18Z",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 1418,
+          "git_blob_sha1": "70eda4f7a7e00305aa3449a729fbcc9f165e4cb4",
+          "sha256": "186493358921b366a28e4287f3768f33162b0c2059950f4004e0deac52a39b49",
+          "url": "https://github.com/yg-smile/RL_VVC_dataset/blob/9546fa468d00ed5f0b4b2a7872d24eff464e4b6f/README.md"
+        }
+      ]
+    },
+    {
+      "repo": "Safe-RL-Power-Systems-Control/Voltage-Control",
+      "commit": "b1138688ccf9a7e9a5154da8288c4600758f8eb8",
+      "commit_date": "2021-10-05T02:46:34Z",
+      "license": null,
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 1833,
+          "git_blob_sha1": "1ba1cf78bbf17c42f063755e5a1c86ecfbe27e2b",
+          "sha256": "1c99352792f81ffb27a2db4d703e3c00520377fee85925d397a1defd89429999",
+          "url": "https://github.com/Safe-RL-Power-Systems-Control/Voltage-Control/blob/b1138688ccf9a7e9a5154da8288c4600758f8eb8/README.md"
+        }
+      ]
+    }
+  ],
+  "unavailable_historical_links": [
+    "https://github.com/lgcollins/FedRep",
+    "https://github.com/astooke/safe-rlpyt"
+  ],
+  "projects_cloned": 0,
+  "dataset_or_model_payloads_downloaded": 0,
+  "note": "Only selected small code/README text read in memory. Metadata saved. VVC author PDF and publisher full text returned 403; use indexed author manuscript excerpts and publisher abstract with access limitation."
+}

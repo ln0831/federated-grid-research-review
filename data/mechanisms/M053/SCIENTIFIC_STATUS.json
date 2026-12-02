@@ -1,0 +1,18 @@
+{
+  "scientific_cells": 36,
+  "training_valid_final200": 36,
+  "final_common_evaluation_complete": 36,
+  "running": 0,
+  "failed_cells": 0,
+  "blocked_cells": 0,
+  "not_started": 0,
+  "scientific_attempts": 58,
+  "completed_attempts": 36,
+  "failed_attempts_preserved": 21,
+  "interrupted_attempts_preserved": 1,
+  "new_training_launched_by_this_closeout": 0,
+  "new_final_evaluations": 1,
+  "reused_final_evaluations": 35,
+  "reference_method_results_reused": 12,
+  "supplemental150": "Historical independent supplement retained in prior v1 only; excluded from current main200 results"
+}

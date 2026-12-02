@@ -1,0 +1,15 @@
+﻿版本ID,父版本ID,版本名称,关键变化与目的,截至期状态,证据ID,源码或材料位置,打开证据
+V00,,SAC FMASAC GNN与模糊模块前身,多区域控制、图表示、解释模块探索,早期概述,S01;S51,D:\fuxian\codes-v10模糊模块版,E:\Codex\projects\safe-graph-fed-research-retrospective-20261015\sources\S01.md
+V01,V00,安全图联邦功能增强版,安全指标、拓扑画像参数聚合、鲁棒场景、事后fuzzy,旧协议证据保留,S01;S02,D:\fuxian\codes-v10安全图联邦功能增强版,E:\Codex\projects\safe-graph-fed-research-retrospective-20261015\sources\S01.md
+V02,V01,Q1物理一致V3.x至V3.5,Q-only、PV有功外生、有效拓扑与统一指标,独立冻结修订；非根目录全部文件,S03,D:\fuxian\codes-v10安全图联邦功能增强版\pilot_revisions,E:\Codex\projects\safe-graph-fed-research-retrospective-20261015\sources\S03.md
+V03,V02,个性化诊断Stage1与Stage2,聚合候选、自保持与静态/重构筛选,NO_GO及未完成关闭,S04;S05,E:\Codex\q1_v3_5_case69_personalized_debug_20260716,E:\Codex\projects\safe-graph-fed-research-retrospective-20261015\sources\S04.md
+V04,V03,Dynamic Actor V1,动态窗口、只共享l2/l3、cosine gate,36 E100；NO_CANDIDATE,S06;S07,E:\Codex\q1_v3_5_case69_dynamic_actor_code_20260731,E:\Codex\projects\safe-graph-fed-research-retrospective-20261015\sources\S06.md
+V05,V04,Dynamic Actor V2,按当前在役拓扑hash匹配；96条阈值不足skip,编码冻结；独立正式矩阵未启动,S09,E:\Codex\q1_v3_5_case69_dynamic_actor_v2_code_20260805,E:\Codex\projects\safe-graph-fed-research-retrospective-20261015\sources\S09.md
+V06,V05,Safe RL R1及补充,独立Cost/CostMixer、Lagrangian Actor、n-step校准,正式24及紧预算24；补评价单列,S10;S11;S15,E:\Codex\case69_safe_rl_v1_code_20260821,E:\Codex\projects\safe-graph-fed-research-retrospective-20261015\sources\S10.md
+V07,V06,机制分解与多馈线证据,GNN二乘二、F0-F3、33/141 G0/G2,支持强度收束；论文事实纠正,S16;S17;S18;S20,E:\Codex\case69_three_paper_p0_4_final_evidence_20260904,E:\Codex\projects\safe-graph-fed-research-retrospective-20261015\sources\S16.md
+V08,V06,Safe RL R2回合起点语义,dual采样完整回合起点；固定有序折扣预算,8校准；56计划未确认,S21;S22,E:\Codex\case69_safe_rl_episode_constraint_r2_code_20260905,E:\Codex\projects\safe-graph-fed-research-retrospective-20261015\sources\S21.md
+V09,V08,三算例SAC RF 200E,原生SAC和完整方法×R0/RF；三套执行代码,36 final200；58尝试,S24;S25;S29,E:\Codex\projects\sac-rf-three-case-experiment-archive\code_and_data\01_training_code,E:\Codex\projects\safe-graph-fed-research-retrospective-20261015\sources\S24.md
+V10,V09,case69调优v1 v2 v3r2,后期联邦、Reward Critic、精确恢复、连通分区A,旧分区与新分区分开；D6为Reward Critic LayerNorm,S34;S42,E:\Codex\projects\safe-graph-fed-research-retrospective-20261015\sources\github\case69-safe-rl-experiments,E:\Codex\projects\safe-graph-fed-research-retrospective-20261015\sources\S34.md
+V11,V10,case69 v3r3细调,D6控制、AFLOOR03、RCLR05,控制轨迹重复；细调未替换D6,S43,E:\Codex\projects\safe-graph-fed-research-retrospective-20261015\sources\github\case69-safe-rl-experiments,E:\Codex\projects\safe-graph-fed-research-retrospective-20261015\sources\S43.md
+V12,V10,case69两新种子确认,S0 S1 D0 D6；继承冻结D6,8完成；n=2固定已见场景,S38;S41,E:\Codex\projects\safe-graph-fed-research-retrospective-20261015\sources\github\case69-safe-rl-experiments,E:\Codex\projects\safe-graph-fed-research-retrospective-20261015\sources\S38.md
+V13,V11,case69 v4 Actor适应,AG025图输入缩放、ALR05 Actor学习率；保留D6控制,4完成；无候选通过,S39;S40,E:\Codex\projects\safe-graph-fed-research-retrospective-20261015\sources\github\case69-safe-rl-experiments,E:\Codex\projects\safe-graph-fed-research-retrospective-20261015\sources\S39.md

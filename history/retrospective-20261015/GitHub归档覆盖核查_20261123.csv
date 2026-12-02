@@ -1,0 +1,13 @@
+﻿材料阶段,归档状态,仓库,入口,已保存内容,本次核验,范围与缺口
+三算例SAC RF 200E最终36组,已确认规定归档范围,sac-rf-three-case-experiment-archive,https://github.com/ln0831/sac-rf-three-case-experiment-archive,三套源码、36结果与模型、58次尝试、历史运行原包和attempt6增量,13原包共7752067823字节；23数据附件本次大小及服务端SHA全部匹配,全量重下载重建未做；replay/逐母线等覆盖仍按原包清单
+十月case69 v1至v4的26完成身份,已归档但有明确排除,case69-safe-rl-experiments,https://github.com/ln0831/case69-safe-rl-experiments,17003原件；78里程碑模型；源码配置日志结果及分片恢复清单,当前完整树13169个Git blob与既有上传清单的对象数量一致；关键元数据可读,20个exact-resume未上传，3105419164字节；V5/V6、7不完整和10工程项排除
+Reward-only首轮27组和第二轮3组,已确认备份分支与Release,reward-dev-33-69-141,https://github.com/ln0831/reward-dev-33-69-141/tree/backup/reward-rounds-20260908,backup/reward-rounds-20260908下结果、配置、检查点归档与transition,27+3 checkpoint清单；7个首轮分片及1个第二轮原包大小/服务端SHA匹配,main是较早源码快照；此30组是100轮Reward-only开发，不是36组200轮完整方法实验
+Dynamic Actor静态论文与V2代码,部分归档,case69-static-paper,https://github.com/ln0831/case69-static-paper,论文PDF与LaTeX、V1 static E100表、V2冻结代码、证据与图,当前175树条目；V2最终审计与本地原件字节相同,非V1两拓扑全部原始训练；不包含后续Safe RL全部结果或模型
+Safe RL早期研究框架,代码与规划归档,case69-safe-rl-graph-federated,https://github.com/ln0831/case69-safe-rl-graph-federated,Dynamic Actor V2派生代码及Safe RL研究规划,当前119树条目；runs为占位,8月21日快照，不能代表8月24日后Safe R1与机制实验已备份
+论文进展笔记与技术全书,说明材料和部分附件已归档,obsidian-backup,https://github.com/ln0831/obsidian-backup/tree/main/Rainbell/20%20-%20工作学习/论文进展,GNN联邦电网项目、安全图增强版、Q1 V3.5技术全书、文献资料,专题子树790条目、719文件、145154246字节；含347页PDF与5份PPTX,全库递归响应曾截断；本次专题子树完整。未发现该专题内训练checkpoint，不能当作运行库备份
+四月较早FMASAC GNN代码,早期代码归档,federa-sac,https://github.com/ln0831/federa-sac,早期源码、论文及部分输出,公开仓库，最后推送2026-04-08,不覆盖5月后的增强版与后续训练
+五月六月增强版完整源码和原始运行,未确认完整远端覆盖,,,本地D:/fuxian增强版仍在；知识库解释材料有远端副本,本次主要README和当前证据状态原件未匹配到已查远端树,知识库摘要或四月代码不等于完整实验归档
+七月Stage1和Stage2运行库,未确认完整远端覆盖,,,本地66项完成、34/42关闭等记录仍可查,Stage1终态、Stage2关闭和状态等关键文件未匹配到已查远端树,不将未匹配写成已确定未上传；压缩包未全量展开
+八月至九月初144主体实验,未确认完整远端覆盖,,,本地Safe R1、紧预算、GNN、联邦分解、33/141外部确认与144模型存在,五个原始主结果CSV未在12仓库默认树、专题Obsidian子树及Reward备份分支中定位,后续源码含同模块不证明旧144结果/权重已保存；应优先作为补备份候选
+R2八个校准及56确认计划资料,未确认完整远端覆盖,,,R2实现部分进入Reward与SAC RF仓库,原校准结果与最终56计划材料未匹配到已查树,56项仍是计划，不存在需要归档的正式确认训练结果
+本次17页报告 Excel CSV与证据总目录,当前仅本地交付,,,E:/Codex/projects/safe-graph-fed-research-retrospective-20261015,本次没有推送或上传动作，已查仓库中无对应报告,若后续归档应另存为报告批次，不替代原始实验

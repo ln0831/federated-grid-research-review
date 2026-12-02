@@ -1,0 +1,7 @@
+independent_seeds,all_directions_improve_two_sided_sign_test_p,interpretation
+2,0.5,"Exact binomial sign test under independent fair signs, no ties; not a power calculation."
+3,0.25,"Exact binomial sign test under independent fair signs, no ties; not a power calculation."
+4,0.125,"Exact binomial sign test under independent fair signs, no ties; not a power calculation."
+5,0.0625,"Exact binomial sign test under independent fair signs, no ties; not a power calculation."
+6,0.03125,"Exact binomial sign test under independent fair signs, no ties; not a power calculation."
+8,0.0078125,"Exact binomial sign test under independent fair signs, no ties; not a power calculation."

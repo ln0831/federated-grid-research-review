@@ -1,0 +1,166 @@
+{
+  "status": "PASS",
+  "differences": [],
+  "compared_fields": [
+    "completed_epoch",
+    "env_steps",
+    "modules",
+    "optimizers",
+    "schedulers",
+    "log_alpha",
+    "replay",
+    "environment",
+    "validation_environment",
+    "federation",
+    "scalar_locals",
+    "mutable_locals",
+    "scorer",
+    "rng",
+    "recorder",
+    "identity_except_job_ids"
+  ],
+  "continuous_manifest": {
+    "path": "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_S_INDEPENDENT_continuous/resume/latest.json",
+    "sha256": "ccfecd0433dea064dd7a3f995087ca0ec992b5a79275efd609f0cf32ae67ccfc"
+  },
+  "split_manifest": {
+    "path": "/kaggle/working/case69_round4_fullcuda_20261127/engineering/r4_preflight_1795762760470858454/runs/TWIN_S_INDEPENDENT_split/resume/latest.json",
+    "sha256": "47870dcb4b436033a031baa8d0307efe7c5c9f6c0e757b3639a5a8b050b31f04"
+  },
+  "interruption_manifest": {
+    "checkpoint": "resume/epoch_000023_49390dc783034a67af7aa0d5478c39bd.pt",
+    "completed_epoch": 23,
+    "env_steps": 2208,
+    "identity": {
+      "execution_source_sha256": "2cbbdd715a6c0b41da24e9ed4cf9896002b0b4af78edf76599d45491a25ac2e4",
+      "helper_source_sha256": "7eb88f06e23d1bebfbbca2656198cb51cf3bfabdffc2460d5c1229b50d59b421",
+      "input_identity_sha256": "c5123860d28b97ad6e52bbb341ead8f787031c03cc0eab5ac9fc6b27ca56b762",
+      "job_content_sha256": "954a69167fd86d3ae7a4315d49ea320ede402cac6927fbb3ee137f87c52d5c4a",
+      "job_id": "QA_1795762760470858454_TWIN_S_INDEPENDENT_split",
+      "job_sha256": "c1ed06a38e05e795c7f421220700c479dc12a8e2cd50b6135b7ee09c6bc257e4",
+      "parameter_sha256": "5679932be2542790872af364b032ba35c30ee685410e7f23a08e55657d788c31",
+      "reward_config_sha256": "cec7c4a9613a60455bef581cef3939046571bcf7071c0c477242bbd1d5dc47c1",
+      "runtime": {
+        "cuda": {
+          "capability": [
+            7,
+            5
+          ],
+          "cudnn": 91002,
+          "device_count": 1,
+          "index": 0,
+          "name": "Tesla T4",
+          "runtime": "12.8",
+          "total_memory": 15636037632
+        },
+        "device": "cuda",
+        "device_type": "cuda",
+        "machine": "x86_64",
+        "numpy": "2.2.6",
+        "packages": {
+          "gym": null,
+          "gymnasium": "1.2.0",
+          "networkx": "3.4.2",
+          "pandapower": "3.3.0",
+          "pandas": "2.3.3",
+          "scipy": "1.15.3"
+        },
+        "platform": "linux",
+        "power_flow": {
+          "capability": [
+            7,
+            5
+          ],
+          "complex_dtype": "complex128",
+          "config": {
+            "backend": "torch_cuda_nonlinear_ac",
+            "case_scope": [
+              69
+            ],
+            "complex_dtype": "complex128",
+            "cpu_fallback": false,
+            "device": "cuda:0",
+            "fpi_iterations": 64,
+            "gpu_uuid": "GPU-0472c56b-8952-434a-db35-8fa07610bc65",
+            "initialization": "cold_no_load_every_call",
+            "newton_iterations": 25,
+            "real_dtype": "float64",
+            "schema": "CASE69_SEPTEMBER_FULLCUDA_PF_V1",
+            "solve_tolerance_mva": 1e-10,
+            "source_hashes": {
+              "vvc_cuda_env.py": "eaf279ec56241ad7dc52db683c35f32f8aaa6ed77436327b756bbda2ef3618cf",
+              "vvc_cuda_pf.py": "b4b937baf6807120691a66708736b719fd207403248918f6d53cf1e7974c7a06"
+            },
+            "tolerance_mva": 1e-08
+          },
+          "cpu_fallback": false,
+          "cuda_runtime": "12.8",
+          "device": "cuda:0",
+          "device_count": 1,
+          "gpu_name": "Tesla T4",
+          "gpu_uuid": "GPU-0472c56b-8952-434a-db35-8fa07610bc65",
+          "real_dtype": "float64",
+          "source_hashes": {
+            "vvc_cuda_env.py": "eaf279ec56241ad7dc52db683c35f32f8aaa6ed77436327b756bbda2ef3618cf",
+            "vvc_cuda_pf.py": "b4b937baf6807120691a66708736b719fd207403248918f6d53cf1e7974c7a06"
+          },
+          "torch": "2.9.1+cu128",
+          "total_memory": 15636037632,
+          "versions": {
+            "numpy": "2.2.6",
+            "pandapower": "3.3.0",
+            "pandas": "2.3.3",
+            "scipy": "1.15.3"
+          }
+        },
+        "python": "3.12.3",
+        "python_implementation": "CPython",
+        "threads": 1,
+        "torch": "2.9.1+cu128",
+        "torch_num_interop_threads": 1,
+        "torch_num_threads": 1
+      },
+      "source_sha256": "88ffa6316c1209c6825fdd416e7463628d1fbb79dfbfea719da9abcd018836b4",
+      "template_sha256": "862b759dc7a7952efae904295dc31366cfb4a920c285b47b2b759b893a30ac37"
+    },
+    "identity_sha256": "4f5d8caaa5d4a25063b7d68e864029b48354482b649bd1b9e1f3348967c76dce",
+    "job_id": "QA_1795762760470858454_TWIN_S_INDEPENDENT_split",
+    "schema": "SAC_RF_EPOCH_RESUME_V2",
+    "sha256": "3668658b8b61821cef11c68c78a63386fca5a3abe9d5437d76576700428f1b19"
+  },
+  "continuous_state_sha256": "c7efbda5aa488cd0d4e17cc13fa14aac5270e3b315eb634eaedcc9d578455c94",
+  "split_state_sha256": "9fc1cd0122dbd11b6b5dfa4d1dc3e9cd1ec0036b463f1a26a7bf140a92d6eaf5",
+  "optimizer_counts": {
+    "mixer": 300,
+    "mixer2": 300,
+    "actor_0": 300,
+    "actor_1": 300,
+    "actor_2": 300,
+    "actor_3": 300,
+    "critic_0": 300,
+    "critic_1": 300,
+    "critic_2": 300,
+    "critic_3": 300,
+    "critic2_0": 300,
+    "critic2_1": 300,
+    "critic2_2": 300,
+    "critic2_3": 300,
+    "encoder_0": 300,
+    "cost_critic_0": 285,
+    "cost_critic_1": 285,
+    "cost_critic_2": 285,
+    "cost_critic_3": 285,
+    "cost_mixer": 285,
+    "lambda": 300,
+    "alpha": 300
+  },
+  "post_restore_new_steps": 96,
+  "scope": "Exact tensors, gradients, optimizer moments, schedulers, replay contents/RNG, environment/validation state, federation references, alpha, all process RNGs and recorder state; continuous e24 versus e23 interruption plus e24 continuation. No numerical tolerance.",
+  "normalization": [
+    "declared job IDs/hashes only in identity",
+    "paths beneath each run output root",
+    "environment _sac_rf_last_pf_seconds and net/_ppc/et",
+    "recorder promotion_wait_seconds and per-evaluation timing fields",
+    "CUDA-only timing and required cache rebuild counters excluded; net, solver output and physics call counts exact."
+  ]
+}

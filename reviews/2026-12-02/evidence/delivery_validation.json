@@ -1,0 +1,1097 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "unchanged_input_E001",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_E002",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_E003",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_E004",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_E005",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_E006",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_E007",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_E008",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_E009",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_E010",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_E011",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_E012",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_E013",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_E014",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_E015",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_E016",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_E017",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_E018",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_E019",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_E020",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_E021",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_E022",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_E023",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_E024",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_E025",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M001",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M002",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M003",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M004",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M005",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M006",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M007",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M008",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M009",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M010",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M011",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M012",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M013",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M014",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M015",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M016",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M017",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M018",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M019",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M020",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M021",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M022",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M023",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M024",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M025",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M026",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M027",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M028",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M029",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M030",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M031",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M032",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M033",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M034",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M035",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M036",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M037",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M038",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M039",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M040",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M041",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M042",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M043",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M044",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M045",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M046",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M047",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M048",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M049",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M050",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M051",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M052",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M053",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M054",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M055",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M056",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M057",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M058",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M059",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M060",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M061",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M062",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M063",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M064",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M065",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M066",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M067",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M068",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M069",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M070",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M071",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M072",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M073",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M074",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M075",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M076",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M077",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M078",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M079",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M080",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M081",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M082",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "unchanged_input_M083",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "recalculation_checks.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "mechanism_checks.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unfilled_原项目评估报告.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "local_link_原项目评估报告.md",
+      "passed": true,
+      "detail": "原因与方向决策表.md"
+    },
+    {
+      "check": "local_link_原项目评估报告.md",
+      "passed": true,
+      "detail": "evidence/github_audit.json"
+    },
+    {
+      "check": "local_link_原项目评估报告.md",
+      "passed": true,
+      "detail": "C:/Users/ASUS/Desktop/case69_成果梳理与Reward讨论_20260908/01_数据与实验矩阵/已完成实验_逐种子数据_144行.csv"
+    },
+    {
+      "check": "local_link_原项目评估报告.md",
+      "passed": true,
+      "detail": "tables/historical_版本谱系.csv"
+    },
+    {
+      "check": "local_link_原项目评估报告.md",
+      "passed": true,
+      "detail": "tables/version_lineage_updated.csv"
+    },
+    {
+      "check": "local_link_原项目评估报告.md",
+      "passed": true,
+      "detail": "tables/historical_source_crosswalk.csv"
+    },
+    {
+      "check": "local_link_原项目评估报告.md",
+      "passed": true,
+      "detail": "tables/experiment_evidence_index.csv"
+    },
+    {
+      "check": "local_link_原项目评估报告.md",
+      "passed": true,
+      "detail": "可核查证据附件.md"
+    },
+    {
+      "check": "local_link_原项目评估报告.md",
+      "passed": true,
+      "detail": "figures/original_p0_minus_s0.png"
+    },
+    {
+      "check": "local_link_原项目评估报告.md",
+      "passed": true,
+      "detail": "tables/october_d6_paired.csv"
+    },
+    {
+      "check": "local_link_原项目评估报告.md",
+      "passed": true,
+      "detail": "figures/r3_r4_safety_paired.png"
+    },
+    {
+      "check": "local_link_原项目评估报告.md",
+      "passed": true,
+      "detail": "E:/Codex/case69_federation_decomposition_p0_runs_r1_20260827/P0_FED_ARM_RESULTS_BY_SEED.csv"
+    },
+    {
+      "check": "local_link_原项目评估报告.md",
+      "passed": true,
+      "detail": "tables/federation_same_event_pairs.csv"
+    },
+    {
+      "check": "local_link_原项目评估报告.md",
+      "passed": true,
+      "detail": "E:/Codex/case69_safe_rl_formal_evidence_frozen_20260824/seed_level/FORMAL_SEED_LEVEL_RESULTS.csv"
+    },
+    {
+      "check": "local_link_原项目评估报告.md",
+      "passed": true,
+      "detail": "E:/Codex/case69_safe_rl_supplementary_p0_3r1_runs_20260824/raw/ABC_POLICY_METRICS_BY_SEED.csv"
+    },
+    {
+      "check": "local_link_原项目评估报告.md",
+      "passed": true,
+      "detail": "tables/code_evidence_lines.csv"
+    },
+    {
+      "check": "local_link_原项目评估报告.md",
+      "passed": true,
+      "detail": "figures/time_objective_mismatch.png"
+    },
+    {
+      "check": "local_link_原项目评估报告.md",
+      "passed": true,
+      "detail": "E:/Codex/case69_gnn_factorial_p0_runs_r4_20260825/P0_GNN_ARM_RESULTS_BY_SEED.csv"
+    },
+    {
+      "check": "local_link_原项目评估报告.md",
+      "passed": true,
+      "detail": "E:/Codex/case69_multifeeder_g0_g2_confirmation_runs_20260828/MULTI_FEEDER_G0_G2_RESULTS_BY_SEED.csv"
+    },
+    {
+      "check": "local_link_原项目评估报告.md",
+      "passed": true,
+      "detail": "tables/paired_summary.csv"
+    },
+    {
+      "check": "local_link_原项目评估报告.md",
+      "passed": true,
+      "detail": "tables/computational_cost_summary.csv"
+    },
+    {
+      "check": "local_link_原项目评估报告.md",
+      "passed": true,
+      "detail": "tables/analysis_coverage.csv"
+    },
+    {
+      "check": "local_link_原项目评估报告.md",
+      "passed": true,
+      "detail": "可核查证据附件.md"
+    },
+    {
+      "check": "local_link_原项目评估报告.md",
+      "passed": true,
+      "detail": "原因与方向决策表.md"
+    },
+    {
+      "check": "html_exists_原项目评估报告.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unfilled_原因与方向决策表.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "local_link_原因与方向决策表.md",
+      "passed": true,
+      "detail": "tables/cause_decision_ledger.csv"
+    },
+    {
+      "check": "local_link_原因与方向决策表.md",
+      "passed": true,
+      "detail": "evidence/literature_implementation_audit.json"
+    },
+    {
+      "check": "html_exists_原因与方向决策表.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unfilled_可核查证据附件.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "tables/experiment_evidence_index.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "tables/source_manifest.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "tables/mechanism_source_manifest.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "tables/github_source_matches.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "tables/github_evidence_locations.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "tables/version_lineage_updated.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "tables/analysis_coverage.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "tables/seed_endpoints_normalized.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "tables/paired_seed_differences.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "tables/paired_summary.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "tables/tolerance_sensitivity_1_2_5.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "tables/federation_same_event_pairs.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "tables/historical_federation_exact_test.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "tables/temporal_seed_shares.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "tables/region_risk_shares.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "tables/cost_calibration_recomputed.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "tables/october_d6_paired.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "tables/code_evidence_lines.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "tables/cause_decision_ledger.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "C:/Users/ASUS/Desktop/case69_成果梳理与Reward讨论_20260908/01_数据与实验矩阵/已完成实验_逐种子数据_144行.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/case69_federation_decomposition_p0_runs_r1_20260827/P0_FED_ARM_RESULTS_BY_SEED.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/case69_gnn_factorial_p0_runs_r4_20260825/P0_GNN_ARM_RESULTS_BY_SEED.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/case69_multifeeder_g0_g2_confirmation_runs_20260828/MULTI_FEEDER_G0_G2_RESULTS_BY_SEED.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/case69_safe_rl_formal_evidence_frozen_20260824/seed_level/FORMAL_SEED_LEVEL_RESULTS.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/case69_safe_rl_supplementary_p0_3r1_runs_20260824/raw/ABC_POLICY_METRICS_BY_SEED.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/projects/case69-round4-kaggle-20261126/resume-20261127/final/paired_seed_summary.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/projects/safe-graph-fed-research-retrospective-20261015/csv/版本谱系.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/projects/safe-graph-fed-research-retrospective-20261015/csv/实验批次.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/projects/safe-graph-fed-research-retrospective-20261015/csv/运行尝试.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/projects/safe-graph-fed-research-retrospective-20261015/csv/缺口与冲突.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "D:/fuxian/codes-v10安全图联邦功能增强版/README_SAFE_GRAPH_FED_ENHANCEMENTS.md"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "D:/fuxian/codes-v10安全图联邦功能增强版/analysis_workspace/reports/current_evidence_status_20260601.md"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/q1_v3_5_comprehensive_document_20260727/MATERIAL_INVENTORY.md"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/q1_v3_5_case69_personalized_debug_20260716/evidence/STAGE1_E100_TERMINAL_AUDIT.json"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/q1_v3_5_case69_personalized_debug_20260716/closure/STAGE2_E100_CLOSURE_20260731.json"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/q1_v3_5_case69_dynamic_actor_planning_20260731/THREAD_HANDOFF_20260731.md"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/q1_v3_5_case69_dynamic_actor_runs_20260731/_meta/E100_COMPLETION_AUDIT.json"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/case69_safe_rl_v1_planning_20260821/SAFE_RL_GOAL_04E_COST_VALUE_REVISION_REPORT.md"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/case69_safe_rl_formal_evidence_frozen_20260824/formal_results/SAFE_RL_GOAL_06R1_FORMAL_MATRIX_REPORT.md"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/case69_safe_rl_formal_evidence_frozen_20260824/seed_level/FORMAL_SEED_LEVEL_RESULTS.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/case69_safe_rl_supplementary_p0_1_20260824/reports/P0_1_REVIEWER_CLOSURE_MATRIX.md"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/case69_safe_rl_supplementary_p0_2_20260824/reports/P0_2_ANALYSIS_SUMMARY.json"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/case69_safe_rl_supplementary_p0_3r1_runs_20260824/P0_3R1_EXECUTION_FINAL_AUDIT.json"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/case69_gnn_factorial_p0_runs_r4_20260825/P0_GNN_FACTORIAL_EXECUTION_REPORT.md"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/case69_federation_decomposition_p0_runs_r1_20260827/P0_FEDERATION_DECOMPOSITION_EXECUTION_REPORT.md"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/case69_multifeeder_g0_g2_confirmation_runs_20260828/MULTI_FEEDER_G0_G2_CONFIRMATION_EXECUTION_REPORT.md"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/case69_three_paper_p0_4_final_evidence_20260904/P0_4_FINAL_EVIDENCE_REPORT.md"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/case69_tii_astra_scientific_reconstruction_20260906/02_METHOD_IMPLEMENTATION_IDENTITY_AUDIT.md"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/case69_safe_rl_episode_constraint_r2_planning_20260905/GOAL10_56_CELL_FACTORIZATION.md"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/case69_safe_rl_episode_constraint_r2_planning_20260905/GOAL11A_FINAL_PREFLIGHT_AUDIT.json"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "C:/Users/ASUS/Desktop/case69_成果梳理与Reward讨论_20260908/01_数据与实验矩阵/已完成实验_逐种子数据_144行.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "C:/Users/ASUS/Desktop/case69_成果梳理与Reward讨论_20260908/00_成果总览.md"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "C:/Users/ASUS/Desktop/case69_成果梳理与Reward讨论_20260908/01_数据与实验矩阵/R2_8单元校准结果_非方法对比.csv"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/projects/safe-graph-fed-research-retrospective-20261015/sources/历史消息摘录.md"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/q1_v3_5_case69_personalized_debug_20260716/runs/stage1_e100_calibration_20260716_185413/E100_CALIBRATION_SUMMARY.json"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "E:/Codex/q1_v3_5_case69_personalized_debug_20260716/runs/stage2_e100_calibration_20260719_171759/E100_STATUS.json"
+    },
+    {
+      "check": "local_link_可核查证据附件.md",
+      "passed": true,
+      "detail": "C:/Users/ASUS/Desktop/case69_成果梳理与Reward讨论_20260908/01_数据与实验矩阵/R2_56单元冻结计划_不是结果.csv"
+    },
+    {
+      "check": "html_exists_可核查证据附件.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unfilled_README.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "local_link_README.md",
+      "passed": true,
+      "detail": "原项目评估报告.md"
+    },
+    {
+      "check": "local_link_README.md",
+      "passed": true,
+      "detail": "原因与方向决策表.md"
+    },
+    {
+      "check": "local_link_README.md",
+      "passed": true,
+      "detail": "可核查证据附件.md"
+    },
+    {
+      "check": "local_link_README.md",
+      "passed": true,
+      "detail": "原项目评估报告.html"
+    },
+    {
+      "check": "html_exists_README.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "identity_811",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "identity_equal_study",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "identity_equal_arm",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "identity_equal_seed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "identity_equal_split",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "identity_equal_condition",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "identity_equal_mode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "identity_equal_source_id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "identity_equal_source_line",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "remote_refs",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "asset_receipt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no_checkpoint_payload_in_delivery",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "delivered_file_count": 56,
+  "total_bytes": 9491917,
+  "models_downloaded": 0,
+  "models_loaded": 0,
+  "training_steps": 0,
+  "source_files_changed": 0,
+  "visual_check": "All three PNG figures inspected; HTML syntax/links checked, no claim of browser pixel-layout review."
+}

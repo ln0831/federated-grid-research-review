@@ -1,0 +1,168 @@
+{
+  "schema": "CASE69_ROUND4_PLAN_V1",
+  "campaign": "case69-twinq-independent-safety-round4-20261126",
+  "scientific_question": "Paired 2x2 effects of clipped twin reward value chains and independent safety encoding",
+  "reward_protocol": "R0",
+  "base_algorithm": "September CI/EI with Context+Bus",
+  "neural_backend_default": "cpu",
+  "power_flow_backend_default": "pandapower_cpu",
+  "epochs": 200,
+  "steps_per_epoch": 96,
+  "warmup_env_steps": 2000,
+  "development_jobs": 8,
+  "confirmation_jobs": 12,
+  "formal_trainings_max": 20,
+  "formal_training_steps_max": 384000,
+  "engineering_jobs_max": 5,
+  "engineering_stop_epochs": 24,
+  "engineering_training_steps_max": 30000,
+  "max_parallel": 6,
+  "validation_scene_count": 5,
+  "evaluation_noise_k": [
+    0.0,
+    0.5,
+    1.0
+  ],
+  "primary_mode": "deterministic",
+  "checkpoint_epochs": [
+    80,
+    140,
+    200
+  ],
+  "entropy_mode": "shared",
+  "graph_mixer_enabled": false,
+  "actor_federation_enabled": false,
+  "context_enabled": true,
+  "bus_encoder_enabled": true,
+  "cost_estimator_retained_in_anchors": true,
+  "selection_policy": "All four factorial cells confirmed; no adaptive cell selection",
+  "formal_budget_includes_engineering": false,
+  "required_archive": "Each finished run requires a verified remote backup before completion",
+  "fixed_recipe": {
+    "case": 69,
+    "action_protocol": "reactive_only_vvc",
+    "pv_active_power": "EXOGENOUS",
+    "num_agents": 4,
+    "action_dimensions": [
+      8,
+      3,
+      3,
+      5
+    ],
+    "contiguous_partition": true,
+    "topology": "static",
+    "reward": "R0",
+    "gamma": 0.9,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.0003,
+    "actor_lr_floor_ratio": 0.2,
+    "critic_lr_floor_ratio": 0.2,
+    "init_alpha_values": [
+      0.05
+    ],
+    "auto_alpha": true,
+    "retune_alpha_min": 0.001,
+    "entropy_ratio": 0.9,
+    "hidden_dim": 256,
+    "batch_size": 64,
+    "tau": 0.005,
+    "start_steps": 2000,
+    "update_after": 2000,
+    "update_every": 50,
+    "update_times": 50,
+    "retune_action_parameterization": "feasible_interval",
+    "retune_execution_state": true,
+    "scheduler_horizon_epochs": 200,
+    "full_state_every_epochs": 10,
+    "validation_epochs": [
+      80,
+      140,
+      200
+    ],
+    "final_test": false
+  },
+  "evaluation": {
+    "primary_mode": "deterministic",
+    "deployment_assumption": "deterministic Q-only controller; stochastic evaluation is reported separately, not hidden",
+    "noise_k": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "noise_repeats": 3,
+    "deterministic_repeats": 1,
+    "development_scenes": 5,
+    "holdout_scenes": 5,
+    "horizon": 96,
+    "statistical_unit": "training seed; average scenes/noise within seed first",
+    "stress_after_selection": [
+      {
+        "id": "load_high",
+        "load_multiplier": 1.1,
+        "pv_multiplier": 1.0
+      },
+      {
+        "id": "pv_high",
+        "load_multiplier": 1.0,
+        "pv_multiplier": 1.1
+      },
+      {
+        "id": "load_high_pv_low",
+        "load_multiplier": 1.1,
+        "pv_multiplier": 0.9
+      },
+      {
+        "id": "load_low_pv_high",
+        "load_multiplier": 0.9,
+        "pv_multiplier": 1.1
+      }
+    ],
+    "holdout_scope": "new synthetic profiles from the same fixed topology/generator; not real-world or new-topology generalization"
+  },
+  "backup": {
+    "remote_verified_required": true,
+    "policy": "after each model; full resumable state plus policy and metrics; keep latest two local complete states; delete only after remote receipt verification",
+    "local_only_is_complete": false
+  },
+  "required_physics": [
+    "reactive_only_vvc",
+    "PV_P_EXOGENOUS",
+    "fixed_contiguous_case69_four_regions",
+    "action_dims_8_3_3_5",
+    "feasible_interval",
+    "96_step_complete_episodes"
+  ],
+  "execution": {
+    "default_workers": 6,
+    "concurrency_probe_workers": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "threads_per_worker": 1,
+    "same_campaign_backend": true,
+    "automatic_resource_purchase": false,
+    "status_interval_seconds": 60,
+    "automatic_step_attempts_max": 2,
+    "notes": "Increase workers only after measuring real throughput, CPU quota, RAM, GPU VRAM and storage. All steps share one worker slot."
+  },
+  "training_budget": {
+    "research_models_max": 20,
+    "same_backend_control_models": 0,
+    "formal_fresh_models_max": 20,
+    "development_models": 8,
+    "combination_models_max": 0,
+    "confirmation_models_max": 12,
+    "epochs": 200,
+    "steps_per_epoch": 96,
+    "planned_formal_steps_max": 384000,
+    "extra_training_attempts_max": 4,
+    "conservative_formal_attempt_steps_max": 460800,
+    "engineering_steps_max": 30000,
+    "extend_to_400": false
+  },
+  "engineering_continuous_cells": 4,
+  "engineering_split_pair_additional_runs": 1,
+  "engineering_training_steps_planned": 11136
+}

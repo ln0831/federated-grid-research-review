@@ -1,0 +1,120 @@
+{
+  "query_date_cst": "2026-12-02",
+  "refs": [
+    {
+      "repo": "sac-rf-three-case-experiment-archive",
+      "ref": "main",
+      "commit": "1c7b843d14e5f90cd430128773dd6134fd16ea75",
+      "commit_date": "2026-11-06T23:06:47Z",
+      "message": "Publish verified Case69 GPU runtime handoff and repository assembly entrypoint",
+      "truncated": false,
+      "entries": 3846
+    },
+    {
+      "repo": "sac-rf-three-case-experiment-archive",
+      "ref": "work/case69-round2-parallel-20261114",
+      "commit": "fc780e7b48ade44db091107a023b7e12586cf99b",
+      "commit_date": "2026-11-15T11:55:25Z",
+      "message": "Clarify16 configurations,53 model results and163 task counts in both READMEs",
+      "truncated": false,
+      "entries": 10831
+    },
+    {
+      "repo": "sac-rf-three-case-experiment-archive",
+      "ref": "work/case69-twinq-mainline-20261126",
+      "commit": "abbc5f5491c9e956854d54cb18ff6924bc98e02f",
+      "commit_date": "2026-11-26T04:31:50Z",
+      "message": "Implement Case69 Round4 complete CI/EI Twin-Q and experiment handoff",
+      "truncated": false,
+      "entries": 13634
+    },
+    {
+      "repo": "sac-rf-three-case-experiment-archive",
+      "ref": "work/case69-round3-module-screening-20261115",
+      "commit": "4df7611a3761f4fba00800f941fe286437b3fc7d",
+      "commit_date": "2026-11-16T18:51:50Z",
+      "message": "Reassess all Round3 tradeoffs under two-improvement preference",
+      "truncated": false,
+      "entries": 13582
+    },
+    {
+      "repo": "sac-rf-three-case-experiment-archive",
+      "ref": "work/case69-round4-gpu-20261126",
+      "commit": "e08e6ac901cade29842689477fe201cc2443bc1d",
+      "commit_date": "2026-11-27T15:46:09Z",
+      "message": "Report verified Round4 results, voltage risk directions, and research next steps",
+      "truncated": false,
+      "entries": 13872
+    },
+    {
+      "repo": "case69-safe-rl-graph-federated",
+      "ref": "main",
+      "commit": "af7b66068d63813732e335c7761c20c8687843ec",
+      "commit_date": "2026-08-21T10:06:59Z",
+      "message": "Sync relocation-independent Safe RL baseline",
+      "truncated": false,
+      "entries": 119
+    },
+    {
+      "repo": "sac-rf-three-case-experiment-archive",
+      "ref": "analysis/round4-results-20261127",
+      "commit": "627e3e4b8ac8003728f026e117a03b68ee014df1",
+      "commit_date": "2026-11-27T15:34:14Z",
+      "message": "Verify all 20 result archives and recompute 2080 evaluation episodes",
+      "truncated": false,
+      "entries": 13705
+    },
+    {
+      "repo": "reward-dev-33-69-141",
+      "ref": "backup/reward-rounds-20260908",
+      "commit": "1fb09f83ffc1518492430906645903e64cc8ed3e",
+      "commit_date": "2026-09-08T12:17:30Z",
+      "message": "Add verified multipart transfer for the full round-one archive",
+      "truncated": false,
+      "entries": 1328
+    },
+    {
+      "repo": "case69-static-paper",
+      "ref": "main",
+      "commit": "bf8650d488a8155e211267b99da6e97d5d4c4bc3",
+      "commit_date": "2026-08-21T10:03:42Z",
+      "message": "Archive case69 fixed-topology static paper and evidence",
+      "truncated": false,
+      "entries": 175
+    },
+    {
+      "repo": "federa-sac",
+      "ref": "main",
+      "commit": "917a60bc21fbb4e716ca3700f0cbc19165f4079f",
+      "commit_date": "2026-04-08T10:26:56Z",
+      "message": "Stabilize FedGrid runner and relaunch repaired audit queue",
+      "truncated": false,
+      "entries": 1029
+    },
+    {
+      "repo": "case69-safe-rl-experiments",
+      "ref": "main",
+      "commit": "12489ed9dba803ada298b527e137891b299d4853",
+      "commit_date": "2026-10-17T10:52:53Z",
+      "message": "Finalize historical backup object verification; full remote download reconstruction pending",
+      "truncated": false,
+      "entries": 15464
+    }
+  ],
+  "errors": [],
+  "round4_final_asset_metadata": {
+    "id": 799731821,
+    "name": "campaign_snapshot_1e88a37d57e2c5b911f3a4b8_after_confirmation_1795769927624243791.tar.gz",
+    "size": 844167,
+    "digest": "sha256:1e88a37d57e2c5b911f3a4b89aced9d360219c8731c1c51708a2399c039a17c3",
+    "state": "uploaded",
+    "updated_at": "2026-11-27T08:58:50Z",
+    "browser_download_url": "https://github.com/ln0831/sac-rf-three-case-experiment-archive/releases/download/untagged-8a1bc0a23cb57be256c3/campaign_snapshot_1e88a37d57e2c5b911f3a4b8_after_confirmation_1795769927624243791.tar.gz",
+    "payload_downloaded_this_task": false,
+    "matches_existing_local_archive_sha256": true
+  },
+  "matched_local_sources": 65,
+  "weights_downloaded": 0,
+  "replay_downloaded": 0,
+  "asset_payloads_downloaded": 0
+}

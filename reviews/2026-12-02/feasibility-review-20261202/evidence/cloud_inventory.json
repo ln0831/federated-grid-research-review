@@ -1,0 +1,754 @@
+{
+  "repo": "ln0831/sac-rf-three-case-experiment-archive",
+  "branch_commit": "627e3e4b8ac8003728f026e117a03b68ee014df1",
+  "tree_entries": 13705,
+  "tree_search_terms": [
+    "actor_gradient_diagnostics",
+    "safe_rl_metrics",
+    "lambda_history",
+    "train_metrics",
+    "training_metrics",
+    "epoch_summary",
+    "cost_diagnostics",
+    "engineering_trace"
+  ],
+  "matching_tracked_logs": [
+    {
+      "path": "september_original_retune/package/09_september_retune/verification/smoke_v2/case69_p0_state_seed1212476030_smoke/actor_gradient_diagnostics.jsonl",
+      "bytes": 12055,
+      "blob": "afc9d2a7b4d1c4275110d94c5f111868bfebd30f"
+    },
+    {
+      "path": "september_original_retune/package/09_september_retune/verification/smoke_v2/case69_p0_state_seed1212476030_smoke_continuous/actor_gradient_diagnostics.jsonl",
+      "bytes": 12055,
+      "blob": "afc9d2a7b4d1c4275110d94c5f111868bfebd30f"
+    },
+    {
+      "path": "september_original_retune/package/09_september_retune/verification/smoke_v2/case69_s0_state_seed1212476030_smoke/actor_gradient_diagnostics.jsonl",
+      "bytes": 10927,
+      "blob": "b7d316745285c1f473d42f8afefb4ea8be71695a"
+    }
+  ],
+  "release_id": 460104809,
+  "release_tag": "case69-round4-20261127-fullcuda-R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192",
+  "release_draft": true,
+  "metadata_asset": {
+    "id": 799651530,
+    "name": "checkpoint_metadata_a34a7c672014921a16c6bc2c_checkpoint_meta_ab2dc62944014e1abb143e5623b594c22810b8274e422c94237dc8be9fe80a04.tar.gz",
+    "bytes": 219749,
+    "sha256": "a34a7c672014921a16c6bc2cf79b29b790284f9efb7058ada409df299bad24a9",
+    "server_digest": "sha256:a34a7c672014921a16c6bc2cf79b29b790284f9efb7058ada409df299bad24a9"
+  },
+  "metadata_members": [
+    {
+      "path": "ROUND4_ARCHIVE_MEMBERS.json",
+      "bytes": 1758,
+      "type": "b'0'"
+    },
+    {
+      "path": "backup_restore/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/manifests/ab2dc62944014e1abb143e5623b594c22810b8274e422c94237dc8be9fe80a04.json",
+      "bytes": 3009,
+      "type": "b'0'"
+    },
+    {
+      "path": "confirmation/jobs/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192.json",
+      "bytes": 2358,
+      "type": "b'0'"
+    },
+    {
+      "path": "gates/backup.json",
+      "bytes": 1588,
+      "type": "b'0'"
+    },
+    {
+      "path": "gates/runtime.json",
+      "bytes": 27276,
+      "type": "b'0'"
+    },
+    {
+      "path": "inputs/development/EPSILON_BANK_MANIFEST.json",
+      "bytes": 2128,
+      "type": "b'0'"
+    },
+    {
+      "path": "inputs/development/epsilon.npy",
+      "bytes": 109568,
+      "type": "b'0'"
+    },
+    {
+      "path": "inputs/holdout/EPSILON_BANK_MANIFEST.json",
+      "bytes": 1801,
+      "type": "b'0'"
+    },
+    {
+      "path": "inputs/holdout/epsilon.npy",
+      "bytes": 109568,
+      "type": "b'0'"
+    },
+    {
+      "path": "inputs/scene_registration.json",
+      "bytes": 1186,
+      "type": "b'0'"
+    },
+    {
+      "path": "inputs/scenes_materialized.json",
+      "bytes": 3243,
+      "type": "b'0'"
+    },
+    {
+      "path": "plan_lock.json",
+      "bytes": 7421,
+      "type": "b'0'"
+    },
+    {
+      "path": "selections/confirmation_selection.json",
+      "bytes": 2186,
+      "type": "b'0'"
+    }
+  ],
+  "selected_json": {
+    "backup_restore/R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192/manifests/ab2dc62944014e1abb143e5623b594c22810b8274e422c94237dc8be9fe80a04.json": {
+      "checkpoint": "resume/epoch_000200_61a57a82989e4810a171400aad41b52d.pt",
+      "completed_epoch": 200,
+      "env_steps": 19200,
+      "identity": {
+        "execution_source_sha256": "6e45a140d70973601ded278ba1970b7d15541124690ec08b1fec6f29cd0b95e4",
+        "helper_source_sha256": "7eb88f06e23d1bebfbbca2656198cb51cf3bfabdffc2460d5c1229b50d59b421",
+        "input_identity_sha256": "c5123860d28b97ad6e52bbb341ead8f787031c03cc0eab5ac9fc6b27ca56b762",
+        "job_content_sha256": "58dffe3d6bcda327d03c17b7e5a69bf69224f74c3be5b67ac895c569a48c9191",
+        "job_id": "R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192",
+        "job_sha256": "c9217102fe40cfdd4ec80d2358adfaada519c635e6f28243b634d2da66c5c69d",
+        "parameter_sha256": "cd5e23197317bc5641dc19b3c9555d9ea9d096183ba3735d35a0c3494fab00a5",
+        "reward_config_sha256": "cec7c4a9613a60455bef581cef3939046571bcf7071c0c477242bbd1d5dc47c1",
+        "runtime": {
+          "cuda": {
+            "capability": [
+              7,
+              5
+            ],
+            "cudnn": 91002,
+            "device_count": 1,
+            "index": 0,
+            "name": "Tesla T4",
+            "runtime": "12.8",
+            "total_memory": 15636037632
+          },
+          "device": "cuda",
+          "device_type": "cuda",
+          "machine": "x86_64",
+          "numpy": "2.2.6",
+          "packages": {
+            "gym": null,
+            "gymnasium": "1.2.0",
+            "networkx": "3.4.2",
+            "pandapower": "3.3.0",
+            "pandas": "2.3.3",
+            "scipy": "1.15.3"
+          },
+          "platform": "linux",
+          "power_flow": {
+            "capability": [
+              7,
+              5
+            ],
+            "complex_dtype": "complex128",
+            "config": {
+              "backend": "torch_cuda_nonlinear_ac",
+              "case_scope": [
+                69
+              ],
+              "complex_dtype": "complex128",
+              "cpu_fallback": false,
+              "device": "cuda:0",
+              "fpi_iterations": 64,
+              "gpu_uuid": "GPU-afc7eda1-f4a7-8900-de0d-04bd0093d0fd",
+              "initialization": "cold_no_load_every_call",
+              "newton_iterations": 25,
+              "real_dtype": "float64",
+              "schema": "CASE69_SEPTEMBER_FULLCUDA_PF_V1",
+              "solve_tolerance_mva": 1e-10,
+              "source_hashes": {
+                "vvc_cuda_env.py": "eaf279ec56241ad7dc52db683c35f32f8aaa6ed77436327b756bbda2ef3618cf",
+                "vvc_cuda_pf.py": "b4b937baf6807120691a66708736b719fd207403248918f6d53cf1e7974c7a06"
+              },
+              "tolerance_mva": 1e-08
+            },
+            "cpu_fallback": false,
+            "cuda_runtime": "12.8",
+            "device": "cuda:0",
+            "device_count": 1,
+            "gpu_name": "Tesla T4",
+            "gpu_uuid": "GPU-afc7eda1-f4a7-8900-de0d-04bd0093d0fd",
+            "real_dtype": "float64",
+            "source_hashes": {
+              "vvc_cuda_env.py": "eaf279ec56241ad7dc52db683c35f32f8aaa6ed77436327b756bbda2ef3618cf",
+              "vvc_cuda_pf.py": "b4b937baf6807120691a66708736b719fd207403248918f6d53cf1e7974c7a06"
+            },
+            "torch": "2.9.1+cu128",
+            "total_memory": 15636037632,
+            "versions": {
+              "numpy": "2.2.6",
+              "pandapower": "3.3.0",
+              "pandas": "2.3.3",
+              "scipy": "1.15.3"
+            }
+          },
+          "python": "3.12.3",
+          "python_implementation": "CPython",
+          "threads": 1,
+          "torch": "2.9.1+cu128",
+          "torch_num_interop_threads": 1,
+          "torch_num_threads": 1
+        },
+        "source_sha256": "88ffa6316c1209c6825fdd416e7463628d1fbb79dfbfea719da9abcd018836b4",
+        "template_sha256": "862b759dc7a7952efae904295dc31366cfb4a920c285b47b2b759b893a30ac37"
+      },
+      "identity_sha256": "73776ae225f3ed289dab5027664016076288faf704a7c95fb373c88c6d27075e",
+      "job_id": "R4_confirmation_SINGLE_S_INDEPENDENT_s1593924192",
+      "schema": "SAC_RF_EPOCH_RESUME_V2",
+      "sha256": "ab2dc62944014e1abb143e5623b594c22810b8274e422c94237dc8be9fe80a04"
+    },
+    "inputs/development/EPSILON_BANK_MANIFEST.json": {
+      "schema": "CASE69_CAUSAL_CPU_EVAL_V1",
+      "repeat_seeds": [
+        2026111401,
+        2026111402,
+        2026111403
+      ],
+      "generator": "numpy.random.Generator(PCG64)",
+      "numpy": "2.2.6",
+      "dtype": "float32",
+      "shape": [
+        3,
+        5,
+        96,
+        19
+      ],
+      "action_dimensions": [
+        8,
+        3,
+        3,
+        5
+      ],
+      "scenes": [
+        {
+          "horizon_steps": 96,
+          "namespace": "SAC_NATIVE_RF_FACTORIAL_CASE69_200E_DEV_V1/validation/00/0",
+          "profile_arrays_sha256": "089e09d8c3b1a60b349dce242ef5764211ef95f57a22a86ee9247a771a3db5d1",
+          "profile_seed": 1195236030,
+          "reset_episode_index": 0,
+          "scene_id": "validation_00"
+        },
+        {
+          "horizon_steps": 96,
+          "namespace": "SAC_NATIVE_RF_FACTORIAL_CASE69_200E_DEV_V1/validation/01/0",
+          "profile_arrays_sha256": "161fda943dac721f891c61a1302ff40683439287c4d539b995bfea0b1f9d2782",
+          "profile_seed": 1943913502,
+          "reset_episode_index": 0,
+          "scene_id": "validation_01"
+        },
+        {
+          "horizon_steps": 96,
+          "namespace": "SAC_NATIVE_RF_FACTORIAL_CASE69_200E_DEV_V1/validation/02/0",
+          "profile_arrays_sha256": "917354608a0aed26f07d5cb6ea089790076dc56193492ca70b339d845de28236",
+          "profile_seed": 723703019,
+          "reset_episode_index": 0,
+          "scene_id": "validation_02"
+        },
+        {
+          "horizon_steps": 96,
+          "namespace": "SAC_NATIVE_RF_FACTORIAL_CASE69_200E_DEV_V1/validation/03/0",
+          "profile_arrays_sha256": "3845b18626f0ec542ed0c36afa8faa948a8e71abd6f216fd932f5f9fa1ac632a",
+          "profile_seed": 1460966175,
+          "reset_episode_index": 0,
+          "scene_id": "validation_03"
+        },
+        {
+          "horizon_steps": 96,
+          "namespace": "SAC_NATIVE_RF_FACTORIAL_CASE69_200E_DEV_V1/validation/04/0",
+          "profile_arrays_sha256": "7890ef72d4a63e338e4861b0be75e8b6d9a70e168bb32274a605c6357f0af700",
+          "profile_seed": 1718074724,
+          "reset_episode_index": 0,
+          "scene_id": "validation_04"
+        }
+      ],
+      "coordinates": [
+        "repeat",
+        "scene",
+        "step",
+        "flattened_agent_action_dimension"
+      ],
+      "sha256": "dc55a8e7bb45153ebb189aecf440bdcfc7ffec8fa04ac04ebc0a47c184762252",
+      "bytes": 109568
+    },
+    "inputs/holdout/EPSILON_BANK_MANIFEST.json": {
+      "schema": "CASE69_ROUND4_EPSILON_V1",
+      "sha256": "59ceba85f790ce880adeddbb6ecd2fa0090034458861db6ce5461f89c41a1205",
+      "shape": [
+        3,
+        5,
+        96,
+        19
+      ],
+      "dtype": "float32",
+      "repeat_seeds": [
+        2026112601,
+        2026112602,
+        2026112603
+      ],
+      "action_dimensions": [
+        8,
+        3,
+        3,
+        5
+      ],
+      "scenes": [
+        {
+          "scene_id": "R4_HOLDOUT_01",
+          "profile_seed": 520396606,
+          "profile_arrays_sha256": "db791d8da605b2424e29ccab8e17d6f5112e1c7064250e463896560076a5f168",
+          "horizon_steps": 96,
+          "reset_episode_index": 0,
+          "namespace": "CASE69_ROUND4_HELDOUT_SYNTHETIC"
+        },
+        {
+          "scene_id": "R4_HOLDOUT_02",
+          "profile_seed": 1249771634,
+          "profile_arrays_sha256": "79ff023a2a41c4f82aac6eaeca577073ee08cf654caced98795cc11d06e3e5ef",
+          "horizon_steps": 96,
+          "reset_episode_index": 0,
+          "namespace": "CASE69_ROUND4_HELDOUT_SYNTHETIC"
+        },
+        {
+          "scene_id": "R4_HOLDOUT_03",
+          "profile_seed": 1593808191,
+          "profile_arrays_sha256": "7ad04c7778521dedc9526b8a77e57c07e1e076643f41aaeed0b434a20f8a7adc",
+          "horizon_steps": 96,
+          "reset_episode_index": 0,
+          "namespace": "CASE69_ROUND4_HELDOUT_SYNTHETIC"
+        },
+        {
+          "scene_id": "R4_HOLDOUT_04",
+          "profile_seed": 104650146,
+          "profile_arrays_sha256": "aa9399390a5afd287f63e269637fb4eb89c3cd184b2e0adc42d242f9f4c47032",
+          "horizon_steps": 96,
+          "reset_episode_index": 0,
+          "namespace": "CASE69_ROUND4_HELDOUT_SYNTHETIC"
+        },
+        {
+          "scene_id": "R4_HOLDOUT_05",
+          "profile_seed": 510163323,
+          "profile_arrays_sha256": "5d3e34a7e6c4633d51ccf0625aca8bab2c9e77eb29815082076ad05bb11ebf2d",
+          "horizon_steps": 96,
+          "reset_episode_index": 0,
+          "namespace": "CASE69_ROUND4_HELDOUT_SYNTHETIC"
+        }
+      ]
+    },
+    "plan_lock.json": {
+      "schema": "CASE69_ROUND4_PLAN_V1",
+      "campaign": "case69-twinq-independent-safety-round4-20261126",
+      "scientific_question": "Paired 2x2 effects of clipped twin reward value chains and independent safety encoding",
+      "reward_protocol": "R0",
+      "base_algorithm": "September CI/EI with Context+Bus",
+      "neural_backend_default": "cpu",
+      "power_flow_backend_default": "pandapower_cpu",
+      "epochs": 200,
+      "steps_per_epoch": 96,
+      "warmup_env_steps": 2000,
+      "development_jobs": 8,
+      "confirmation_jobs": 12,
+      "formal_trainings_max": 20,
+      "formal_training_steps_max": 384000,
+      "engineering_jobs_max": 5,
+      "engineering_stop_epochs": 24,
+      "engineering_training_steps_max": 30000,
+      "max_parallel": 6,
+      "validation_scene_count": 5,
+      "evaluation_noise_k": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "primary_mode": "deterministic",
+      "checkpoint_epochs": [
+        80,
+        140,
+        200
+      ],
+      "entropy_mode": "shared",
+      "graph_mixer_enabled": false,
+      "actor_federation_enabled": false,
+      "context_enabled": true,
+      "bus_encoder_enabled": true,
+      "cost_estimator_retained_in_anchors": true,
+      "selection_policy": "All four factorial cells confirmed; no adaptive cell selection",
+      "formal_budget_includes_engineering": false,
+      "required_archive": "Each finished run requires a verified remote backup before completion",
+      "fixed_recipe": {
+        "case": 69,
+        "action_protocol": "reactive_only_vvc",
+        "pv_active_power": "EXOGENOUS",
+        "num_agents": 4,
+        "action_dimensions": [
+          8,
+          3,
+          3,
+          5
+        ],
+        "contiguous_partition": true,
+        "topology": "static",
+        "reward": "R0",
+        "gamma": 0.9,
+        "actor_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "actor_lr_floor_ratio": 0.2,
+        "critic_lr_floor_ratio": 0.2,
+        "init_alpha_values": [
+          0.05
+        ],
+        "auto_alpha": true,
+        "retune_alpha_min": 0.001,
+        "entropy_ratio": 0.9,
+        "hidden_dim": 256,
+        "batch_size": 64,
+        "tau": 0.005,
+        "start_steps": 2000,
+        "update_after": 2000,
+        "update_every": 50,
+        "update_times": 50,
+        "retune_action_parameterization": "feasible_interval",
+        "retune_execution_state": true,
+        "scheduler_horizon_epochs": 200,
+        "full_state_every_epochs": 10,
+        "validation_epochs": [
+          80,
+          140,
+          200
+        ],
+        "final_test": false
+      },
+      "evaluation": {
+        "primary_mode": "deterministic",
+        "deployment_assumption": "deterministic Q-only controller; stochastic evaluation is reported separately, not hidden",
+        "noise_k": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "noise_repeats": 3,
+        "deterministic_repeats": 1,
+        "development_scenes": 5,
+        "holdout_scenes": 5,
+        "horizon": 96,
+        "statistical_unit": "training seed; average scenes/noise within seed first",
+        "stress_after_selection": [
+          {
+            "id": "load_high",
+            "load_multiplier": 1.1,
+            "pv_multiplier": 1.0
+          },
+          {
+            "id": "pv_high",
+            "load_multiplier": 1.0,
+            "pv_multiplier": 1.1
+          },
+          {
+            "id": "load_high_pv_low",
+            "load_multiplier": 1.1,
+            "pv_multiplier": 0.9
+          },
+          {
+            "id": "load_low_pv_high",
+            "load_multiplier": 0.9,
+            "pv_multiplier": 1.1
+          }
+        ],
+        "holdout_scope": "new synthetic profiles from the same fixed topology/generator; not real-world or new-topology generalization"
+      },
+      "backup": {
+        "remote_verified_required": true,
+        "policy": "after each model; full resumable state plus policy and metrics; keep latest two local complete states; delete only after remote receipt verification",
+        "local_only_is_complete": false
+      },
+      "required_physics": [
+        "reactive_only_vvc",
+        "PV_P_EXOGENOUS",
+        "fixed_contiguous_case69_four_regions",
+        "action_dims_8_3_3_5",
+        "feasible_interval",
+        "96_step_complete_episodes"
+      ],
+      "execution": {
+        "default_workers": 6,
+        "concurrency_probe_workers": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "threads_per_worker": 1,
+        "same_campaign_backend": true,
+        "automatic_resource_purchase": false,
+        "status_interval_seconds": 60,
+        "automatic_step_attempts_max": 2,
+        "notes": "Increase workers only after measuring real throughput, CPU quota, RAM, GPU VRAM and storage. All steps share one worker slot."
+      },
+      "training_budget": {
+        "research_models_max": 20,
+        "same_backend_control_models": 0,
+        "formal_fresh_models_max": 20,
+        "development_models": 8,
+        "combination_models_max": 0,
+        "confirmation_models_max": 12,
+        "epochs": 200,
+        "steps_per_epoch": 96,
+        "planned_formal_steps_max": 384000,
+        "extra_training_attempts_max": 4,
+        "conservative_formal_attempt_steps_max": 460800,
+        "engineering_steps_max": 30000,
+        "extend_to_400": false
+      },
+      "engineering_continuous_cells": 4,
+      "engineering_split_pair_additional_runs": 1,
+      "engineering_training_steps_planned": 11136,
+      "root": "/kaggle/working/case69_round4_fullcuda_20261127",
+      "code_root": "/kaggle/temp/round4-source/september_original_retune/package/15_twinq_safety_20261126",
+      "module_backend": "cuda",
+      "module_power_flow_backend": "cuda",
+      "module_python": "/kaggle/temp/round4-venv/bin/python",
+      "cpu_python": "/kaggle/temp/round4-venv/bin/python",
+      "backup_target": "github://ln0831/sac-rf-three-case-experiment-archive/case69-round4-20261127-fullcuda",
+      "development_seeds": [
+        447868312,
+        133261260
+      ],
+      "confirmation_seeds": [
+        1593924192,
+        801319249,
+        286378712
+      ],
+      "engineering_seed": 1743950941,
+      "excluded_previous_training_seeds": [
+        689509,
+        689512,
+        689513,
+        248411317,
+        303162312,
+        411136128,
+        816692909,
+        831457289,
+        848982413,
+        937521047,
+        1212476030,
+        1419205540,
+        1586347201,
+        1714891088
+      ],
+      "registered_candidates": {
+        "SINGLE_ANCHOR": {
+          "federation_mode": "none",
+          "federation_step": 0.1,
+          "proximal_mu": 0.001,
+          "graph_mode": "original",
+          "safety_mode": "off",
+          "fixed_lambda": 10.0,
+          "entropy_mode": "shared",
+          "cost_encoder_hidden_dim": 64
+        },
+        "TWIN_ANCHOR": {
+          "federation_mode": "none",
+          "federation_step": 0.1,
+          "proximal_mu": 0.001,
+          "graph_mode": "original",
+          "safety_mode": "off",
+          "fixed_lambda": 10.0,
+          "entropy_mode": "shared",
+          "cost_encoder_hidden_dim": 64
+        },
+        "SINGLE_S_INDEPENDENT": {
+          "federation_mode": "none",
+          "federation_step": 0.1,
+          "proximal_mu": 0.001,
+          "graph_mode": "original",
+          "safety_mode": "independent_encoder",
+          "fixed_lambda": 10.0,
+          "entropy_mode": "shared",
+          "cost_encoder_hidden_dim": 64
+        },
+        "TWIN_S_INDEPENDENT": {
+          "federation_mode": "none",
+          "federation_step": 0.1,
+          "proximal_mu": 0.001,
+          "graph_mode": "original",
+          "safety_mode": "independent_encoder",
+          "fixed_lambda": 10.0,
+          "entropy_mode": "shared",
+          "cost_encoder_hidden_dim": 64
+        }
+      },
+      "factor_cells": {
+        "SINGLE_ANCHOR": {
+          "reward_critic_mode": "single",
+          "safety_mode": "off"
+        },
+        "TWIN_ANCHOR": {
+          "reward_critic_mode": "twin",
+          "safety_mode": "off"
+        },
+        "SINGLE_S_INDEPENDENT": {
+          "reward_critic_mode": "single",
+          "safety_mode": "independent_encoder"
+        },
+        "TWIN_S_INDEPENDENT": {
+          "reward_critic_mode": "twin",
+          "safety_mode": "independent_encoder"
+        }
+      },
+      "plan_sha256": "7cde02eb9585ea030318edf750109f896fee078ae76f0bff1975419ffd9c2633"
+    }
+  },
+  "restore_index": {
+    "id": 799703969,
+    "bytes": 18015,
+    "sha256": "f151b1072e60f3475536746522b7b0d2e8302baa7731f190fa40b9771539e4aa",
+    "runtime_restore_tested": false,
+    "scope": "FINAL_MODEL_AND_EVALUATION_BYTES",
+    "object_roles": [
+      {
+        "kind": "full_state",
+        "size_bytes": 217669103,
+        "asset_name": "full_state_045abe36d87b275d88f8e665_epoch_000190_086c1570028b42fda817eb375c880ef7.pt"
+      },
+      {
+        "kind": "full_state",
+        "size_bytes": 223611567,
+        "asset_name": "full_state_ab2dc62944014e1abb143e56_epoch_000200_61a57a82989e4810a171400aad41b52d.pt"
+      },
+      {
+        "kind": "policy",
+        "size_bytes": 29766837,
+        "asset_name": "policy_a9e72f6346edeb5262446625_checkpoint_epoch_200.pth"
+      },
+      {
+        "kind": "final_metadata",
+        "size_bytes": 46302372,
+        "asset_name": "final_metadata_680e6c4868c91a8becff1aa7_final_evaluation_metadata.tar.gz"
+      }
+    ]
+  },
+  "large_payloads_not_read": [
+    {
+      "id": 799703745,
+      "name": "final_metadata_680e6c4868c91a8becff1aa7_final_evaluation_metadata.tar.gz",
+      "bytes": 46302372
+    },
+    {
+      "id": 799008224,
+      "name": "full_state_045abe36d87b275d88f8e665_epoch_000190_086c1570028b42fda817eb375c880ef7.pt",
+      "bytes": 217669103
+    },
+    {
+      "id": 798782246,
+      "name": "full_state_0d9225a4701530b46c7e78bd_epoch_000050_d7e96cde420048a7b6578285b982c4a3.pt",
+      "bytes": 66291503
+    },
+    {
+      "id": 799002845,
+      "name": "full_state_327296db39324fb451eb1cee_epoch_000150_c08c453db6454e0c87b056d4c4123827.pt",
+      "bytes": 198081583
+    },
+    {
+      "id": 798888338,
+      "name": "full_state_37d5a675ce470a862ef43a63_epoch_000090_712ac032ea0949618c03d3ce2ba96112.pt",
+      "bytes": 127296431
+    },
+    {
+      "id": 798678202,
+      "name": "full_state_4511bad0a95ac3fa252b2271_epoch_000040_032cce02422e4bb2bc0542e9b287564c.pt",
+      "bytes": 61374831
+    },
+    {
+      "id": 798784166,
+      "name": "full_state_56e2183fe010526146545798_epoch_000070_7806f47bd4cf44a2a93d9b68bdda6ca1.pt",
+      "bytes": 76105519
+    },
+    {
+      "id": 798676242,
+      "name": "full_state_6cde425275e721cf91e1e315_epoch_000020_f3f13367f4fe40238e7eda0dda15ac9e.pt",
+      "bytes": 27681487
+    },
+    {
+      "id": 799001661,
+      "name": "full_state_6d4546326c6a025fbdc6009e_epoch_000140_c8d8d472e50e419b94d98224ac9a6b20.pt",
+      "bytes": 193169903
+    },
+    {
+      "id": 798889451,
+      "name": "full_state_90e187f9891c0acbd0e15091_epoch_000100_cba7bda97ad1423599cf619e951d9aff.pt",
+      "bytes": 132219311
+    },
+    {
+      "id": 798675175,
+      "name": "full_state_9b9ec246cf735277939a1c35_epoch_000010_a51c5f7410ff4a0983af1e8b655e9748.pt",
+      "bytes": 23111887
+    },
+    {
+      "id": 798890510,
+      "name": "full_state_9bb89e8df5c927ae6f846ce5_epoch_000110_dbbd33653af74fa38c18d8fc3b90be28.pt",
+      "bytes": 137124015
+    },
+    {
+      "id": 799650761,
+      "name": "full_state_ab2dc62944014e1abb143e56_epoch_000200_61a57a82989e4810a171400aad41b52d.pt",
+      "bytes": 223611567
+    },
+    {
+      "id": 799007022,
+      "name": "full_state_b131138a72f5c36a3bc51df6_epoch_000180_70af825e1ac64bbaa00d8a198accb383.pt",
+      "bytes": 212763887
+    },
+    {
+      "id": 798677201,
+      "name": "full_state_be49f9adae7021039cd242e3_epoch_000030_a54b595fbcb84910adb4bcb14a441875.pt",
+      "bytes": 56478703
+    },
+    {
+      "id": 799004379,
+      "name": "full_state_cca20d85dffb50019a550260_epoch_000160_665f68f995134146856385e411db5853.pt",
+      "bytes": 202980463
+    },
+    {
+      "id": 798891703,
+      "name": "full_state_d87841125806e5a011abe348_epoch_000120_4f857905e40f49fc82dce37e0e3075fa.pt",
+      "bytes": 142022895
+    },
+    {
+      "id": 798887372,
+      "name": "full_state_e2769a2a37c0068dd725cc40_epoch_000080_1a55040f25c544c7a8d3e6d2eee02a08.pt",
+      "bytes": 122390127
+    },
+    {
+      "id": 799005572,
+      "name": "full_state_e58b4eda3ad88864909f2265_epoch_000170_cd8f59eef9234ac586b5361366f7e14c.pt",
+      "bytes": 207875055
+    },
+    {
+      "id": 798783212,
+      "name": "full_state_f6ce3e830e6428250caf1e7b_epoch_000060_3d62a920f20f48d7be0329a7acf60421.pt",
+      "bytes": 71204783
+    },
+    {
+      "id": 799000353,
+      "name": "full_state_f933ffbafa1b8d752a3ec13e_epoch_000130_b2093e0a47ff4ef48d301c0ae3b2361e.pt",
+      "bytes": 146921327
+    },
+    {
+      "id": 799703454,
+      "name": "policy_a9e72f6346edeb5262446625_checkpoint_epoch_200.pth",
+      "bytes": 29766837
+    }
+  ],
+  "limits": "One frozen tree, one R4 run release and small metadata only; not a proof that all historical logs are absent.",
+  "payload_policy": "Archive held in memory, JSON only decoded; epsilon.npy members not loaded; no checkpoint bytes fetched."
+}
